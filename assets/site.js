@@ -118,10 +118,16 @@ function subjectResults(list) {
 if (filters) {
   const areas = document.querySelector('#areas');
   const render = areas ? subjectIndex(areas) : subjectResults(document.querySelector('#results'));
-  function restore() {
+  function restore(initial = false) {
     const args = new URLSearchParams(location.search);
-    for (const el of filters.elements) if (el.name) el.value = args.get(el.name) || '';
-    apply(false);
+    // A reader can interact with the form before this deferred script loads.
+    let edited = false;
+    for (const el of filters.elements) {
+      if (!el.name) continue;
+      if (initial && el.value) edited = true;
+      else el.value = args.get(el.name) || '';
+    }
+    apply(edited);
   }
   function apply(sync = true) {
     const params = new URLSearchParams();
@@ -140,8 +146,8 @@ if (filters) {
       filters.elements.q.focus();
     }, 0),
   );
-  window.addEventListener('popstate', restore);
-  restore();
+  window.addEventListener('popstate', () => restore());
+  restore(true);
 }
 const copy = document.querySelector('[data-copy]');
 copy?.addEventListener('click', async () => {
