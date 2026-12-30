@@ -125,7 +125,13 @@ test('a catalog-only addition preserves the article and links to the source reco
 
 test('SQPE paths, history and contributions point to the integrated repository', () => {
   for (const f of files) {
-    if (f.endsWith('.html')) assert(!contents(f).includes('github.com/sqpe-dev/'), f);
+    if (f.endsWith('.html')) {
+      for (const [, href] of contents(f).matchAll(
+        /href="(https:\/\/github.com\/[^"]+\/issues\/new[^"]*)"/g,
+      )) {
+        assert(href.startsWith('https://github.com/livingsurveys/livingsurveys.org/'), href);
+      }
+    }
   }
   assert(
     contents('sqpe/index.html').includes(

@@ -72,7 +72,10 @@ test('People is indexable, exported and linked between Benchmarks and Catalog', 
     assert.match(nav, /href="\/benchmarks\/"[\s\S]*href="\/people\/"[\s\S]*href="\/catalog\/"/);
   }
   assert.ok(!page.includes('noindex'));
-  assert.match(await readFile('dist/sitemap.xml', 'utf8'), /https:\/\/sqpe.dev\/people\//);
+  assert.match(
+    await readFile('dist/sitemap.xml', 'utf8'),
+    /https:\/\/livingsurveys\.org\/sqpe\/people\//,
+  );
   assert.deepEqual(JSON.parse(await readFile('dist/people/data.json', 'utf8')), data);
   assert.equal([...page.matchAll(/data-person /g)].length, data.people.length);
 });

@@ -40,7 +40,7 @@ test('the shared navigation, indexed survey, PDF and BibTeX agree', async () => 
   );
   assert.ok(
     (await read('dist/sitemap.xml')).includes(
-      'https://sqpe.dev/survey/</loc><lastmod>' + current.date + '</lastmod>',
+      'https://livingsurveys.org/sqpe/</loc><lastmod>' + current.date + '</lastmod>',
     ),
   );
   const graph = JSON.parse(
@@ -54,7 +54,7 @@ test('the shared navigation, indexed survey, PDF and BibTeX agree', async () => 
   );
   assert.equal(data.author, undefined);
   assert.equal(data.dateModified, current.date);
-  assert.equal(data.encoding.contentUrl, 'https://sqpe.dev/' + pdfPath);
+  assert.equal(data.encoding.contentUrl, 'https://livingsurveys.org/sqpe/' + pdfPath);
   assert.deepEqual(
     data.citation,
     references.map((r) => r.url),
@@ -78,7 +78,7 @@ test('the shared navigation, indexed survey, PDF and BibTeX agree', async () => 
   assert.deepEqual(await readFile('dist/' + pdfPath), await readFile(pdfPath));
   assert.ok(bib.includes('date = {' + current.date + '}'));
   assert.ok(bib.includes('Last updated ' + displayDate(current.date)));
-  assert.ok(bib.includes('https://sqpe.dev/' + pdfPath));
+  assert.ok(bib.includes('https://livingsurveys.org/sqpe/' + pdfPath));
   const blocks = article.sections.flatMap((s) => s.blocks);
   const figures = blocks.filter((b) => b.figure);
   assert.ok(figures.length > 0);
@@ -94,7 +94,7 @@ test('the PDF keeps the editor credit and AI disclosure in a first-page note wit
     label: displayDate(current.date),
     revised: displayDate(current.revised),
   });
-  assert.doesNotMatch(source, /sqpe\.dev/i);
+  assert.doesNotMatch(source, /livingsurveys\.org/i);
   const [front, body] = source.split('\\section{Introduction}');
   assert.ok(body);
   const [title, footnote] = front.split('\\footnotetext');

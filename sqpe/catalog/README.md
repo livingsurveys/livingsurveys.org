@@ -1,6 +1,6 @@
 # SQPE catalog
 
-A versioned bibliography and editorial profiles for semantic query processing research, related methods, and product documentation. The reading interface is https://sqpe.dev/catalog/.
+A versioned bibliography and editorial profiles for semantic query processing research, related methods, and product documentation. The reading interface is https://livingsurveys.org/sqpe/catalog/.
 
 `data/records.json` is the authoritative dataset. `data/reference-inventory.json` accounts for every bibliography bullet in the initial research input, including duplicates and unresolved citations. Imported metadata is explicitly pending verification. Existing profile review statements are preserved; migration does not constitute a new review.
 

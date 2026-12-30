@@ -1,3 +1,4 @@
+import { collection, publicUrl, subject } from '../scripts/urls.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir, stat } from 'node:fs/promises';
@@ -33,7 +34,7 @@ test('all generated local hrefs and assets resolve, including fragments', async 
     const content = await readFile(f, 'utf8');
     for (const [, raw] of content.matchAll(/(?:href|src)="([^"]+)"/g)) {
       if (!raw.startsWith('/') && !raw.startsWith('#')) continue;
-      const u = new URL(raw, 'https://sqpe.dev' + f.slice(root.length).replace(/index.html$/, ''));
+      const u = new URL(raw, 'http://localhost' + f.slice(root.length).replace(/index.html$/, ''));
       let p = join(root, decodeURIComponent(u.pathname));
       if (u.pathname.endsWith('/')) p = join(p, 'index.html');
       assert.ok((await stat(p)).isFile(), `${f}: ${raw}`);
@@ -92,18 +93,21 @@ test('indexable pages have canonical structured metadata and exact sitemap cover
       continue;
     }
     const path = f.slice(root.length).replace(/index.html$/, '');
-    const canonical = 'https://sqpe.dev' + path;
+    const canonical = publicUrl(path);
     expected.push(canonical);
     assert.equal(c.match(/rel="canonical" href="([^"]+)"/)[1], canonical);
     assert.equal(c.match(/property="og:url" content="([^"]+)"/)[1], canonical);
     const data = JSON.parse(c.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
     assert.equal(data['@context'], 'https://schema.org');
     const page = data['@graph'].find((n) => ['WebPage', 'CollectionPage'].includes(n['@type']));
+    const site = data['@graph'].find((n) => n['@type'] === 'WebSite');
+    assert.equal(site.url, collection + '/');
+    assert.equal(site.name, 'Living Surveys');
     assert.equal(page.url, canonical);
-    assert.equal(page.isPartOf['@id'], 'https://sqpe.dev/#website');
+    assert.equal(page.isPartOf['@id'], collection + '/#website');
     if (path !== '/') {
       const crumbs = data['@graph'].find((n) => n['@type'] === 'BreadcrumbList').itemListElement;
-      assert.equal(crumbs[0].item, 'https://sqpe.dev/');
+      assert.equal(crumbs[0].item, collection + '/');
       assert.equal(crumbs.at(-1).item, canonical);
       assert.deepEqual(
         crumbs.map((n) => n.position),
@@ -114,7 +118,7 @@ test('indexable pages have canonical structured metadata and exact sitemap cover
   assert.deepEqual(urls.sort(), expected.sort());
   const robots = await readFile(join(root, 'robots.txt'), 'utf8');
   assert.match(robots, /Allow: \/\n/);
-  assert.match(robots, /Sitemap: https:\/\/sqpe.dev\/sitemap.xml/);
+  assert(robots.includes('Sitemap: ' + subject + '/sitemap.xml'));
 });
 
 test('profiles describe the cited source without claiming its authorship and link related profiles', async () => {

@@ -1,3 +1,4 @@
+import { collection, subject, publicUrl } from './urls.mjs';
 import { buildSurvey, editorName, pdfPath } from './survey-editions.mjs';
 import { surveyPage } from './survey-page.mjs';
 import { validateSurvey } from './survey.mjs';
@@ -69,7 +70,7 @@ await cp('public', 'dist', {
 await cp('src/styles.css', 'dist/styles.css');
 await cp('src/app.js', 'dist/app.js');
 const survey = await buildSurvey();
-const surveyPDF = 'https://sqpe.dev/' + pdfPath;
+const surveyPDF = subject + '/' + pdfPath;
 const surveyLinks = `<link rel="stylesheet" href="/survey.css">
         <link rel="alternate" type="application/pdf" href="${surveyPDF}">
         <link rel="alternate" type="application/x-bibtex" href="/survey/survey.bib">
@@ -78,13 +79,12 @@ const surveyLinks = `<link rel="stylesheet" href="/survey.css">
         <meta name="citation_pdf_url" content="${surveyPDF}">`;
 const label = (n, t) =>
   /* HTML */ `<span class="eyebrow"><span class="dot"></span>${n} / ${t}</span>`;
-const origin = 'https://sqpe.dev';
-const siteId = `${origin}/#website`;
+const siteId = `${collection}/#website`;
 function structuredData(title, desc, path) {
   if (path === '/404.html') return '';
-  const url = origin + path;
+  const url = publicUrl(path);
   const record = records.find((r) => linkRecord(r) === path);
-  const collection = [
+  const isCollection = [
     '/research/',
     '/systems/',
     '/benchmarks/',
@@ -93,7 +93,7 @@ function structuredData(title, desc, path) {
     '/people/',
   ].includes(path);
   const webpage = {
-    '@type': collection ? 'CollectionPage' : 'WebPage',
+    '@type': isCollection ? 'CollectionPage' : 'WebPage',
     '@id': url + '#webpage',
     url,
     name: title,
@@ -105,9 +105,8 @@ function structuredData(title, desc, path) {
     {
       '@type': 'WebSite',
       '@id': siteId,
-      url: origin + '/',
-      name: 'sqpe.dev',
-      description: 'An independent field guide to semantic query processing.',
+      url: collection + '/',
+      name: 'Living Surveys',
       inLanguage: 'en',
     },
     webpage,
@@ -139,7 +138,7 @@ function structuredData(title, desc, path) {
     };
   }
   if (path !== '/') {
-    const crumbs = [['/', 'Overview']];
+    const crumbs = [['/', 'Living Surveys']];
     if (record)
       crumbs.push(
         record.category === 'Industry platform'
@@ -154,7 +153,7 @@ function structuredData(title, desc, path) {
         '@type': 'ListItem',
         position: i + 1,
         name,
-        item: origin + p,
+        item: p === '/' ? collection + '/' : publicUrl(p),
       })),
     });
     webpage.breadcrumb = { '@id': url + '#breadcrumb' };
@@ -171,25 +170,20 @@ function layout(title, desc, body, path, active = path) {
         <meta name="viewport" content="width=device-width,initial-scale=1" />
         ${path === '/404.html' ? '<meta name="robots" content="noindex">' : ''}${structuredData(title, desc, path)}
         <meta name="theme-color" content="#2d4059" />
-        <title>${esc(title)} — sqpe.dev</title>
+        <title>${esc(title)} · Living Surveys</title>
         <meta name="description" content="${esc(desc)}" />
-        <link rel="canonical" href="https://sqpe.dev${path}" />
-        <meta property="og:site_name" content="sqpe.dev" />
+        <link rel="canonical" href="${publicUrl(path)}" />
+        <meta property="og:site_name" content="Living Surveys" />
         <meta property="og:locale" content="en_US" />
         <meta property="og:type" content="website" />
-        <meta property="og:title" content="${esc(title)} — sqpe.dev" />
+        <meta property="og:title" content="${esc(title)} · Living Surveys" />
         <meta property="og:description" content="${esc(desc)}" />
-        <meta property="og:url" content="https://sqpe.dev${path}" />
-        <meta property="og:image" content="https://sqpe.dev/social.svg" />
+        <meta property="og:url" content="${publicUrl(path)}" />
+        <meta property="og:image" content="${subject}/social.svg" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="stylesheet" href="/styles.css" />
         ${path === '/survey/' ? surveyLinks : ''}
-        <link
-          rel="alternate"
-          type="application/atom+xml"
-          title="sqpe.dev updates"
-          href="/feed.xml"
-        />
+        <link rel="alternate" type="application/atom+xml" title="SQPE updates" href="/feed.xml" />
         <script src="/app.js" defer></script>
         <link
           rel="alternate"
@@ -202,8 +196,8 @@ function layout(title, desc, body, path, active = path) {
         <a class="skip" href="#main">Skip to content</a>
         <header>
           <div class="wrap header-inner">
-            <a class="brand" href="/" aria-label="sqpe.dev home"
-              ><img src="/favicon.svg" width="32" height="32" alt="" />sqpe<span>.dev</span></a
+            <a class="brand" href="/" aria-label="Living Surveys"
+              ><img src="/favicon.svg" width="32" height="32" alt="" />Living Surveys</a
             ><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">
               Menu
             </button>
@@ -217,7 +211,7 @@ function layout(title, desc, body, path, active = path) {
         <footer>
           <div class="wrap footer-inner">
             <div>
-              <a class="brand" href="/">sqpe<span>.dev</span></a>
+              <a class="brand" href="/">Living Surveys</a>
               <div class="footer-copy">
                 An independent field guide to semantic query processing.
               </div>
@@ -256,7 +250,7 @@ const tags = (r) =>
 const correctionLink = (r) =>
   repo +
   '/issues/new?template=correction.yml&record=' +
-  encodeURIComponent(r.id + ' — https://sqpe.dev/catalog/#' + r.id);
+  encodeURIComponent(r.id + ' — ' + subject + '/catalog/#' + r.id);
 const linkRecord = (r) => `/research/${r.id}/`;
 function card(r, compare = false) {
   return /* HTML */ `<article
@@ -954,9 +948,9 @@ await page(
 await page(
   '/about/',
   'Editorial policy',
-  'Scope, provenance, review standards and contribution policy for sqpe.dev.',
+  'Scope, provenance, review standards and contribution policy for semantic query processing.',
   /* HTML */ `<div class="wrap">
-    ${head('05', 'ABOUT THE FIELD GUIDE', 'Editorial policy', 'sqpe.dev is an independent resource for understanding model-backed query processing across research and industry.')}
+    ${head('05', 'ABOUT THE FIELD GUIDE', 'Editorial policy', 'Scope, evidence standards and contributions for semantic query processing.')}
     <div class="article-layout">
       <nav class="toc" aria-label="On this page">
         <a href="#scope">Scope</a><a href="#evidence">Evidence standards</a
@@ -1182,13 +1176,10 @@ await page(
   peoplePage(peopleData),
 );
 await cp('data/people.json', 'dist/people/data.json');
-await writeFile(
-  'dist/robots.txt',
-  'User-agent: *\nAllow: /\nSitemap: https://sqpe.dev/sitemap.xml\n',
-);
+await writeFile('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${subject}/sitemap.xml\n`);
 const sitemapEntry = (path) => {
   const updated = path === '/survey/' ? `<lastmod>${survey.current.date}</lastmod>` : '';
-  return `<url><loc>https://sqpe.dev${path}</loc>${updated}</url>`;
+  return `<url><loc>${publicUrl(path)}</loc>${updated}</url>`;
 };
 await writeFile(
   'dist/sitemap.xml',
@@ -1200,34 +1191,33 @@ await writeFile(
 await writeFile(
   'dist/feed.xml',
   /* HTML */ `<?xml version="1.0" encoding="UTF-8"?><feed xmlns="http://www.w3.org/2005/Atom"
-      ><title>sqpe.dev updates</title><id>https://sqpe.dev/</id
-      ><link href="https://sqpe.dev/feed.xml" rel="self" /><link
-        href="https://sqpe.dev/updates/"
-      /><updated>${latestIssue.date}T12:00:00Z</updated><author><name>sqpe.dev</name></author
+      ><title>SQPE updates</title><id>${subject}/</id
+      ><link href="${subject}/feed.xml" rel="self" /><link href="${subject}/updates/" /><updated
+        >${latestIssue.date}T12:00:00Z</updated
+      ><author><name>Living Surveys</name></author
       >${newestIssues(newsletter)
         .map(
           (i) =>
-            `<entry><id>https://sqpe.dev${issuePath(i)}</id><title>${esc(i.title)}</title><link href="https://sqpe.dev${issuePath(i)}"/><updated>${i.date}T12:00:00Z</updated><summary>${esc(i.summary)}</summary></entry>`,
+            `<entry><id>${subject}${issuePath(i)}</id><title>${esc(i.title)}</title><link href="${subject}${issuePath(i)}"/><updated>${i.date}T12:00:00Z</updated><summary>${esc(i.summary)}</summary></entry>`,
         )
         .join('')}<entry
-        ><id>https://sqpe.dev/updates/#open-catalog</id
+        ><id>${subject}/updates/#open-catalog</id
         ><title>Open bibliography and public contributions</title
-        ><link href="https://sqpe.dev/catalog/" /><updated>2026-10-24T02:00:00Z</updated>
+        ><link href="${subject}/catalog/" /><updated>2026-10-24T02:00:00Z</updated>
         <summary>
           Full maintained bibliography, explicit verification status, reusable exports and a public
           contribution workflow.
         </summary></entry
       ><entry
-        ><id>https://sqpe.dev/updates/#benchmark-coverage</id
-        ><title>Expanded benchmark coverage</title
-        ><link href="https://sqpe.dev/benchmarks/" /><updated>2026-10-24T02:00:00Z</updated>
+        ><id>${subject}/updates/#benchmark-coverage</id><title>Expanded benchmark coverage</title
+        ><link href="${subject}/benchmarks/" /><updated>2026-10-24T02:00:00Z</updated>
         <summary>
           Added UDA-Bench and five related records; separated engine workloads, query generation,
           adjacent tasks, and evaluation methodology.
         </summary></entry
       ><entry
-        ><id>https://sqpe.dev/updates/#v0.1.0</id><title>v0.1.0 — The first field guide</title
-        ><link href="https://sqpe.dev/updates/" /><updated>2026-10-23T23:00:00Z</updated>
+        ><id>${subject}/updates/#v0.1.0</id><title>v0.1.0 — The first field guide</title
+        ><link href="${subject}/updates/" /><updated>2026-10-23T23:00:00Z</updated>
         <summary>
           22 research records, three industry profiles, learning guides and source-backed system
           comparison.
@@ -1240,7 +1230,7 @@ await writeFile(
   /* HTML */ `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
     <rect width="1200" height="630" fill="#faf9f6" />
     <text x="80" y="110" font-family="Arial" font-size="36" fill="#2d4059">
-      sqpe.dev / THE FIELD GUIDE
+      Living Surveys / SQPE
     </text>
     <text x="80" y="285" font-family="Georgia" font-size="85" fill="#2d4059">Semantic query</text>
     <text x="80" y="385" font-family="Georgia" font-size="85" fill="#64758b">processing.</text>

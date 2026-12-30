@@ -1,12 +1,12 @@
 # People directory
 
-`/people/` is a public, indexable page linked from the shared navigation between Benchmarks and Catalog. It is included in the sitemap.
+The [People directory](https://livingsurveys.org/sqpe/people/) is linked from the subject navigation and included in the sitemap.
 
-The directory is built from `data/people.json`, separately from the pinned upstream catalog. `scripts/people.mjs` validates records, computes counts and renders all profiles in HTML. JavaScript progressively adds search, affiliation/topic filters and sorting. Profile anchors and `/people/data.json` support linking and reuse.
+The directory is built from `data/people.json`, separately from the pinned upstream catalog. `scripts/people.mjs` validates records, computes counts and renders all profiles in HTML. JavaScript progressively adds search, affiliation/topic filters and sorting. Profile anchors and `/sqpe/people/data.json` support linking and reuse.
 
 The November 29 audit accounts for all 129 research-paper records in the pinned catalog: 128 included, none pending and one excluded because the primary source describes a data repository. With the separately reviewed MOAR paper and Quail article, the directory contains 129 papers, one article and 639 contributor identities. The [catalog audit](CATALOG-AUDIT-2026-11-29.md) records five newly added papers and the resolved CascadeFilter and Value Semantics Layer contributor gaps.
 
-Both hosted research operations review People alongside catalog records and newsletter coverage. The proposal importer accepts `data/people.json`, checks changed contributions against the primary-source report and preserves existing identities and work. `npm run catalog:update` then reconciles the catalog pin while retaining reviewed metadata. New papers without reviewed contributions remain explicitly pending; every report must enumerate that queue. Newsletter Research items must match exact catalog paper sources and included People coverage, checked during proposal acceptance and every build.
+Review author coverage alongside catalog and newsletter changes. Preserve existing contributor identities and work. Check every research item against its exact catalog source and verified byline. Refresh the catalog pin and identify any papers whose coverage remains pending.
 
 Core SQPE and related/background counts remain separate. The directory uses explicit scope definitions in `classificationPolicy`, with source-backed corrections to the inherited catalog taxonomy. `originalScope` preserves the pre-review classification; `classificationReview` records the effective scope, reason, source, review basis and check date. A changed scope without a matching review fails validation. The checksum-protected upstream catalog remains unchanged. Counts include all listed authors and collapse versions of a paper. Fractional paper counts sum 1 / author count for each paper. Filters select people without recomputing their collection-wide metrics. Dates retain the source precision, using first preprint submission when available and publication date otherwise. Rankings are not assessments of quality or leadership. Metadata completeness does not imply complete affiliation coverage or perfect name disambiguation.
 
@@ -14,7 +14,7 @@ For additions, check the primary publication record and complete byline. Preserv
 
 Keep article and social-post counts separate from papers. Add posts only with a public primary permalink, attributable author and publication date. No LinkedIn posts are currently included. Evidence checks here cover publication metadata, abstract scope and affiliation blocks, not full-paper review or reproduction.
 
-Run `npm run check` and inspect desktop/mobile layouts and filtering after changes. Production uses the existing Cloudflare Workers Static Assets deployment described in README.md. Commit the complete source and publish through `.github/workflows/maintain.yml` with `operation=deploy`. Production verification requires both `/people/` and `/people/data.json`, checks them against the built files, and rejects a build that omits either. A local working copy or a successful local build is not a published release.
+Run `npm run check` at the repository root and inspect narrow and wide layouts, profile anchors, filters and comparison links. Follow the [collection release procedure](../../MAINTENANCE.md#publication).
 
 ## Private research cache
 

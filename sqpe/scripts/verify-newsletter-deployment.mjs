@@ -1,3 +1,4 @@
+import { subject } from './urls.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { newestIssues } from './newsletter.mjs';
@@ -19,11 +20,11 @@ const targets = [
   ['catalog.json', 'catalog.json'],
 ];
 for (const [path, file] of targets) {
-  const expected = await readFile(`dist/${file}`);
+  const expected = await readFile(`../dist/sqpe/${file}`);
   if (path === 'newsletter/' || path.endsWith('.xml')) {
     assert.ok(expected.includes(Buffer.from(`/${issuePath}`)), `${file} omits issue`);
   }
-  const response = await fetch(`https://sqpe.dev/${path}`, {
+  const response = await fetch(`${subject}/${path}`, {
     cache: 'no-store',
     redirect: 'error',
     signal: AbortSignal.timeout(30000),

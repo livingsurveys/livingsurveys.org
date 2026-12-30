@@ -93,7 +93,7 @@ export function surveyPage({ article, current, references }, esc) {
         </section>
         <section id="citation" class="survey-citation">
           <h2>Cite this survey</h2>
-          <p>${editors.map((e) => esc(editorName(e))).join(', ')} (${editors.length === 1 ? 'ed.' : 'eds.'}). ${current.date.slice(0, 4)}. <cite>${esc(title)}</cite>. sqpe.dev. Last updated ${time(current.date)}.</p>
+          <p>${editors.map((e) => esc(editorName(e))).join(', ')} (${editors.length === 1 ? 'ed.' : 'eds.'}). ${current.date.slice(0, 4)}. <cite>${esc(title)}</cite>. Living Surveys. Last updated ${time(current.date)}.</p>
           <pre><code>${esc(bib.trimEnd())}</code></pre>
           <div class="actions">
             <button type="button" class="btn" data-copy-bibtex="${esc(bib)}" hidden>Copy BibTeX</button>

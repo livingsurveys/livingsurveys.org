@@ -1,3 +1,4 @@
+import { subject } from './urls.mjs';
 import assert from 'node:assert/strict';
 import { renderPDF, latexSource } from './survey-latex.mjs';
 import { equations, figureNames } from './survey-figures.mjs';
@@ -42,7 +43,7 @@ export function surveyBibtex({ date, title, editors }) {
   title = {{${bibEscape(title)}}},
   year = {${date.slice(0, 4)}},
   date = {${date}},
-  url = {https://sqpe.dev/${pdfPath}},
+  url = {${subject}/${pdfPath}},
   note = {Last updated ${displayDate(date)}}
 }
 `;
@@ -271,7 +272,7 @@ export async function publishEdition({
   };
   const input = typesetting(numbered.article, references, current);
   const source = latexSource(input);
-  assert.doesNotMatch(source, /sqpe\.dev/i, 'Keep the site address out of the PDF');
+  assert.doesNotMatch(source, /livingsurveys\.org/i, 'Keep the site address out of the PDF');
   current.texSha256 = hash(source);
   if (
     previous?.date === date &&

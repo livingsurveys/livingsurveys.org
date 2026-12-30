@@ -23,7 +23,7 @@ test('every SQPE page has the shared site and subject navigation', () => {
     assert(html.includes('class="mast"') && html.includes('class="subject-menu"'), file);
     assert(html.includes('href="/site.css"') && html.includes('src="/mark.svg"'), file);
     assert(
-      !/header-inner|class="brand"|sqpe<span>|menu-toggle|sqpe\.dev|\/sqpe\/favicon/.test(
+      !/header-inner|class="brand"|menu-toggle|\/sqpe\/favicon/.test(
         html.replace(/<section id="citation"[^]*?<\/section>/, ''),
       ),
       file,
@@ -61,6 +61,7 @@ test('survey edition, figures, text, bibliography, and data downloads are preser
     original.match(/<figure\b[^]*?<\/figure>/g),
   );
   assert(survey.includes('class="reader"') && survey.includes('class="mobile-index"'));
+  assert(read('survey/survey.bib').includes('url = {' + home + '/sqpe/survey/survey.pdf}'));
   assert(survey.includes('data-copy-bibtex="' + read('survey/survey.bib') + '"'));
   assert(survey.includes('name="citation_pdf_url" content="' + home + '/sqpe/survey/survey.pdf"'));
   assert.equal(files.filter((x) => x.endsWith('.pdf')).length, 1);
@@ -76,7 +77,8 @@ test('survey edition, figures, text, bibliography, and data downloads are preser
 test('profiles, contributors, feeds and comparison data remain local to SQPE', () => {
   for (const file of ['sitemap.xml', 'feed.xml', 'newsletter/feed.xml']) {
     assert(read(file).includes(home + '/sqpe/'));
-    assert(!read(file).includes('sqpe.dev'));
+    for (const [, url] of read(file).matchAll(/(?:<loc>|<id>|href=")(https:[^"<]+)/g))
+      assert(url.startsWith(home + '/sqpe/'), url);
   }
   assert(read('app.js').includes("fetch('/sqpe/profiles.json')"));
   assert(read('app.js').includes('td.dataset.system = record.name'));

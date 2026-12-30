@@ -479,7 +479,7 @@ async function main() {
     case 'complete': {
       for (let attempt = 1; ; attempt++) {
         try {
-          await verifyDeployment(resolve(site, 'dist'));
+          await verifyDeployment(resolve(site, '../dist/sqpe'));
           break;
         } catch (error) {
           if (attempt === 3) throw error;

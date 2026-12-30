@@ -191,14 +191,16 @@ test('production verification rejects wrong status or bytes and checks the 404 p
   const directory = await mkdtemp(join(tmpdir(), 'sqpe-verification-'));
   try {
     await mkdir(join(directory, 'survey'), { recursive: true });
+    await mkdir(join(directory, 'overview'));
+    await mkdir(join(directory, 'catalog'));
     await mkdir(join(directory, 'newsletter'));
     await mkdir(join(directory, 'people'));
     for (const file of [
       'index.html',
       '404.html',
       'newsletter/feed.xml',
-      'survey/index.html',
-      'survey.css',
+      'overview/index.html',
+      'catalog/index.html',
       'survey/survey.bib',
       'survey/survey.pdf',
       'people/index.html',
@@ -240,8 +242,8 @@ test('production verification rejects wrong status or bytes and checks the 404 p
     for (const file of [
       'people/index.html',
       'people/data.json',
-      'survey/index.html',
-      'survey.css',
+      'overview/index.html',
+      'catalog/index.html',
       'survey/survey.bib',
     ]) {
       await rm(join(directory, file));

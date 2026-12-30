@@ -1,3 +1,4 @@
+import { subject } from './urls.mjs';
 import assert from 'node:assert/strict';
 
 const text = (value) => assert.ok(typeof value === 'string' && value.trim());
@@ -129,5 +130,5 @@ export function newsletterIssue(issue, data, catalog, esc) {
 
 export function newsletterFeed(data, esc) {
   const issues = newestIssues(data);
-  return `<?xml version="1.0" encoding="UTF-8"?><feed xmlns="http://www.w3.org/2005/Atom"><title>SQPE newsletter</title><id>https://sqpe.dev/newsletter/</id><link href="https://sqpe.dev/newsletter/feed.xml" rel="self"/><link href="https://sqpe.dev/newsletter/"/><updated>${issues[0].date}T12:00:00Z</updated><author><name>sqpe.dev</name></author>${issues.map((i) => `<entry><id>https://sqpe.dev${issuePath(i)}</id><title>${esc(i.title)}</title><link href="https://sqpe.dev${issuePath(i)}"/><updated>${i.date}T12:00:00Z</updated><summary>${esc(i.summary)}</summary></entry>`).join('')}</feed>`;
+  return `<?xml version="1.0" encoding="UTF-8"?><feed xmlns="http://www.w3.org/2005/Atom"><title>SQPE newsletter</title><id>${subject}/newsletter/</id><link href="${subject}/newsletter/feed.xml" rel="self"/><link href="${subject}/newsletter/"/><updated>${issues[0].date}T12:00:00Z</updated><author><name>Living Surveys</name></author>${issues.map((i) => `<entry><id>${subject}${issuePath(i)}</id><title>${esc(i.title)}</title><link href="${subject}${issuePath(i)}"/><updated>${i.date}T12:00:00Z</updated><summary>${esc(i.summary)}</summary></entry>`).join('')}</feed>`;
 }

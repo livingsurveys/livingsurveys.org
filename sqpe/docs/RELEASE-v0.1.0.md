@@ -17,14 +17,9 @@ First release of a source-backed resource for Semantic Query Processing Engines.
 
 `npm run check` passed locally and in GitHub Actions. Browser checks passed for search, zero-results/reset, combined benchmark/year filtering, the three-system selection limit, rendered comparison data, mobile menu/navigation and 390px layout without horizontal overflow. No browser console errors were observed in those tested flows. Public Cloudflare deployment returned HTTPS 200 with the configured security headers.
 
-## Hosting
+## Current access
 
-Cloudflare Worker: `sqpe-dev` (static assets only).
-Public endpoint: https://sqpe-dev.oktieh.workers.dev
-Custom production domain: https://sqpe.dev
-Initial Cloudflare deployment version prefix: `d7673cb3`.
-
-Cloudflare dashboard deployment is manual. GitHub Actions validates and uploads the build artifact but does not yet auto-deploy. Use an authenticated Wrangler installation or the dashboard for subsequent releases; do not commit credentials.
+This note describes the first field guide release. The [SQPE overview](https://livingsurveys.org/sqpe/overview/) and [publication instructions](../../MAINTENANCE.md#publication) are part of Living Surveys.
 
 ## Limits and next work
 

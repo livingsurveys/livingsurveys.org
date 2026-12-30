@@ -1,3 +1,4 @@
+import { subject } from './urls.mjs';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -8,15 +9,15 @@ export function productionPath(file) {
   return '/' + file.replace(/(^|\/)index\.html$/, '$1');
 }
 
-export async function verifyDeployment(directory, base = 'https://sqpe.dev', request = fetch) {
+export async function verifyDeployment(directory, base = subject, request = fetch) {
   const files = (await readdir(directory, { recursive: true, withFileTypes: true }))
     .filter((entry) => entry.isFile() && !entry.name.startsWith('_'))
     .map((entry) => resolve(entry.parentPath, entry.name).slice(resolve(directory).length + 1));
   assert.ok(files.includes('survey/survey.pdf'), 'Incomplete build: missing survey PDF');
   assert.equal(files.filter((file) => /\.pdf$/i.test(file)).length, 1, 'Unexpected PDF in build');
   for (const required of [
-    'survey/index.html',
-    'survey.css',
+    'overview/index.html',
+    'catalog/index.html',
     'survey/survey.bib',
     'index.html',
     '404.html',
@@ -33,7 +34,7 @@ export async function verifyDeployment(directory, base = 'https://sqpe.dev', req
       while (cursor < files.length) {
         const file = files[cursor++];
         const path = productionPath(file);
-        const response = await request(new URL(path, base), {
+        const response = await request(new URL(base + path), {
           cache: 'no-store',
           redirect: 'error',
           signal: AbortSignal.timeout(30_000),
@@ -56,4 +57,4 @@ export async function verifyDeployment(directory, base = 'https://sqpe.dev', req
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href)
-  await verifyDeployment(resolve('dist'));
+  await verifyDeployment(resolve('../dist/sqpe'));

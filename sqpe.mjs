@@ -1,13 +1,12 @@
 import assert from 'node:assert/strict';
 import { copyFile, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
-import { home, esc as e } from './collection.mjs';
+import { esc as e } from './collection.mjs';
 import { page, subjectNav, surveyHeading, heading, downloads } from './pages.mjs';
 
 const prefix = '/sqpe/';
-const base = home + prefix;
 
-// The published SQPE build is the input. Keep the standalone source and
+// The subject preview supplies the article markup. Keep the source and
 // citations intact, and reject unexpected markup instead of losing content.
 function extract(text, pattern) {
   const match = text.match(pattern);
@@ -18,17 +17,10 @@ function decode(text) {
   const entities = { amp: '&', quot: '"', lt: '<', gt: '>', '#39': "'" };
   return text.replace(/&(amp|quot|lt|gt|#39);/g, (_, key) => entities[key]);
 }
-function rebase(text) {
-  return text
-    .replaceAll('https://sqpe.dev/', base)
-    .replaceAll(base + 'survey/#', base + '#')
-    .replaceAll(base + 'survey/"', base + '"');
-}
 function localLinks(text) {
   return text
-    .replace(/(\s(?:href|src|action)=["'])(?:https:\/\/sqpe\.dev)?\/(?!\/)/g, '$1' + prefix)
-    .replaceAll('href="/sqpe/survey/"', 'href="/sqpe/"')
-    .replaceAll('https%3A%2F%2Fsqpe.dev%2F', 'https%3A%2F%2Flivingsurveys.org%2Fsqpe%2F');
+    .replace(/(\s(?:href|src|action)=["'])\/(?!\/)/g, '$1' + prefix)
+    .replaceAll('href="/sqpe/survey/"', 'href="/sqpe/"');
 }
 
 function metadata(html, path) {
@@ -36,43 +28,15 @@ function metadata(html, path) {
     <link rel="alternate" type="application/atom+xml" title="SQPE updates" href="/sqpe/feed.xml">
     <link rel="alternate" type="application/atom+xml" title="SQPE newsletter" href="/sqpe/newsletter/feed.xml">
     <script type="module" src="/sqpe/app.js"></script>`;
-  const data = html.match(/<script type="application\/ld\+json">([^]*?)<\/script>/);
-  if (data) {
-    const json = JSON.parse(
-      rebase(data[1]).replaceAll('for sqpe.dev.', 'for semantic query processing.'),
-    );
-    for (const node of json['@graph']) {
-      if (node['@type'] === 'WebSite') {
-        Object.assign(node, { '@id': home + '/#website', url: home + '/', name: 'Living Surveys' });
-        delete node.description;
-      }
-      if (node.isPartOf) node.isPartOf['@id'] = home + '/#website';
-      if (node['@type'] === 'BreadcrumbList') {
-        node.itemListElement[0] = {
-          ...node.itemListElement[0],
-          name: 'Living Surveys',
-          item: home + '/',
-        };
-      }
-      if (path === '/sqpe/overview/' && node['@type'] === 'WebPage') {
-        node['@id'] = home + path + '#webpage';
-        node.url = home + path;
-      }
-    }
-    meta +=
-      '<script type="application/ld+json">' +
-      JSON.stringify(json).replaceAll('<', '\\u003c') +
-      '</script>';
-  }
+  const data = html.match(/<script type="application\/ld\+json">[^]*?<\/script>/);
+  if (data) meta += data[0];
   if (path === prefix) {
-    meta += rebase(
-      localLinks(
-        html
-          .match(
-            /<meta name="citation_[^>]*>|<link rel="alternate" type="application\/(?:pdf|x-bibtex)"[^>]*>/g,
-          )
-          .join('\n'),
-      ),
+    meta += localLinks(
+      html
+        .match(
+          /<meta name="citation_[^>]*>|<link rel="alternate" type="application\/(?:pdf|x-bibtex)"[^>]*>/g,
+        )
+        .join('\n'),
     );
   }
   return meta;
@@ -186,11 +150,8 @@ function resources(a, path, main) {
 }
 
 function render(html, path, a) {
-  const title = decode(extract(html, /<title>(.*?) — sqpe\.dev<\/title>/));
-  const description = decode(extract(html, /<meta name="description" content="([^"]*)"/)).replace(
-    'for sqpe.dev.',
-    'for semantic query processing.',
-  );
+  const title = decode(extract(html, /<title>(.*?) · Living Surveys<\/title>/));
+  const description = decode(extract(html, /<meta name="description" content="([^"]*)"/));
   const main = localLinks(
     extract(html, /<main id="main"><div class="wrap[^"]*">([^]*)<\/div><\/main>/),
   );
@@ -226,20 +187,14 @@ export async function copySqpe(sourceDir, outputDir, subject) {
         file,
         render(await readFile(source, 'utf8'), prefix + path.replace(/index\.html$/, ''), subject),
       );
-    } else if (path.endsWith('.xml') || path === 'robots.txt') {
-      const xml = rebase(await readFile(source, 'utf8'))
-        .replaceAll(base + 'survey/</loc>', base + 'overview/</loc>')
-        .replaceAll('sqpe.dev updates', 'SQPE updates')
-        .replaceAll('<name>sqpe.dev</name>', '<name>Living Surveys</name>');
-      await writeFile(file, xml);
     } else if (path === 'app.js') {
       const app = await readFile(source, 'utf8');
       await writeFile(
         file,
         app
           .replace(
-            "const td = tr.insertCell();",
-            "const td = tr.insertCell(); td.dataset.system = record.name;",
+            'const td = tr.insertCell();',
+            'const td = tr.insertCell(); td.dataset.system = record.name;',
           )
           .replace("input.value = params.get('q') || ''", "input.value ||= params.get('q') || ''")
           .replace("search.value = params.get('q') || ''", "search.value ||= params.get('q') || ''")

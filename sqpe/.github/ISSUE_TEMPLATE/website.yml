@@ -5,7 +5,7 @@ body:
     id: page
     attributes:
       label: Affected page
-      placeholder: https://sqpe.dev/catalog/
+      placeholder: https://livingsurveys.org/sqpe/catalog/
     validations:
       required: true
   - type: textarea
