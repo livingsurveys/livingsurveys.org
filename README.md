@@ -1,6 +1,6 @@
 # Living Surveys
 
-[Living Surveys](https://livingsurveys.org/) is an open collection of research surveys in data management and machine learning. Each subject has a dated article, a PDF, an independently maintained [catalog](https://livingsurveys.org/catalogs/) and a [People directory](https://livingsurveys.org/people/).
+[Living Surveys](https://livingsurveys.org/) is an open collection of research surveys. Each subject has a dated article, a PDF, an independently maintained [catalog](https://livingsurveys.org/catalogs/) and a [People directory](https://livingsurveys.org/people/).
 
 | Survey                                                                                        | Source records                                                  | Catalog                                                                       | People                                                                      |
 | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------- | ----------------------------------------------------------------------------- | --------------------------------------------------------------------------- |

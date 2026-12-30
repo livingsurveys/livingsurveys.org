@@ -26,8 +26,7 @@ const nav = [
   ['/updates/', 'Updates'],
   ['/about/', 'About'],
 ];
-const tagline =
-  'Open, citable surveys in data management and machine learning, updated as the literature evolves.';
+const tagline = 'Open, citable surveys, updated as the literature evolves.';
 const contribute = project + '/issues/new/choose';
 const links = (a) => `<div class="tools">
 <a href="${a.editions || a.read}survey.pdf">${document} PDF</a>
