@@ -17,8 +17,9 @@ document.addEventListener('keydown', (event) => {
   )
     return;
   event.preventDefault();
-  if (!filters) quick?.form.querySelector('button').focus();
-  (filters?.elements.q || quick).focus();
+  const local = filters?.elements.q || document.querySelector('#people-search, #search');
+  if (!local) quick?.form.querySelector('button').focus();
+  (local || quick)?.focus();
 });
 const normalized = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 function matches(text, query, sqpe = false) {
@@ -183,4 +184,20 @@ if (toc.length) {
   }
   window.addEventListener('scroll', track, { passive: true });
   track();
+}
+
+// Subject resources are ordinary links, available even without scripting.
+const more = document.querySelector('.subject-menu .more');
+if (more) {
+  const closeOutside = (ev) => {
+    if (!more.contains(ev.target)) more.open = false;
+  };
+  document.addEventListener('click', closeOutside);
+  document.addEventListener('focusin', closeOutside);
+  more.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape') {
+      more.open = false;
+      more.querySelector('summary').focus();
+    }
+  });
 }

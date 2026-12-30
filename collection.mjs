@@ -17,7 +17,18 @@ export const subjects = [
     summary:
       'How database systems plan and execute queries whose predicates require interpreting text, images and other data.',
     url: '/sqpe/',
-    read: '/sqpe/survey/',
+    read: '/sqpe/',
+    editions: '/sqpe/survey/',
+    resources: [
+      ['Overview', '/sqpe/overview/'],
+      ['Introduction', '/sqpe/learn/'],
+      ['Research profiles', '/sqpe/research/'],
+      ['Systems', '/sqpe/systems/'],
+      ['Benchmarks', '/sqpe/benchmarks/'],
+      ['Newsletter', '/sqpe/newsletter/'],
+      ['Release history', '/sqpe/updates/'],
+      ['Editorial policy', '/sqpe/about/'],
+    ],
     catalog: '/sqpe/catalog/',
   },
   {

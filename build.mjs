@@ -80,7 +80,7 @@ function searchIndex(path, size) {
 }
 
 try {
-  await copySqpe(resolve(sqpe), stage);
+  await copySqpe(resolve(sqpe), stage, all[0]);
   cpSync('assets', stage, { recursive: true });
   // Preserve the verified HTML and prevent edge-injected scripts.
   save(
@@ -94,7 +94,10 @@ try {
   html('/about/', about(all));
   html('/people/', directory(all, 'people'));
   html('/catalogs/', directory(all, 'catalog'));
-  save('/_redirects', '/catalog /catalogs/ 301\n/catalog/ /catalogs/ 301\n');
+  save(
+    '/_redirects',
+    '/catalog /catalogs/ 301\n/catalog/ /catalogs/ 301\n/sqpe/survey /sqpe/ 301\n/sqpe/survey/ /sqpe/ 301\n',
+  );
   // Preserve the three original machine-readable URLs for existing consumers.
   exportsAt('/catalog/', catalog(all));
   save('/feed.xml', atom(news));

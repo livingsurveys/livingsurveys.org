@@ -32,8 +32,7 @@ test('all site links, article anchors, canonical URLs, and assets resolve', () =
         decodeURIComponent(url.pathname.slice(1)) +
         (url.pathname.endsWith('/') ? 'index.html' : '');
       assert(files.has(dest), file + ' links to missing file ' + dest);
-      if (url.hash && !file.startsWith('sqpe/'))
-        anchors.push([file, dest, decodeURIComponent(url.hash.slice(1))]);
+      if (url.hash) anchors.push([file, dest, decodeURIComponent(url.hash.slice(1))]);
     }
   }
   for (const [page, file, id] of anchors)
@@ -129,7 +128,7 @@ test('SQPE paths, history and contributions point to the integrated repository',
     if (f.endsWith('.html')) assert(!contents(f).includes('github.com/sqpe-dev/'), f);
   }
   assert(
-    contents('sqpe/survey/index.html').includes(
+    contents('sqpe/index.html').includes(
       'livingsurveys/livingsurveys.org/commits/main/sqpe/survey/survey.pdf',
     ),
   );
@@ -193,7 +192,7 @@ test('site identity omits personal credits and retains citation metadata and dis
       assert.doesNotMatch(contents(f), /Edited by Oktie Hassanzadeh/i, f);
       if (f.endsWith('about/index.html')) assert.doesNotMatch(contents(f), /Oktie Hassanzadeh/i, f);
     }
-  assert.doesNotMatch(contents('sqpe/survey/index.html'), /Editor &nbsp;/);
+  assert.doesNotMatch(contents('sqpe/index.html'), /Editor &nbsp;/);
   assert.match(contents('sqpe/about/index.html'), /coauthored SemViews/);
   assert.match(contents('feed.xml'), /<author><name>Living Surveys<\/name>/);
   for (const { slug } of subjects) {

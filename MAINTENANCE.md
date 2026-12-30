@@ -19,6 +19,8 @@ The public directories at `/catalogs/` and `/people/` link to each area and show
 
 The [SQPE project](sqpe/) includes its catalog, research notes, profiles, people, newsletter, survey, standalone build and tests. Its original public web citation continues to point to sqpe.dev. The editorial hold applies to the entire `sqpe/survey/` directory. The release checksum in `sqpe-lock.json` protects the published edition. The source revision fields document the import. They are not build inputs.
 
+The collection renders the published article at [the subject root](https://livingsurveys.org/sqpe/). The old web path `/sqpe/survey/` redirects there. PDF and BibTeX files keep their original paths under `/sqpe/survey/`. The field guide begins at [Overview](https://livingsurveys.org/sqpe/overview/) in the subject’s More menu. `sqpe.mjs` applies the shared page templates to the standalone output during the collection build. Check the integrated article, author permalinks, catalog search and system comparisons when changing the source markup.
+
 Read the [SQPE editorial standards](sqpe/AGENTS.md) before editing this subject. To refresh the SQPE catalog, run `npm --prefix sqpe/catalog test`, commit the two authoritative catalog data files first on the working branch, then run `npm --prefix sqpe ci --ignore-scripts` and `npm --prefix sqpe run catalog:update`. The synchronization step reads the latest local commit for the catalog data and updates the checksums, bylines and pinned snapshot. Include both commits in the release. The collection build rejects stale snapshots.
 
 ## Publication

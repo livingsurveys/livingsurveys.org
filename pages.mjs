@@ -30,8 +30,8 @@ const tagline =
   'Open, citable surveys in data management and machine learning, updated as the literature evolves.';
 const contribute = project + '/issues/new/choose';
 const links = (a) => `<div class="tools">
-<a href="${a.read}survey.pdf">${document} PDF</a>
-<a href="${a.read}survey.bib" download>${citation} BibTeX</a>
+<a href="${a.editions || a.read}survey.pdf">${document} PDF</a>
+<a href="${a.editions || a.read}survey.bib" download>${citation} BibTeX</a>
 <a href="${a.catalog}">${library} Catalog</a>
 <a href="${a.url}people/">${group} People</a>
 </div>`;
@@ -39,14 +39,16 @@ export function page(path, title, body, desc = tagline, meta = '') {
   const isHome = path === '/';
   const peoplePage = path.endsWith('/people/');
   const catalogPage = path.endsWith('/catalog/');
-  const section = peoplePage
-    ? '/people/'
-    : catalogPage
-      ? '/catalogs/'
-      : nav.find(([url]) => url !== '/' && path.startsWith(url))?.[0] || '/';
-  const subject = /^\/[^/]+\/$/.test(path) && !nav.some(([url]) => path === url);
-  const target = subject ? path + 'catalog/' : '/catalogs/';
-  const label = subject ? 'Search this catalog' : 'Search catalogs';
+  const section = /^\/sqpe\/(updates|newsletter)\//.test(path)
+    ? '/updates/'
+    : peoplePage
+      ? '/people/'
+      : catalogPage
+        ? '/catalogs/'
+        : nav.find(([url]) => url !== '/' && path.startsWith(url))?.[0] || '/';
+  const subject = !nav.some(([url]) => url === path) && path.split('/')[1];
+  const target = subject && path !== '/404.html' ? '/' + subject + '/catalog/' : '/catalogs/';
+  const label = target !== '/catalogs/' ? 'Search this catalog' : 'Search catalogs';
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${isHome ? 'Living Surveys' : e(title) + ' · Living Surveys'}</title>
@@ -177,7 +179,7 @@ export function about(all) {
  <h2>Evidence and editorial practice</h2>
  <p>Catalog notes identify the source of each comparison. A publication record establishes bibliographic details and what the abstract reports. A full-text check uses the paper to examine a method or reported result. Documentation describes the provider’s claims. Inspecting an implementation and independently reproducing an experiment require separate evidence.</p>
  <p>AI assists with finding literature, checking sources, drafting text and preparing figures and references. Each survey records the assistance used and discloses relevant authorship overlaps. These are independent publications. Inclusion in a catalog implies neither peer review nor endorsement.</p>
- <h2>Citing a survey</h2><p>Use the dated BibTeX entry accompanying the article. Each subject has one current PDF. The <a href="${project}/commits/main/">revision history</a> records changes to the collection. The <a href="/sqpe/survey/">SQPE survey</a> retains its original citation. Cite the original studies for their results.</p>
+ <h2>Citing a survey</h2><p>Use the dated BibTeX entry accompanying the article. Each subject has one current PDF. The <a href="${project}/commits/main/">revision history</a> records changes to the collection. The <a href="/sqpe/">SQPE survey</a> retains its original citation. Cite the original studies for their results.</p>
  <h2 id="contribute">Contribute</h2>
  <p>Anyone can suggest a missing study, report an error or propose a change. Choose a subject and include a primary source, the relevant record or section and a brief explanation of what the evidence changes. For a correction to a name or affiliation, link to the original byline.</p>
  <p><a href="${e(contribute)}">Suggest a source or correction ${external}</a> · <a href="${project}">Website source ${external}</a></p>
@@ -194,6 +196,11 @@ export const missing = () =>
     '<meta name="robots" content="noindex">',
   );
 
+export function surveyHeading(a, anchor = '#cite') {
+  return `<div class="article-head">
+ <div class="meta"><a href="/">Surveys</a> / Updated ${time(a.date)}</div><h1>${e(a.title)}</h1>
+ ${subjectNav(a, 'Survey', `<div class="tools"><a href="${a.editions || a.read}survey.pdf">${document} PDF</a><a href="${a.editions || a.read}survey.bib" download>${citation} BibTeX</a><a href="${anchor}">Cite this survey</a></div>`)}</div>`;
+}
 export function survey(a) {
   const refs = a.references;
   const inline = (s) =>
@@ -224,9 +231,7 @@ export function survey(a) {
   return page(
     a.url,
     a.title,
-    `<div class="article-head">
- <div class="meta"><a href="/">Surveys</a> / Updated ${time(a.date)}</div><h1>${e(a.title)}</h1>
- ${subjectNav(a, 'Survey', `<div class="tools"><a href="${a.read}survey.pdf">${document} PDF</a><a href="${a.read}survey.bib" download>${citation} BibTeX</a><a href="#cite">Cite this survey</a></div>`)}</div>
+    `${surveyHeading(a)}
  <div class="reader">
  <aside class="contents"><strong class="rubric">Contents</strong>${toc}</aside>
  <article class="prose">
@@ -263,7 +268,10 @@ export function survey(a) {
   );
 }
 
-function subjectNav(a, current, tools) {
+export function subjectNav(a, current, tools = '') {
+  const resources = a.resources
+    ? `<details class="more"><summary>More</summary><div>${a.resources.map(([label, href]) => `<a href="${href}"${current.startsWith(href) ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</div></details>`
+    : '';
   return `<div class="subject-menu">
   <nav aria-label="${e(a.title)}">${[
     ['Survey', a.read],
@@ -274,10 +282,10 @@ function subjectNav(a, current, tools) {
       ([name, href]) =>
         `<a href="${href}"${name === current ? ' aria-current="page"' : ''}>${name}</a>`,
     )
-    .join('')}</nav>
+    .join('')}${resources}</nav>
   ${tools}</div>`;
 }
-function downloads(a) {
+export function downloads(a) {
   return `<div class="exports">Download <a href="${a.downloads}catalog.bib" download>BibTeX</a> <a href="${a.downloads}catalog.csv" download>CSV</a> <a href="${a.downloads}catalog.json" download>JSON</a></div>`;
 }
 function filters(placeholder, options = '') {
@@ -318,7 +326,7 @@ export function directory(all, kind) {
   );
 }
 
-function heading(a, kind, tools) {
+export function heading(a, kind, tools) {
   const parent = kind === 'People' ? 'People' : 'Catalogs';
   return `<div class="article-head">
     <div class="meta"><a href="/${parent.toLowerCase()}/">${parent}</a> / Checked ${time(a.reviewed)}</div>

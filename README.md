@@ -8,6 +8,8 @@
 | [Text-to-SQL Evaluation](https://livingsurveys.org/text2sql-eval/)                            | [Records](text2sql-eval/catalog/records.json)                   | [Catalog](https://livingsurveys.org/text2sql-eval/catalog/)                   | [People](https://livingsurveys.org/text2sql-eval/people/)                   |
 | [Tabular Representation Learning](https://livingsurveys.org/tabular-representation-learning/) | [Records](tabular-representation-learning/catalog/records.json) | [Catalog](https://livingsurveys.org/tabular-representation-learning/catalog/) | [People](https://livingsurveys.org/tabular-representation-learning/people/) |
 
+The SQPE subject also includes a [field guide](https://livingsurveys.org/sqpe/overview/), [research profiles](https://livingsurveys.org/sqpe/research/), [systems comparison](https://livingsurveys.org/sqpe/systems/), [benchmarks](https://livingsurveys.org/sqpe/benchmarks/) and a [newsletter](https://livingsurveys.org/sqpe/newsletter/).
+
 [Suggest a source or correction](https://github.com/livingsurveys/livingsurveys.org/issues/new/choose) · [Contributing](CONTRIBUTING.md) · [Editorial practice](https://livingsurveys.org/about/) · [Updates](https://livingsurveys.org/updates/)
 
 ## Build and preview

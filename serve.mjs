@@ -21,6 +21,10 @@ createServer(async (req, res) => {
       res.writeHead(301, { Location: '/catalogs/' + url.search }).end();
       return;
     }
+    if (url.pathname === '/sqpe/survey/' || url.pathname === '/sqpe/survey') {
+      res.writeHead(301, { Location: '/sqpe/' + url.search }).end();
+      return;
+    }
     let path = resolve(root, '.' + decodeURIComponent(url.pathname));
     if (path !== root && !path.startsWith(root + sep)) {
       res.writeHead(403).end();

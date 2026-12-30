@@ -68,6 +68,12 @@ jobs.push(async () => {
   assert([301, 302, 307, 308].includes(r.status));
   assert.equal(new URL(r.headers.location, home).href, home + '/catalogs/?q=survey');
 });
+for (const path of ['/sqpe/survey', '/sqpe/survey/'])
+  jobs.push(async () => {
+    const r = await request(path);
+    assert.equal(r.status, 301);
+    assert.equal(new URL(r.headers.location, home).href, home + '/sqpe/');
+  });
 const failed = [];
 let retries = 0;
 async function worker() {
@@ -98,7 +104,7 @@ if (failed.length) {
     'Verified ' +
       files.length +
       ' assets including missing-page responses and ' +
-      (subjects.length + 1) +
+      (subjects.length + 3) +
       ' redirects on ' +
       home +
       ' (' +

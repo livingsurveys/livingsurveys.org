@@ -1,46 +1,92 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
 import test from 'node:test';
-import { fileURLToPath } from 'node:url';
-import { copySqpe } from './sqpe.mjs';
+import { readFileSync, readdirSync } from 'node:fs';
+import { subjects, home } from './collection.mjs';
 
-const source = fileURLToPath(new URL('./sqpe/dist/', import.meta.url));
+const read = (path) => readFileSync('dist/sqpe/' + path, 'utf8');
+const files = readdirSync('dist/sqpe', { recursive: true });
+const pages = files.filter((f) => f.endsWith('.html'));
 
-test('SQPE navigation, metadata and data requests remain inside the subject', async (t) => {
-  const root = await mkdtemp(join(tmpdir(), 'living-sqpe-'));
-  t.after(() => rm(root, { recursive: true, force: true }));
-  await copySqpe(source, root);
-  const read = (name) => readFile(join(root, 'sqpe', name), 'utf8');
-  const files = new Set(await readdir(join(root, 'sqpe'), { recursive: true }));
-  assert.ok(!files.has('_headers'));
-  for (const name of files) {
-    if (!name.endsWith('.html')) continue;
-    const page = await read(name);
-    const canonical = 'https://livingsurveys.org/sqpe/' + name.replace(/index\.html$/, '');
-    assert.ok(page.includes(`rel="canonical" href="${canonical}"`), name);
-    assert.equal(page.match(/href="\/"/g)?.length, 1, name);
-    assert.ok(page.includes('Living Surveys</a>'), name);
-    for (const [, raw] of page.matchAll(/\s(?:href|src|action)="([^"]+)"/g)) {
-      if (['/', '/catalogs/', '/people/'].includes(raw) || raw.startsWith('#')) continue;
-      const { origin, pathname } = new URL(raw, canonical);
-      assert.notEqual(origin, 'https://sqpe.dev', raw);
-      if (origin !== 'https://livingsurveys.org') continue;
-      assert.ok(pathname.startsWith('/sqpe/'), raw);
-      const file = pathname.slice('/sqpe/'.length) + (pathname.endsWith('/') ? 'index.html' : '');
-      assert.ok(files.has(file), name + ' links to ' + file);
+test('every SQPE page has the shared site and subject navigation', () => {
+  assert.equal(
+    pages.length,
+    readdirSync('sqpe/dist', { recursive: true }).filter((x) => x.endsWith('.html')).length,
+  );
+  assert(pages.includes('overview/index.html'));
+  assert(!pages.includes('survey/index.html'));
+  assert(readFileSync('dist/_redirects', 'utf8').includes('/sqpe/survey/ /sqpe/ 301'));
+  for (const file of pages) {
+    const html = read(file);
+    assert.equal(html.match(/<h1>/g)?.length, 1, file);
+    assert.equal(html.match(/<header\b/g)?.length, 1, file);
+    assert.equal(html.match(/<footer\b/g)?.length, 1, file);
+    assert(html.includes('class="mast"') && html.includes('class="subject-menu"'), file);
+    assert(html.includes('href="/site.css"') && html.includes('src="/mark.svg"'), file);
+    assert(
+      !/header-inner|class="brand"|sqpe<span>|menu-toggle|sqpe\.dev|\/sqpe\/favicon/.test(
+        html.replace(/<section id="citation"[^]*?<\/section>/, ''),
+      ),
+      file,
+    );
+    for (const url of [
+      '/sqpe/',
+      '/sqpe/catalog/',
+      '/sqpe/people/',
+      ...subjects[0].resources.map(([, path]) => path),
+    ])
+      assert(html.includes('href="' + url + '"'), file + ' ' + url);
+    const json = html.match(/<script type="application\/ld\+json">([^]*?)<\/script>/);
+    if (json) {
+      const graph = JSON.parse(json[1])['@graph'];
+      assert.equal(graph.find((node) => node['@type'] === 'WebSite').name, 'Living Surveys');
+      const node = graph.find((node) => node['@type'].endsWith('Page'));
+      assert.equal(node.url, home + '/sqpe/' + file.replace(/index\.html$/, ''), file);
     }
   }
-  for (const name of ['sitemap.xml', 'feed.xml', 'newsletter/feed.xml']) {
-    const xml = await read(name);
-    assert.ok(xml.includes('https://livingsurveys.org/sqpe/'), name);
-    assert.ok(!xml.includes('https://sqpe.dev/'), name);
+});
+
+test('survey edition, figures, text, bibliography, and data downloads are preserved', () => {
+  const survey = read('index.html');
+  const original = readFileSync('sqpe/dist/survey/index.html', 'utf8');
+  const body = (html) =>
+    html
+      .split('<section id="introduction">')[1]
+      .split('<section id="citation"')[0]
+      .replace(/<[^>]+>/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  assert.equal(body(survey), body(original));
+  assert.deepEqual(
+    survey.match(/<figure\b[^]*?<\/figure>/g),
+    original.match(/<figure\b[^]*?<\/figure>/g),
+  );
+  assert(survey.includes('class="reader"') && survey.includes('class="mobile-index"'));
+  assert(survey.includes('data-copy-bibtex="' + read('survey/survey.bib') + '"'));
+  assert(survey.includes('name="citation_pdf_url" content="' + home + '/sqpe/survey/survey.pdf"'));
+  assert.equal(files.filter((x) => x.endsWith('.pdf')).length, 1);
+  for (const f of files.filter(
+    (f) => /\.(json|csv|bib|pdf)$/.test(f) && !f.endsWith('search.json'),
+  )) {
+    const actual = readFileSync('dist/sqpe/' + f),
+      original = readFileSync('sqpe/dist/' + f);
+    assert(actual.equals(original), f);
   }
-  assert.ok((await read('app.js')).includes("fetch('/sqpe/profiles.json')"));
-  for (const name of ['catalog.json', 'survey/survey.pdf', 'survey/survey.bib']) {
-    assert.deepEqual(await readFile(join(root, 'sqpe', name)), await readFile(join(source, name)));
+});
+
+test('profiles, contributors, feeds and comparison data remain local to SQPE', () => {
+  for (const file of ['sitemap.xml', 'feed.xml', 'newsletter/feed.xml']) {
+    assert(read(file).includes(home + '/sqpe/'));
+    assert(!read(file).includes('sqpe.dev'));
   }
-  const bib = await read('survey/survey.bib');
-  assert.ok((await read('survey/index.html')).includes(`data-copy-bibtex="${bib}"`));
+  assert(read('app.js').includes("fetch('/sqpe/profiles.json')"));
+  assert(read('app.js').includes('td.dataset.system = record.name'));
+  const people = read('people/index.html');
+  const catalog = read('catalog/index.html');
+  assert.equal(
+    people.match(/class="permalink"/g).length,
+    JSON.parse(read('people/data.json')).people.length,
+  );
+  for (const { id } of JSON.parse(read('catalog.json')))
+    assert(catalog.includes('id="' + id + '"'), id);
+  assert(catalog.includes('https%3A%2F%2Flivingsurveys.org%2Fsqpe%2Fcatalog'));
 });
