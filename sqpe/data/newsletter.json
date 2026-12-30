@@ -1,0 +1,912 @@
+{
+  "policy": {
+    "minimumUpdates": 3,
+    "minimumDirectUpdates": 1
+  },
+  "items": [
+    {
+      "id": "semreuse-v1",
+      "title": "SemReuse: auditing reused filter results",
+      "date": "2026-10-12",
+      "kind": "Research",
+      "scope": "direct",
+      "summary": "SemReuse proposes storing semantic-filter outputs as materialized views and using inferred predicate relationships to provisionally accept or skip tuples. A pooled stratified audit checks the resulting answer and triggers additional evaluations when needed.",
+      "implication": "Its contribution is a certification procedure around fallible reuse decisions. The abstract reports up to 15.4× fewer evaluations in its experiments; this does not establish savings for every workload.",
+      "recordIds": ["semreuse"],
+      "sources": [
+        {
+          "label": "Preprint and abstract",
+          "url": "https://arxiv.org/abs/2610.16035"
+        }
+      ]
+    },
+    {
+      "id": "semviews-v1",
+      "title": "SemViews: prior labels guide fresh certification",
+      "date": "2026-10-08",
+      "kind": "Research",
+      "scope": "direct",
+      "summary": "SemViews uses prior query labels, embeddings and helper scores to order tuples, then certifies the answer with fresh stratified oracle samples. The preprint reports 28–45% fewer oracle calls across four workloads.",
+      "implication": "Both SemViews and SemReuse study certified reuse, but their use of prior state and auditing procedures differ. Their reported savings should not be read as a head-to-head comparison.",
+      "recordIds": ["semviews"],
+      "sources": [
+        {
+          "label": "Preprint and abstract",
+          "url": "https://arxiv.org/abs/2610.12768"
+        }
+      ]
+    },
+    {
+      "id": "nousdb-v2",
+      "title": "NousDB: token costs enter query planning",
+      "date": "2026-10-21",
+      "kind": "Research",
+      "scope": "direct",
+      "summary": "NousDB’s October 21 revision describes a DataFusion-based engine with semantic algebra, token histograms and batching under context-window constraints. The first version appeared October 20.",
+      "implication": "Token volume and batching fidelity become planning concerns alongside relational rewrites. The profile retains the paper’s claims as author-reported results.",
+      "recordIds": ["nousdb"],
+      "sources": [
+        {
+          "label": "Preprint and version history",
+          "url": "https://arxiv.org/abs/2610.28551"
+        }
+      ]
+    },
+    {
+      "id": "jevdb-v1",
+      "title": "JEVDB: decision models and join pruning",
+      "date": "2026-10-01",
+      "kind": "Research",
+      "scope": "direct",
+      "summary": "JEVDB uses typed decision models for filters, joins, classification and ranking, with selective escalation to generative models. Its join execution combines relational reduction with semantic candidate screening.",
+      "implication": "This explores a different execution choice from generating text for every decision. The reported evaluations use SemBench and the join-oriented Shelob workload.",
+      "recordIds": ["jevdb"],
+      "sources": [
+        {
+          "label": "Preprint and abstract",
+          "url": "https://arxiv.org/abs/2610.02046"
+        }
+      ]
+    },
+    {
+      "id": "variance-v1",
+      "title": "Repeatability is an evaluation dimension",
+      "date": "2026-10-09",
+      "kind": "Research",
+      "scope": "direct",
+      "summary": "Same Query, Different Answer studies repeated executions of semantic workloads at temperature zero. It distinguishes changes to individual operator decisions, complete answers and aggregate quality.",
+      "implication": "A stable average score need not mean a stable answer. Repeated execution and item-level reporting are relevant when comparing engines or validating a cached result.",
+      "recordIds": ["run-to-run-variance"],
+      "sources": [
+        {
+          "label": "Preprint and abstract",
+          "url": "https://arxiv.org/abs/2610.13823"
+        }
+      ]
+    },
+    {
+      "id": "cadenza-publication",
+      "title": "CADENZA: exposing tasks inside an operator",
+      "date": "2026-09-29",
+      "kind": "Research",
+      "scope": "direct",
+      "summary": "The PACMMOD publication develops intent-specific task DAGs and task-extended relational algebra for semantic operators. It is associated with SIGMOD 2027; the preprint was already available in June 2026.",
+      "implication": "The newly added profile covers a previously cataloged source. Planning includes task decomposition and routing, rather than treating each semantic call as a single fixed implementation.",
+      "recordIds": ["arxiv-2606-29151"],
+      "sources": [
+        {
+          "label": "Preprint and abstract",
+          "url": "https://arxiv.org/abs/2606.29151"
+        },
+        {
+          "label": "Published paper",
+          "url": "https://doi.org/10.1145/3837103"
+        },
+        {
+          "label": "Publisher citation record and online publication date",
+          "url": "https://doi.org/10.14778/3811243.3811249"
+        }
+      ]
+    },
+    {
+      "id": "snowflake-cache-2026-09-29",
+      "title": "Snowflake caches identical calls within a query",
+      "date": "2026-09-29",
+      "kind": "Product",
+      "scope": "direct",
+      "summary": "Snowflake documents automatic, best-effort response caching for identical AI_COMPLETE text calls within a single query. Cache hits are not billed.",
+      "implication": "This is exact-call reuse within one execution. It does not provide the cross-query, predicate-level certification studied by the reuse papers.",
+      "recordIds": ["snowflake-response-caching", "snowflake"],
+      "sources": [
+        {
+          "label": "Official release note",
+          "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-09-29-cortex-response-caching"
+        }
+      ]
+    },
+    {
+      "id": "databricks-extraction-2026-10-02",
+      "title": "Databricks updates extraction and chart parsing",
+      "date": "2026-10-02",
+      "kind": "Product",
+      "scope": "direct",
+      "summary": "Databricks’ October 2 release notes describe a new standard-mode ai_extract checkpoint, with a vendor-reported 2.3× speed improvement and higher quality at unchanged cost. ai_parse_document also returns chart data as structured JSON.",
+      "implication": "These are changes to extraction functions. The announcement does not establish an end-to-end semantic-query optimization result.",
+      "recordIds": ["databricks-extraction-october-2026", "databricks"],
+      "sources": [
+        {
+          "label": "Official October release notes",
+          "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/october"
+        }
+      ]
+    },
+    {
+      "id": "imlane-library",
+      "title": "IMLane: separating inference and database scheduling",
+      "date": "2026-09-01",
+      "kind": "Research",
+      "scope": "adjacent",
+      "summary": "IMLane uses process-level AI-function execution and separates inference scheduling from the database scheduler. Its publication and abstract describe integrations with OceanBase and DuckDB.",
+      "implication": "New to this catalog, but earlier than this issue’s reporting window. It concerns execution of AI functions, including predictive models, rather than a new semantic-operator language.",
+      "recordIds": ["imlane"],
+      "sources": [
+        {
+          "label": "DuckDB publication listing",
+          "url": "https://duckdb.org/library/imlane/"
+        },
+        {
+          "label": "PVLDB paper",
+          "url": "https://www.vldb.org/pvldb/vol19/p4223-xu.pdf"
+        }
+      ]
+    },
+    {
+      "id": "fdj-preprint",
+      "title": "Featurized-Decomposition Join: pruning through features",
+      "date": "2025-12-05",
+      "kind": "Research",
+      "scope": "direct",
+      "summary": "FDJ extracts features and combines inexpensive comparisons to prune semantic-join candidates, with statistical quality guarantees described in the preprint.",
+      "implication": "This newly profiled paper was already in the bibliography. Its verified preprint date is December 2025, so it is background reading rather than a new October result.",
+      "recordIds": ["arxiv-2512-05399"],
+      "sources": [
+        {
+          "label": "Preprint and abstract",
+          "url": "https://arxiv.org/abs/2512.05399"
+        }
+      ]
+    },
+    {
+      "id": "snowflake-evaluation-optimization",
+      "title": "Snowflake adds evaluation and configuration search",
+      "date": "2026-09-21",
+      "kind": "Product",
+      "scope": "direct",
+      "summary": "Two public previews support measuring AI-function quality, cost and consistency, and searching prompt/model configurations against a common dataset and metric. A selected configuration can become a reusable SQL AI function.",
+      "implication": "These September 21 announcements precede the reporting window. They supply context for function-level optimization; they do not establish joint optimization of an entire relational plan.",
+      "recordIds": ["ref-201f6dcd0dc2", "ref-d6b532935920", "snowflake"],
+      "sources": [
+        {
+          "label": "Evaluation preview",
+          "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-09-21-ai-function-evaluation-preview"
+        },
+        {
+          "label": "Optimization preview",
+          "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-09-21-ai-function-optimization-preview"
+        }
+      ]
+    },
+    {
+      "id": "bigquery-graph-ga",
+      "title": "BigQuery Graph reaches general availability",
+      "date": "2026-09-01",
+      "kind": "Product",
+      "scope": "adjacent",
+      "summary": "Google’s September 1 announcement describes native GQL graph traversal alongside SQL, with access to BigQuery ML and AI functions in the same query.",
+      "implication": "This is older, adjacent infrastructure for combining graph, relational and model-based computation. It is not evidence of a new semantic-operator optimization technique.",
+      "recordIds": ["bigquery-graph-ga", "bigquery"],
+      "sources": [
+        {
+          "label": "Official announcement",
+          "url": "https://cloud.google.com/blog/products/data-analytics/bigquery-graph-connecting-data-and-ai-at-scale/"
+        }
+      ]
+    },
+    {
+      "id": "tada-atoms-v1",
+      "title": "TADA-Agent: materializing semantic outputs for exact analysis",
+      "date": "2026-10-26",
+      "kind": "Research",
+      "scope": "direct",
+      "summary": "This preprint defines two query-driven operations for text analysis: Tagging produces a value for each input item, while Categorization produces a category table. TADA-Agent materializes these outputs for subsequent SQL or Python computation.",
+      "implication": "The authors evaluate complete analysis workflows on 40 TABench requests. Their comparison uses a held-out TADA reference run and native execution paths; the abstract does not establish a general accuracy guarantee or isolate an optimizer improvement.",
+      "recordIds": ["tada-semantic-atoms"],
+      "sources": [
+        {
+          "label": "Preprint, abstract and version history",
+          "url": "https://arxiv.org/abs/2610.34860"
+        }
+      ]
+    },
+    {
+      "id": "snowflake-agentic-parse-preview",
+      "title": "Snowflake previews visual processing inside AI_PARSE_DOCUMENT",
+      "date": "2026-10-28",
+      "kind": "Product",
+      "scope": "direct",
+      "summary": "AGENTIC mode enters public preview. Snowflake describes a SQL function that identifies visual content, selects processing actions, and returns document text and layout alongside visual summaries or structured extraction results.",
+      "implication": "This expands document-processing behavior to charts, tables and diagrams under managed orchestration. These are vendor-documented capabilities; the release note provides no independent comparison of extraction quality or query cost.",
+      "recordIds": ["snowflake-agentic-parse", "snowflake"],
+      "sources": [
+        {
+          "label": "Official public-preview announcement",
+          "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-10-28-ai-parse-document-agentic-mode-preview"
+        }
+      ]
+    },
+    {
+      "id": "databricks-ai-permissions-ga",
+      "title": "Databricks makes task-specific AI-function permissions generally available",
+      "date": "2026-10-27",
+      "kind": "Product",
+      "scope": "direct",
+      "summary": "Unity Catalog permissions can govern task-specific functions in the system.ai schema. The October 27 announcement marks general availability; account-team enablement is still required.",
+      "implication": "Administrators can restrict which AI functions users may invoke. The documented controls exclude ai_query, whose model-serving endpoint uses separate permissions. This changes operational governance rather than query-plan optimization.",
+      "recordIds": ["databricks-ai-function-permissions", "databricks"],
+      "sources": [
+        {
+          "label": "Dated release announcement",
+          "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/october"
+        },
+        {
+          "label": "Permissions, requirements and limitations",
+          "url": "https://docs.databricks.com/aws/en/large-language-models/ai-functions-uc-permissions"
+        }
+      ]
+    },
+    {
+      "id": "bigquery-count-tokens-ga",
+      "title": "BigQuery makes input-token estimation generally available",
+      "date": "2026-10-27",
+      "kind": "Product",
+      "scope": "adjacent",
+      "summary": "AI.COUNT_TOKENS estimates the token count of a text prompt using model-specific tokenization rules. Google lists its general availability in the October 27 release notes.",
+      "implication": "Token estimates can inform input-cost analysis before invoking an AI function. They exclude thinking and output tokens and do not by themselves provide a complete query-cost estimate or an optimization policy.",
+      "recordIds": ["bigquery-count-tokens", "bigquery"],
+      "sources": [
+        {
+          "label": "Dated release announcement",
+          "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#October_27_2026"
+        },
+        {
+          "label": "Function semantics and limitations",
+          "url": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-count-tokens"
+        }
+      ]
+    },
+    {
+      "id": "octopus-v1-background",
+      "title": "Background: OCTOPUS stores model judgments as relational data",
+      "date": "2026-10-23",
+      "kind": "Research",
+      "scope": "direct",
+      "summary": "OCTOPUS proposes tags and tag operators to retain model judgments in database relations. Relationships between predicates guide reuse, elimination, test simplification and search order across queries.",
+      "implication": "The preprint predates this issue’s reporting window and is included as newly verified background. Its abstract reports a prototype evaluation on the movie scenario of SemBench; this does not establish certified correctness of reused judgments.",
+      "recordIds": ["octopus-tag-model"],
+      "sources": [
+        {
+          "label": "Preprint, abstract and version history",
+          "url": "https://arxiv.org/abs/2610.32586"
+        }
+      ]
+    },
+    {
+      "id": "seqoflow-v1",
+      "title": "SeqoFlow: adapting plans and scheduling together",
+      "date": "2026-11-03",
+      "kind": "Research",
+      "scope": "direct",
+      "summary": "The SeqoFlow preprint studies concurrent semantic queries whose operator costs and selectivities change during execution. It proposes batch-level plan adaptation and preemption, guided by speculative estimates of remaining model work.",
+      "implication": "This connects decisions within a query to scheduling across queries. The abstract reports latency improvements over several baselines, but publication-record review does not establish performance for other workloads or verify the implementation.",
+      "recordIds": ["seqoflow"],
+      "sources": [
+        {
+          "label": "Preprint and version history",
+          "url": "https://arxiv.org/abs/2611.04248"
+        },
+        {
+          "label": "Author repository",
+          "url": "https://github.com/Seurgul/SeqoFlow"
+        }
+      ]
+    },
+    {
+      "id": "snowflake-extract-nov02",
+      "title": "Snowflake updates document extraction in public preview",
+      "date": "2026-11-02",
+      "kind": "Product",
+      "scope": "direct",
+      "summary": "Snowflake raises the AI_EXTRACT document limit from 125 to 1,000 pages and updates multi-field extraction. With cross-region inference enabled, the update applies without SQL changes or a price change; scale_factor values are now ignored.",
+      "implication": "Snowflake reports improved accuracy in its own evaluation. Cross-region inference is required: deployments without it continue to use the previous version. The announcement does not supply an independent workload comparison.",
+      "recordIds": ["snowflake-extract-november-2026", "snowflake"],
+      "sources": [
+        {
+          "label": "Official public-preview announcement",
+          "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-11-02-ai-extract"
+        }
+      ]
+    },
+    {
+      "id": "databricks-ai-tasks-beta",
+      "title": "Databricks adds incremental AI Function tasks",
+      "date": "2026-11-04",
+      "kind": "Product",
+      "scope": "direct",
+      "summary": "The beta adds job tasks for ai_parse_document, ai_extract and ai_classify over files or table rows. Results are stored in a managed Unity Catalog table, with later runs processing changed inputs and removing results for deleted inputs.",
+      "implication": "This provides incremental execution for a configured task. Changed extraction fields or instructions apply only to subsequently processed inputs; reprocessing all inputs requires a new output table. Workspace preview enablement and the documented input-tracking requirements still apply.",
+      "recordIds": ["databricks-ai-function-tasks", "databricks"],
+      "sources": [
+        {
+          "label": "Dated beta announcement",
+          "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/november"
+        },
+        {
+          "label": "Task semantics and limitations",
+          "url": "https://docs.databricks.com/aws/en/jobs/tasks/ai-functions/"
+        }
+      ]
+    },
+    {
+      "id": "databricks-runtime-support-announcement",
+      "title": "Databricks announces a February AI Functions runtime requirement",
+      "date": "2026-11-05",
+      "kind": "Product",
+      "scope": "direct",
+      "summary": "Starting February 1, 2027, SQL calls to AI Functions that currently require Databricks Runtime 15.4 LTS or above will require Runtime 17.3 LTS or above. The announcement excludes ai_forecast, ai_top_drivers, ai_detect_anomalies, ai_predict_class, ai_predict_value, vector_search and the AI Functions REST API.",
+      "implication": "This is advance notice, not a removal already in effect. Existing SQL workloads on older runtimes need a migration plan before the announced change. Correction, November 15, 2026: the deadline and exemptions have been updated to match the current official notice; this item previously stated January 2027 and listed ai_similarity as exempt.",
+      "recordIds": ["databricks-ai-runtime-support", "databricks"],
+      "sources": [
+        {
+          "label": "Official November 5 announcement",
+          "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/november#upcoming-removal-of-ai-functions-support-on-older-runtimes"
+        }
+      ]
+    },
+    {
+      "id": "probe-v1-background",
+      "title": "Background: PROBE targets rare positive matches",
+      "date": "2026-11-01",
+      "kind": "Research",
+      "scope": "direct",
+      "summary": "PROBE combines selectivity-adaptive sampling, a learned proxy, graph-based score refinement and calibrated routing to a model. Its preprint evaluates highly selective multimodal queries from SemBench and LRO-Bench.",
+      "implication": "The November 1 submission was discovered after the previous issue and is included as background. Its reported speed and F1 tradeoff is empirical; it should not be interpreted as a certified accuracy guarantee.",
+      "recordIds": ["probe-semantic-queries"],
+      "sources": [
+        {
+          "label": "Preprint and version history",
+          "url": "https://arxiv.org/abs/2611.01454"
+        },
+        {
+          "label": "Versioned abstract",
+          "url": "https://arxiv.org/html/2611.01454v1"
+        }
+      ]
+    },
+    {
+      "id": "snowflake-page-filtering-2026-11-10",
+      "title": "Page selection before document extraction",
+      "date": "2026-11-10",
+      "kind": "Product",
+      "scope": "direct",
+      "summary": "AI_EXTRACT and AI_PARSE_DOCUMENT accept FL_FILTER_PAGES for individual pages, ranges and per-document page selection.",
+      "implication": "Selecting pages can reduce the evidence passed to extraction; the application must still identify the relevant pages.",
+      "recordIds": ["snowflake"],
+      "sources": [
+        {
+          "label": "Official announcement",
+          "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-11-10-fl-filter-pages"
+        }
+      ]
+    },
+    {
+      "id": "databricks-ai-task-bundles-beta",
+      "title": "AI Function tasks in deployment bundles (Beta)",
+      "date": "2026-11-13",
+      "kind": "Product",
+      "scope": "direct",
+      "summary": "Declarative Automation Bundles support AI Function tasks in Beta; distinct from November 4 task introduction.",
+      "implication": "This extends task deployment rather than introducing a new semantic operator or optimizer.",
+      "recordIds": ["databricks"],
+      "sources": [
+        {
+          "label": "Official announcement",
+          "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/november"
+        }
+      ]
+    },
+    {
+      "id": "snowflake-extract-citations-preview",
+      "title": "Source citations for extraction (Preview)",
+      "date": "2026-11-18",
+      "kind": "Product",
+      "scope": "direct",
+      "summary": "Preview citations provide page numbers and bounding boxes or text offsets for extracted fields, optionally alongside extraction scores.",
+      "implication": "Source locations support review of extracted fields; citations alone do not certify that a result is correct.",
+      "recordIds": ["snowflake"],
+      "sources": [
+        {
+          "label": "Official announcement",
+          "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-11-18-ai-extract-citations"
+        }
+      ]
+    },
+    {
+      "id": "snowflake-prompt-caching-ga",
+      "title": "Automatic prompt-prefix caching for AI_COMPLETE",
+      "date": "2026-11-18",
+      "kind": "Product",
+      "scope": "direct",
+      "summary": "Automatic shared-prefix caching generally available for AI_COMPLETE; distinct from September response caching. Vendor cost and latency claims not independently reproduced.",
+      "implication": "Prefix reuse is distinct from the response caching covered in September. Cost and latency benefits are vendor claims, not independently reproduced measurements.",
+      "recordIds": ["snowflake"],
+      "sources": [
+        {
+          "label": "Official announcement",
+          "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-11-18-cortex-prompt-caching"
+        }
+      ]
+    },
+    {
+      "id": "bigquery-ai-index-preview",
+      "title": "BigQuery AI indexes for natural-language search",
+      "date": "2026-11-19",
+      "kind": "Product",
+      "scope": "adjacent",
+      "summary": "BigQuery added preview support for creating AI indexes over table columns and querying them with AI.SEARCH.",
+      "implication": "BigQuery handles embedding generation and model management for the indexed search workflow.",
+      "recordIds": ["bigquery"],
+      "sources": [
+        {
+          "label": "Official release note",
+          "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#November_19_2026"
+        }
+      ]
+    },
+    {
+      "id": "snowflake-ai-extract-accuracy-preview",
+      "title": "Snowflake previews updated AI_EXTRACT behavior",
+      "date": "2026-11-20",
+      "kind": "Product",
+      "scope": "direct",
+      "summary": "Snowflake reports improved extraction of fields, lists and tables, including documents with complex layouts.",
+      "implication": "The preview applies automatically with cross-region inference enabled. Extraction accuracy was not independently evaluated.",
+      "recordIds": ["snowflake"],
+      "sources": [
+        {
+          "label": "Official release note",
+          "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-11-20-ai-extract-accuracy"
+        }
+      ]
+    },
+    {
+      "id": "databricks-ai-mask-v2-beta",
+      "title": "Databricks adds an opt-in ai_mask signature",
+      "date": "2026-11-23",
+      "kind": "Product",
+      "scope": "adjacent",
+      "summary": "Databricks introduced a beta ai_mask signature that takes a list of system-defined classifiers and uses a Databricks detection model.",
+      "implication": "SQL callers opt in to version 2.0 explicitly. Version 1.0 remains the default.",
+      "recordIds": ["databricks"],
+      "sources": [
+        {
+          "label": "Official release note",
+          "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/november"
+        }
+      ]
+    },
+    {
+      "id": "decidesql-preprint-v1",
+      "title": "Testing decision models against two references",
+      "date": "2026-12-01",
+      "kind": "Research",
+      "scope": "direct",
+      "summary": "Two companion preprints describe DecideSQL and its evaluation. The system report explains how DuckDB queries reuse model decisions and compute answer probabilities. The experimental study compares decision models, language models and cascades on SemBench and DecideBench under two choices of reference.",
+      "implication": "The reference used for calibration and scoring can affect the apparent value of escalating a predicate to a larger model.",
+      "recordIds": ["decidesql-decision-models", "decidesql-system-report"],
+      "sources": [
+        {
+          "label": "Experimental study",
+          "url": "https://arxiv.org/abs/2612.00949"
+        },
+        {
+          "label": "DecideSQL system report",
+          "url": "https://arxiv.org/abs/2612.00962"
+        }
+      ]
+    },
+    {
+      "id": "bigquery-drive-objectrefs-preview",
+      "title": "Google Drive files as inputs to BigQuery AI functions",
+      "date": "2026-12-01",
+      "kind": "Product",
+      "scope": "adjacent",
+      "summary": "BigQuery added preview support for representing Google Drive files as ObjectRef values. SQL queries can pass these references to generative AI functions for multimodal analysis.",
+      "implication": "The preview requires project allowlisting and uses the querying user’s Google Account credentials to access Drive objects.",
+      "recordIds": ["bigquery"],
+      "sources": [
+        {
+          "label": "BigQuery release notes",
+          "url": "https://docs.cloud.google.com/bigquery/docs/release-notes#December_01_2026"
+        }
+      ]
+    },
+    {
+      "id": "snowflake-ai-function-definitions-ga",
+      "title": "Declarative deployment of user-defined AI functions",
+      "date": "2026-12-03",
+      "kind": "Product",
+      "scope": "adjacent",
+      "summary": "Snowflake made declarative management of user-defined AI functions generally available. DEFINE AI FUNCTION places a function definition in a DCM project. CREATE OR ALTER AI FUNCTION applies a definition to a new or existing function.",
+      "implication": "Teams can keep the SQL definition of an AI function alongside the other database objects they deploy.",
+      "recordIds": ["snowflake"],
+      "sources": [
+        {
+          "label": "Snowflake release note",
+          "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-12-03-dcm-define-ai-function-ga"
+        }
+      ]
+    },
+    {
+      "id": "swan-aisql-preprint",
+      "title": "Sharing model answers across rows in DuckDB",
+      "date": "2026-12-07",
+      "kind": "Research",
+      "scope": "direct",
+      "summary": "The SWAN-AISQL preprint describes a DuckDB extension that shares each semantic operator’s answer across rows with the same input. For joins, the engine can discard candidate matches before it materializes the joined tuples.",
+      "implication": "The number of distinct inputs and the number of rows that reuse each answer both affect the cost of evaluating a predicate.",
+      "recordIds": ["swan-aisql"],
+      "sources": [
+        {
+          "label": "SWAN-AISQL preprint",
+          "url": "https://arxiv.org/abs/2612.10198"
+        }
+      ]
+    },
+    {
+      "id": "snowflake-sensitive-classification-ai-mode-ga",
+      "title": "Model-assisted sensitive-data classification in Snowflake",
+      "date": "2026-12-07",
+      "kind": "Product",
+      "scope": "adjacent",
+      "summary": "Snowflake made AI mode for sensitive-data classification generally available in supported AWS and Azure regions. A classification profile can use a service-selected model to identify additional semantic categories.",
+      "implication": "A classification profile can retain the same configuration while Snowflake changes the model used to assign categories.",
+      "recordIds": ["snowflake"],
+      "sources": [
+        {
+          "label": "General availability announcement",
+          "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-12-07-sensitive-data-classification-ai-mode-ga"
+        },
+        {
+          "label": "Classification mode documentation",
+          "url": "https://docs.snowflake.com/en/user-guide/classify-intro#label-classify-ai-mode"
+        }
+      ]
+    },
+    {
+      "id": "csvstorm-preprint",
+      "title": "Testing whether a parser recovers the whole table",
+      "date": "2026-12-08",
+      "kind": "Research",
+      "scope": "adjacent",
+      "summary": "CSVStorm includes 68 CSV files with structural problems and one clean control. The authors score a reconstruction by exact agreement with a human-verified table. Their best hybrid parser, which combines deterministic parsing with targeted model inspection, recovered 84.1% of the benchmark files exactly. The strongest conventional baseline recovered 55.1%.",
+      "implication": "A parser can return rows while assigning values to the wrong headers. Whole-table scoring makes those errors visible before the data reaches a query engine.",
+      "recordIds": ["csvstorm"],
+      "sources": [
+        {
+          "label": "Agentic Parsing preprint",
+          "url": "https://arxiv.org/abs/2612.13274"
+        }
+      ]
+    },
+    {
+      "id": "snowflake-ai-extract-december-ga",
+      "title": "Updated document extraction reaches general availability",
+      "date": "2026-12-10",
+      "kind": "Product",
+      "scope": "adjacent",
+      "summary": "Snowflake made the November AI_EXTRACT improvements generally available. With cross-region inference enabled, the function can process documents up to 1,000 pages and return a combined result for multiple fields. Accounts without cross-region inference continue to use the previous version.",
+      "implication": "The same SQL call can use different extraction behavior across accounts. The cross-region inference setting matters when comparing results.",
+      "recordIds": ["snowflake"],
+      "sources": [
+        {
+          "label": "December general-availability announcement",
+          "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-12-10-ai-extract-accuracy-ga"
+        },
+        {
+          "label": "November preview announcement",
+          "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-11-20-ai-extract-accuracy"
+        }
+      ]
+    },
+    {
+      "id": "raptor-preprint",
+      "date": "2026-12-16",
+      "title": "An agent searches for semantic query plans",
+      "scope": "direct",
+      "kind": "Research",
+      "summary": "RAPTOR inspects the data and measures candidate plans on an optimization subset. Its agent uses these observations to propose further operator and plan rewrites.",
+      "implication": "Searching for a plan also costs money. In the December 24 revision, the authors select MOAR plans that match RAPTOR’s quality on the optimization subset. Across the evaluated workloads, those MOAR plans cost an average of 4.85 times as much to execute. The authors report the cost of finding the plans separately.",
+      "recordIds": ["raptor"],
+      "sources": [
+        {
+          "label": "RAPTOR preprint",
+          "url": "https://arxiv.org/abs/2612.26961"
+        },
+        {
+          "label": "Author repository",
+          "url": "https://github.com/mitdbg/RAPTOR"
+        },
+        {
+          "label": "December 24 revision, Table 3",
+          "url": "https://arxiv.org/pdf/2612.26961v2"
+        }
+      ]
+    },
+    {
+      "id": "vectraflow-d-release",
+      "date": "2026-12-15",
+      "title": "Standing semantic queries over arriving records",
+      "scope": "direct",
+      "kind": "Research",
+      "summary": "VectraFlow-D keeps queries active as records arrive. Operators can decide whether a record matches a question or continues a semantic window. The release includes a Python library and a workbench for inspecting execution.",
+      "implication": "Query state carries decisions between arrivals. The report documents this execution model and leaves comparative performance open.",
+      "recordIds": ["vectraflow-d"],
+      "sources": [
+        {
+          "label": "Release report",
+          "url": "https://arxiv.org/abs/2612.25349"
+        },
+        {
+          "label": "Project and demonstrations",
+          "url": "https://database.cs.brown.edu/vectraflow-d/"
+        }
+      ]
+    },
+    {
+      "id": "databricks-ai-functions-usage-tracking",
+      "date": "2026-12-15",
+      "title": "Request-level usage records for Databricks AI Functions",
+      "scope": "adjacent",
+      "kind": "Product",
+      "summary": "Databricks records the caller, latency, and failures of AI Functions requests in system.ai_gateway.usage. For ai_parse_document the table also records successful and failed page counts.",
+      "implication": "For document parsing, page counts show how much of an input completed even when a request-level count alone would hide partial failures.",
+      "recordIds": ["databricks"],
+      "sources": [
+        {
+          "label": "December release note",
+          "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/december#ai-functions-usage-tracking"
+        },
+        {
+          "label": "Usage table documentation",
+          "url": "https://docs.databricks.com/aws/en/ai-gateway/usage-tracking"
+        }
+      ]
+    },
+    {
+      "id": "farsight-preprint",
+      "date": "2026-12-23",
+      "title": "Farsight asks which model outputs can still change a SQL result",
+      "scope": "direct",
+      "kind": "Research",
+      "summary": "Farsight declares model outputs as virtual columns. SQL probes narrow enrichment to cells that can still affect the answer. Computed values persist for subsequent queries.",
+      "implication": "Under the declared-domain assumption, the authors show that these probes can skip model calls while preserving the result of full enrichment. The comparison holds the supplied values fixed.",
+      "recordIds": ["farsight"],
+      "sources": [
+        {
+          "label": "Farsight preprint",
+          "url": "https://arxiv.org/abs/2612.38503"
+        }
+      ]
+    },
+    {
+      "id": "multimodal-rag-search-preprint",
+      "date": "2026-12-21",
+      "title": "Multimodal retrieval in PostgreSQL and SQLite",
+      "scope": "adjacent",
+      "kind": "Research",
+      "summary": "Roy and Ray evaluate search over images and text in two vector-relational database configurations. Their workloads include a nutrition application and synthetic data for studying scale.",
+      "implication": "A query that retrieves candidates by embedding similarity has a different evaluation target from a semantic filter that must identify all qualifying rows. The study provides a point of comparison for the retrieval step.",
+      "recordIds": ["multimodal-rag-search"],
+      "sources": [
+        {
+          "label": "Retrieval study",
+          "url": "https://arxiv.org/abs/2612.35915"
+        }
+      ]
+    },
+    {
+      "id": "databricks-ai-functions-batch-ga",
+      "date": "2026-12-22",
+      "title": "Databricks adds decision queries to its generally available batch API",
+      "scope": "direct",
+      "kind": "Product",
+      "summary": "The asynchronous AI Functions API accepts batches of ai_decide requests. That function evaluates questions about each input and returns probabilities, choices or scores.",
+      "implication": "External applications can submit and monitor a batch of semantic decisions. The API documents the execution interface. Query-plan selection and answer quality require separate evidence.",
+      "recordIds": ["databricks"],
+      "sources": [
+        {
+          "label": "December 22 release note",
+          "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/december#ai-functions-asynchronous-api-is-now-generally-available"
+        },
+        {
+          "label": "Batch API",
+          "url": "https://docs.databricks.com/api/ai-functions/v1/batch"
+        },
+        {
+          "label": "Decision function",
+          "url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/ai_decide"
+        }
+      ]
+    },
+    {
+      "id": "miqro-preprint",
+      "date": "2026-12-27",
+      "title": "Miqro revises a semantic filter while it runs",
+      "scope": "direct",
+      "kind": "Research",
+      "summary": "Miqro reuses each acquired label across proxies. At each step it compares the expected cost of obtaining more labels or running another proxy with the cost of finishing under the current plan.",
+      "implication": "A paid label can inform several routing decisions in the same scan. On six corpora, the authors report meeting their 90% accuracy target on 118 of 120 queries.",
+      "recordIds": ["miqro"],
+      "sources": [
+        {
+          "label": "Preprint",
+          "url": "https://arxiv.org/abs/2612.43986"
+        }
+      ]
+    },
+    {
+      "id": "weight-generative-distillation-preprint",
+      "date": "2026-12-27",
+      "title": "Generating a classifier from a predicate",
+      "scope": "direct",
+      "kind": "Research",
+      "summary": "A hypernetwork trained in advance maps a natural-language predicate to the weights of a small classifier. At query time the classifier scans the documents without a query-specific labeling step.",
+      "implication": "The cost of adapting a filter moves into advance training. The authors evaluate scan throughput and classification accuracy on 80 predicates across four corpora.",
+      "recordIds": ["weight-generative-distillation"],
+      "sources": [
+        {
+          "label": "Preprint",
+          "url": "https://arxiv.org/abs/2612.43837"
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "id": "2026-10-24",
+      "date": "2026-10-24",
+      "windowStart": "2026-09-25",
+      "windowEnd": "2026-10-24",
+      "title": "Certified reuse, execution choices, and repeatability",
+      "summary": "Research on semantic-filter reuse, task-level planning and query execution, alongside product updates to caching and extraction.",
+      "introduction": "This issue covers selected developments from September 25 through October 24, 2026. The research raises three distinct questions: which previous decisions can be reused, which computation should implement an operator, and how reliably repeated runs reproduce an answer. Product releases address narrower parts of these questions through exact-call caching and extraction improvements.",
+      "itemIds": [
+        "semreuse-v1",
+        "semviews-v1",
+        "nousdb-v2",
+        "jevdb-v1",
+        "variance-v1",
+        "cadenza-publication",
+        "snowflake-cache-2026-09-29",
+        "databricks-extraction-2026-10-02"
+      ],
+      "contextIds": [
+        "imlane-library",
+        "fdj-preprint",
+        "snowflake-evaluation-optimization",
+        "bigquery-graph-ga"
+      ]
+    },
+    {
+      "id": "2026-11-01",
+      "date": "2026-11-01",
+      "windowStart": "2026-10-25",
+      "windowEnd": "2026-11-01",
+      "title": "Semantic outputs, document processing, and operational controls",
+      "summary": "A preprint on reusable semantic outputs, a document-processing preview, and releases for AI-function permissions and token estimation.",
+      "introduction": "This issue covers four developments from October 25 through November 1, 2026. TADA-Agent exposes semantic outputs for subsequent exact computation. Product releases address document interpretation, access to AI functions, and estimation of input-token costs. An October 23 preprint on cross-query reuse appears separately as background and does not count toward the publication threshold.",
+      "itemIds": [
+        "tada-atoms-v1",
+        "snowflake-agentic-parse-preview",
+        "databricks-ai-permissions-ga",
+        "bigquery-count-tokens-ga"
+      ],
+      "contextIds": ["octopus-v1-background"]
+    },
+    {
+      "id": "2026-11-08",
+      "date": "2026-11-08",
+      "windowStart": "2026-11-02",
+      "windowEnd": "2026-11-08",
+      "title": "Runtime adaptation and incremental AI tasks",
+      "summary": "SeqoFlow studies joint planning and scheduling; product updates address document extraction, incremental execution and runtime support.",
+      "introduction": "This issue covers four developments from November 2 through November 8, 2026. SeqoFlow considers how runtime plan choices interact with concurrent-query scheduling. Snowflake updates document extraction, while Databricks introduces incremental AI Function tasks and announces a future runtime requirement. The November 1 PROBE preprint is included separately as newly discovered background and does not count toward the publication threshold.",
+      "itemIds": [
+        "seqoflow-v1",
+        "snowflake-extract-nov02",
+        "databricks-ai-tasks-beta",
+        "databricks-runtime-support-announcement"
+      ],
+      "contextIds": ["probe-v1-background"]
+    },
+    {
+      "id": "2026-11-29",
+      "date": "2026-11-29",
+      "windowStart": "2026-11-09",
+      "windowEnd": "2026-11-18",
+      "title": "Document evidence and prompt reuse",
+      "summary": "Page selection, extraction citations, prompt-prefix caching and declarative AI task deployment.",
+      "introduction": "This issue brings together four product developments announced November 10–18 and retained during interrupted maintenance checks. Snowflake adds page selection and citations for extraction, and automatic prompt-prefix caching for AI_COMPLETE. Databricks adds declarative deployment support for AI Function tasks. The reporting window covers this verified batch; it is not a claim of exhaustive research coverage through the issue date.",
+      "itemIds": [
+        "snowflake-page-filtering-2026-11-10",
+        "databricks-ai-task-bundles-beta",
+        "snowflake-extract-citations-preview",
+        "snowflake-prompt-caching-ga"
+      ],
+      "contextIds": []
+    },
+    {
+      "id": "2026-12-06",
+      "date": "2026-12-06",
+      "windowStart": "2026-11-30",
+      "windowEnd": "2026-12-06",
+      "title": "How model decisions become SQL answers",
+      "summary": "DecideSQL propagates predicate probabilities through queries. BigQuery adds Google Drive inputs for AI functions, and Snowflake adds declarative deployment for user-defined AI functions.",
+      "introduction": "If two models disagree about whether a row satisfies a predicate, the choice can change a join or an aggregate. Two companion DecideSQL preprints examine how those decisions reach a query answer and how the choice of reference affects its evaluation. This week also brings new ways to supply files to BigQuery AI functions and to deploy user-defined AI functions in Snowflake. The November notes below carry forward three announcements that followed the previous issue’s November 18 coverage cutoff.",
+      "itemIds": [
+        "decidesql-preprint-v1",
+        "bigquery-drive-objectrefs-preview",
+        "snowflake-ai-function-definitions-ga"
+      ],
+      "contextIds": [
+        "bigquery-ai-index-preview",
+        "snowflake-ai-extract-accuracy-preview",
+        "databricks-ai-mask-v2-beta"
+      ]
+    },
+    {
+      "id": "2026-12-13",
+      "date": "2026-12-13",
+      "windowStart": "2026-12-07",
+      "windowEnd": "2026-12-13",
+      "title": "When a model call can serve more than one row",
+      "summary": "SWAN-AISQL shares model answers across rows. CSVStorm tests whole-table reconstruction, and two Snowflake releases change how accounts classify and extract data.",
+      "introduction": "A join can produce many pairs with identical inputs to a model. SWAN-AISQL uses that repetition to reduce inference work before it materializes the joined rows. A second paper asks what happens one step earlier, when a parser must infer which rows and headers belong to a table. The product notes cover two Snowflake settings that affect the model or extraction behavior behind a saved configuration.",
+      "itemIds": [
+        "swan-aisql-preprint",
+        "csvstorm-preprint",
+        "snowflake-sensitive-classification-ai-mode-ga",
+        "snowflake-ai-extract-december-ga"
+      ],
+      "contextIds": []
+    },
+    {
+      "id": "2026-12-27",
+      "date": "2026-12-27",
+      "windowStart": "2026-12-14",
+      "windowEnd": "2026-12-27",
+      "title": "Which model calls does a query need?",
+      "summary": "Farsight identifies cells that could change a SQL result. RAPTOR measures alternative plans, and VectraFlow-D keeps decisions current as records arrive. This issue also covers multimodal retrieval and two Databricks AI Functions releases.",
+      "introduction": "Suppose a query asks which labels occur in a table, and a model supplies each missing label. If the query has already found every label in the declared domain, another call cannot change the answer. Farsight uses SQL probes to find the cells that still matter. RAPTOR asks a different question before execution. Which plan is worth running, given the cost of testing alternatives? VectraFlow-D considers what to evaluate when the next record arrives. The retrieval study and the Databricks releases examine how to find candidate records, submit decisions in batches, and trace the work those batches perform.",
+      "itemIds": [
+        "farsight-preprint",
+        "raptor-preprint",
+        "vectraflow-d-release",
+        "multimodal-rag-search-preprint",
+        "databricks-ai-functions-batch-ga",
+        "databricks-ai-functions-usage-tracking"
+      ],
+      "contextIds": []
+    }
+  ]
+}

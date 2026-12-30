@@ -1,0 +1,16 @@
+{
+  "name": "living-surveys",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node serve.mjs",
+    "check": "npm run build && node --test *.test.mjs && npm --prefix sqpe test",
+    "typeset": "node latex.mjs",
+    "verify": "node verify.mjs"
+  }
+}

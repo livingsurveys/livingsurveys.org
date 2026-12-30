@@ -1,0 +1,234 @@
+{
+  "lastVerifiedAt": "2026-12-29T15:24:45.256Z",
+  "lastVerifiedCommit": "abff12288ceaffa7160f54da0c64217384145153",
+  "site": {
+    "status": "completed",
+    "operation": "site",
+    "date": "2026-12-29",
+    "summary": "Added Miqro and Weight-Generative Distillation as distinct semantic-filtering preprints. Both December 27 submissions followed the 15:27 UTC verification of that day’s issue. Discovered in the December 29 announcements, they form the two pending developments for the next newsletter. Verified nine author entries across the two papers, and resolved catalog metadata for ScaleDoc, Streaming Model Cascades for Semantic SQL and QUEST. All newsletter research items have exact catalog and contributor coverage. No catalog papers await contributor review.",
+    "sources": [
+      {
+        "url": "https://arxiv.org/abs/2612.43986",
+        "finding": "Miqro shares each model label across the proxies that can use it and passes scores between proxies. During a scan it estimates whether buying labels or running another proxy will cost less than finishing the query with the current plan. The authors evaluated 120 queries over six corpora. Miqro met the 90% accuracy target on 118 queries. A target used to choose a plan therefore needs separate evaluation on the resulting answers. Version 1 was submitted at 21:51 UTC on December 27, after that day’s newsletter was verified."
+      },
+      {
+        "url": "https://arxiv.org/pdf/2612.43986v1",
+        "finding": "The version 1 byline identifies Kyoungmin Kim (KAIST), Eunjae Jung (KAIST), Martin Catheland (EPFL), Elif Balcioglu (Oracle), Zhengle Wang (Purdue University), Chunwei Liu (Purdue University), Anastasia Ailamaki (EPFL)."
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.43837",
+        "finding": "A pretrained hypernetwork takes the text of a predicate and generates the weights of a small classifier. The classifier scans the collection without collecting labels or updating parameters for that query. The authors compare classification accuracy and scan throughput on 80 predicates across four corpora. The scan measurements apply after training the hypernetwork. Version 1 was submitted at 17:49 UTC on December 27, after that day’s newsletter was verified."
+      },
+      {
+        "url": "https://arxiv.org/pdf/2612.43837v1",
+        "finding": "The version 1 byline identifies Zijie Zhao (University of Pennsylvania), Ryan Marcus (University of Pennsylvania)."
+      },
+      {
+        "url": "https://arxiv.org/pdf/2612.02918v1",
+        "finding": "The UniBays byline also lists Kyoungmin Kim at KAIST and Zhengle Wang and Chunwei Liu at Purdue. The shared affiliations and coauthors support the existing contributor identities."
+      },
+      {
+        "url": "https://arxiv.org/html/2606.08090v2",
+        "finding": "The author block of Fast LLM-Based Semantic Filtering links Martin Catheland and Anastasia Ailamaki to EPFL and to earlier work with Kyoungmin Kim."
+      },
+      {
+        "url": "https://arxiv.org/abs/2509.12610",
+        "finding": "ScaleDoc prepares document representations offline. For each predicate it trains a proxy on those representations, scores the documents and sends uncertain decisions to the language model."
+      },
+      {
+        "url": "https://arxiv.org/abs/2604.00660",
+        "finding": "The paper describes two streaming cascades. SUPG-IT updates thresholds across batches for specified precision and recall targets. GAMCAL calibrates proxy scores and routes rows under a trade-off between oracle cost and error."
+      },
+      {
+        "url": "https://arxiv.org/abs/2507.06515",
+        "finding": "QUEST retrieves evidence for each attribute from a document, adapts the extraction order to that document and can turn a join into a filter to avoid extracting unnecessary values."
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.26961v2",
+        "finding": "The December 24 revision reports a revised comparison of RAPTOR and MOAR at similar quality. This revision was included in the December 27 newsletter."
+      },
+      {
+        "url": "https://arxiv.org/pdf/2612.26961v2",
+        "finding": "In Table 3 the authors choose a MOAR plan by quality on the optimization subset and measure its cost on the full input. Across the evaluated benchmarks the reported mean MOAR-to-RAPTOR ratio is 4.85 for execution cost and 6.17 when optimization cost is included."
+      },
+      {
+        "url": "https://arxiv.org/list/cs.DB/recent",
+        "finding": "The December 29 database announcements list the two December 27 semantic-filter preprints. The submission times on their individual records distinguish them from work already covered on the same calendar date."
+      },
+      {
+        "url": "https://arxiv.org/search/?query=%22semantic+filtering%22&searchtype=all&abstracts=show&order=-announced_date_first&size=50",
+        "finding": "The semantic filtering search returns both new preprints. The records describe distinct approaches to obtaining a proxy for a new predicate."
+      },
+      {
+        "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/december",
+        "finding": "The December 28 Databricks release concerns cross-workspace access rules for serverless workloads."
+      }
+    ],
+    "blockers": [],
+    "coverage": {
+      "newsletterResearchItemIds": [
+        "cadenza-publication",
+        "csvstorm-preprint",
+        "decidesql-preprint-v1",
+        "farsight-preprint",
+        "fdj-preprint",
+        "imlane-library",
+        "jevdb-v1",
+        "miqro-preprint",
+        "multimodal-rag-search-preprint",
+        "nousdb-v2",
+        "octopus-v1-background",
+        "probe-v1-background",
+        "raptor-preprint",
+        "semreuse-v1",
+        "semviews-v1",
+        "seqoflow-v1",
+        "swan-aisql-preprint",
+        "tada-atoms-v1",
+        "variance-v1",
+        "vectraflow-d-release",
+        "weight-generative-distillation-preprint"
+      ],
+      "peoplePendingCatalogIds": []
+    },
+    "survey": {
+      "status": "updated",
+      "summary": "Compared collecting labels during a scan with generating a classifier from a predicate. Integrated the revised RAPTOR cost comparison covered in the December 27 issue.",
+      "sources": [
+        "https://arxiv.org/abs/2612.43986",
+        "https://arxiv.org/abs/2612.43837",
+        "https://arxiv.org/abs/2509.12610",
+        "https://arxiv.org/abs/2612.26961v2",
+        "https://arxiv.org/pdf/2612.26961v2"
+      ]
+    },
+    "article": {
+      "status": "unchanged",
+      "summary": "The December 24 edition is under editorial hold. A future revision could compare these two ways of adapting a semantic filter to a new predicate.",
+      "sources": ["https://arxiv.org/abs/2612.43986", "https://arxiv.org/abs/2612.43837"]
+    }
+  },
+  "newsletter": {
+    "status": "completed",
+    "operation": "newsletter",
+    "date": "2026-12-27",
+    "summary": "Reviewed six developments for December 14–27, including four directly relevant to semantic query processing. The issue covers Farsight, RAPTOR, VectraFlow-D, a vector-relational retrieval study and two dated Databricks releases. RAPTOR’s December 24 revision updates the comparison with MOAR and counts within the original paper item. All newsletter research items have exact catalog and contributor coverage. No catalog paper awaits contributor review.",
+    "sources": [
+      {
+        "url": "https://arxiv.org/pdf/2612.26961v1",
+        "finding": "The version 1 author block lists Joy Ren, Matthew Russo, Michael Cafarella, Tim Kraska, Samuel Madden at MIT."
+      },
+      {
+        "url": "https://arxiv.org/pdf/2612.25349v1",
+        "finding": "The version 1 author block lists Peter Popescu, Shu Chen, Ugur Cetintemel, Deepti Raghavan at Brown University."
+      },
+      {
+        "url": "https://arxiv.org/pdf/2612.38503v1",
+        "finding": "The version 1 author block lists Ashwin Gerard Colaco, Sarvesh Pandey, Vishal Chakraborty, Sharad Mehrotra at University of California, Irvine."
+      },
+      {
+        "url": "https://arxiv.org/pdf/2612.35915v1",
+        "finding": "The version 1 author block lists Suchitra Roy, Suprio Ray at University of New Brunswick. The experimental setup identifies PostgreSQL with pgvector and SQLite with a vector extension."
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.26961",
+        "finding": "The first preprint appeared December 16. RAPTOR searches over changes to semantic operators and whole plans, using trial results to choose subsequent candidates. A second version appeared December 24."
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.26961v1",
+        "finding": "The initial abstract reports a 3.79-fold plan-cost ratio in its quality-matched comparison with MOAR."
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.26961v2",
+        "finding": "The revised abstract reports a 4.85-fold ratio. The work retains the same title and authors."
+      },
+      {
+        "url": "https://arxiv.org/pdf/2612.26961v2",
+        "finding": "Table 3 selects MOAR plans by quality on the optimization subset and reports plan cost and total cost separately on the full workloads. The reported mean MOAR-to-RAPTOR plan-cost ratio is 4.85 for that comparison. The five authors list MIT on the title page."
+      },
+      {
+        "url": "https://github.com/mitdbg/RAPTOR",
+        "finding": "The project describes measuring candidate plans on an optimization subset and using the search history to choose the next rewrite."
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.25349",
+        "finding": "The December 15 report describes queries that maintain state as records arrive. Operators can test a match, extend a window, or score relevance. The report documents implementation and functionality."
+      },
+      {
+        "url": "https://database.cs.brown.edu/vectraflow-d/",
+        "finding": "The Brown project describes the Python library and Studio workbench for inspecting standing queries over archived and live inputs."
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.38503",
+        "finding": "The December 23 paper describes SQL probes that identify virtual-column cells whose values could still affect the answer. Agreement with full enrichment assumes every value lies within its declared domain."
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.35915",
+        "finding": "The December 21 study compares two vector-relational configurations on a multimodal nutrition application and uses synthetic data to study scaling."
+      },
+      {
+        "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/december#ai-functions-usage-tracking",
+        "finding": "The December 15 release adds AI Functions caller, latency and failure information to the usage table. It also distinguishes pages parsed successfully from pages that failed."
+      },
+      {
+        "url": "https://docs.databricks.com/aws/en/ai-gateway/usage-tracking",
+        "finding": "The usage schema documents request latency and measured page counts for document parsing."
+      },
+      {
+        "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/december#ai-functions-asynchronous-api-is-now-generally-available",
+        "finding": "The December 22 release makes the asynchronous batch API generally available and includes ai_decide among its supported functions."
+      },
+      {
+        "url": "https://docs.databricks.com/api/ai-functions/v1/batch",
+        "finding": "The API supports submitting, inspecting and cancelling batches. Its endpoint list includes classification, extraction, parsing and decisions."
+      },
+      {
+        "url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/ai_decide",
+        "finding": "The function evaluates questions over a shared input and can return probabilities, named choices or scores."
+      },
+      {
+        "url": "https://arxiv.org/list/cs.DB/recent",
+        "finding": "The database announcements through December 25 include Farsight and the multimodal retrieval study. Their submission dates were checked on the individual records."
+      },
+      {
+        "url": "https://arxiv.org/abs/2612.05260",
+        "finding": "The SemMV record lists a single December 3 submission, before the coverage window."
+      }
+    ],
+    "blockers": [],
+    "coverage": {
+      "newsletterResearchItemIds": [
+        "cadenza-publication",
+        "csvstorm-preprint",
+        "decidesql-preprint-v1",
+        "farsight-preprint",
+        "fdj-preprint",
+        "imlane-library",
+        "jevdb-v1",
+        "multimodal-rag-search-preprint",
+        "nousdb-v2",
+        "octopus-v1-background",
+        "probe-v1-background",
+        "raptor-preprint",
+        "semreuse-v1",
+        "semviews-v1",
+        "seqoflow-v1",
+        "swan-aisql-preprint",
+        "tada-atoms-v1",
+        "variance-v1",
+        "vectraflow-d-release"
+      ],
+      "peoplePendingCatalogIds": []
+    },
+    "survey": {
+      "status": "unchanged",
+      "summary": "The December 25 working survey already discusses the research in this issue. The newsletter review preserves its text.",
+      "sources": ["https://arxiv.org/abs/2612.26961", "https://arxiv.org/abs/2612.38503"]
+    },
+    "article": {
+      "status": "unchanged",
+      "summary": "The December 24 public edition remains under editorial hold.",
+      "sources": []
+    }
+  }
+}

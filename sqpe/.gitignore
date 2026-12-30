@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.wrangler/
+.env
+.env.*
+.DS_Store
+*.log
+
+# Private research copies and extraction intermediates; never publish.
+.local-research/
+*.pdf
+!/survey/survey.pdf

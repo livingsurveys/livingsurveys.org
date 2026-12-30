@@ -1,0 +1,28 @@
+name: Suggest a source or correction
+description: Propose a paper, benchmark or technical correction for a survey and its catalog.
+body:
+  - type: dropdown
+    id: subject
+    attributes:
+      label: Subject
+      options:
+        - Semantic Query Processing Engines
+        - Text-to-SQL Evaluation
+        - Tabular Representation Learning
+        - Multiple surveys
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Primary source
+      description: Provide a DOI, official publication page, dataset or documentation URL.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change?
+      description: Identify the section or catalog entry and explain the contribution or correction. Include page, table or version details where useful.
+    validations:
+      required: true

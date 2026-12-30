@@ -1,0 +1,5 @@
+dist/
+sqpe/
+node_modules/
+.cache/
+.wrangler/

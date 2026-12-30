@@ -1,0 +1,8 @@
+{
+  "repository": "livingsurveys/livingsurveys.org",
+  "commit": "8e05ffca7233b07187b7498d520194a0a5640dd7",
+  "files": {
+    "catalog.json": "660c197b1963da6521e8dd1cdad0b19b4005b0c8c8b35dd2b63d97a3fb47d32d",
+    "reference-inventory.json": "0e682329571efe4f2a52032c6f62922b24202265b5c21950cf28b2744f7314bd"
+  }
+}

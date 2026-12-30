@@ -1,0 +1,30 @@
+{
+  "name": "sqpe-dev",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "An independent, source-backed field guide to Semantic Query Processing Engines",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/serve.mjs",
+    "test": "node --test",
+    "check": "npm run format:check && npm run build && npm test",
+    "catalog:update": "node scripts/update-catalog.mjs",
+    "newsletter:status": "node scripts/newsletter-status.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "newsletter:verify": "node scripts/verify-newsletter-deployment.mjs",
+    "survey:publish": "node scripts/survey-editions.mjs"
+  },
+  "devDependencies": {
+    "prettier": "3.9.10"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/livingsurveys/livingsurveys.org.git"
+  },
+  "homepage": "https://sqpe.dev"
+}
