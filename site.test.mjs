@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { read, hash, articles, bib, home, article } from './collection.mjs';
+import { read, hash, articles, bib, home, article, withReview, catalog } from './collection.mjs';
 const contents = (name) => readFileSync('dist/' + name, 'utf8');
 const files = new Set(readdirSync('dist', { recursive: true }));
 test('all site links, article anchors, canonical URLs, and assets resolve', () => {
@@ -92,4 +92,35 @@ test('malformed sources and citations stop publication', async () => {
   const bad = structuredClone(raw);
   bad.sections[0].blocks.push('See [@no-such-source].');
   assert.throws(() => article(bad, raw), /Unknown citation/);
+});
+
+test('a catalog-only addition preserves the article and links to the source record', async () => {
+  const [survey, other] = await articles();
+  const digest = hash(JSON.stringify(survey));
+  const newSource = other.references.find(
+    (r) => !survey.references.some((old) => old.id === r.id || old.url === r.url),
+  );
+  const review = { checked: survey.date, additions: [newSource] };
+  const merged = withReview(survey, review);
+  const row = catalog([merged]).find((r) => r.url === newSource.url);
+  assert.equal(row.subjects[0].link, survey.catalog + '#' + row.id);
+  assert.equal(hash(JSON.stringify(survey)), digest);
+  assert.throws(
+    () => withReview(survey, { ...review, additions: [survey.references[0]] }),
+    /Duplicate/,
+  );
+});
+
+test('SQPE paths, history and contributions point to the integrated repository', () => {
+  for (const f of files) {
+    if (f.endsWith('.html')) assert(!contents(f).includes('github.com/sqpe-dev/'), f);
+  }
+  assert(
+    contents('sqpe/survey/index.html').includes(
+      'livingsurveys/livingsurveys.org/commits/main/sqpe/survey/survey.pdf',
+    ),
+  );
+  assert(
+    contents('about/index.html').includes('livingsurveys/livingsurveys.org/issues/new/choose'),
+  );
 });
