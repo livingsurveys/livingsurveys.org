@@ -1,0 +1,263 @@
+{
+  "checked": "2026-12-30",
+  "records": [
+    {
+      "id": "observatory",
+      "title": "OBSERVATORY: Characterizing Embeddings of Relational Tables",
+      "authors": ["Tianji Cong", "Madelon Hulsebos", "Zhenjie Sun", "Paul Groth", "H. V. Jagadish"],
+      "year": 2023,
+      "venue": "PVLDB 17(4)",
+      "url": "https://www.vldb.org/pvldb/vol17/p849-cong.pdf",
+      "type": "Paper",
+      "evidence": "Full text",
+      "note": "Tests structural and statistical properties of table embeddings, including sensitivity to row and column order."
+    },
+    {
+      "id": "sherlock",
+      "title": "Sherlock: A Deep Learning Approach to Semantic Data Type Detection",
+      "authors": [
+        "Madelon Hulsebos",
+        "Kevin Hu",
+        "Michiel Bakker",
+        "Emanuel Zgraggen",
+        "Arvind Satyanarayan",
+        "Tim Kraska",
+        "Çağatay Demiralp",
+        "César Hidalgo"
+      ],
+      "year": 2019,
+      "venue": "KDD",
+      "url": "https://arxiv.org/abs/1905.10688",
+      "type": "Paper",
+      "evidence": "Full text",
+      "note": "Combines statistical and textual features of individual columns for semantic type detection."
+    },
+    {
+      "id": "sato",
+      "title": "Sato: Contextual Semantic Type Detection in Tables",
+      "authors": [
+        "Dan Zhang",
+        "Yoshihiko Suhara",
+        "Jinfeng Li",
+        "Madelon Hulsebos",
+        "Çağatay Demiralp",
+        "Wang-Chiew Tan"
+      ],
+      "year": 2020,
+      "venue": "PVLDB 13(11)",
+      "url": "https://www.vldb.org/pvldb/vol13/p1835-zhang.pdf",
+      "type": "Paper",
+      "evidence": "Full text",
+      "note": "Studies topic information and dependencies between adjacent column labels. Table 1 reports results with and without single-column tables."
+    },
+    {
+      "id": "doduo",
+      "title": "Annotating Columns with Pre-trained Language Models",
+      "authors": [
+        "Yoshihiko Suhara",
+        "Jinfeng Li",
+        "Yuliang Li",
+        "Dan Zhang",
+        "Çağatay Demiralp",
+        "Chen Chen",
+        "Wang-Chiew Tan"
+      ],
+      "year": 2022,
+      "venue": "SIGMOD",
+      "url": "https://arxiv.org/abs/2104.01785",
+      "type": "Paper",
+      "evidence": "Full text",
+      "note": "Doduo shares contextual column representations between type prediction and relation extraction."
+    },
+    {
+      "id": "turl",
+      "title": "TURL: Table Understanding through Representation Learning",
+      "authors": ["Xiang Deng", "Huan Sun", "Alyssa Lees", "You Wu", "Cong Yu"],
+      "year": 2021,
+      "venue": "PVLDB 14(3)",
+      "url": "https://arxiv.org/abs/2006.14806",
+      "type": "Paper",
+      "evidence": "Full text",
+      "note": "Uses table structure to constrain attention and trains an encoder to recover masked entities."
+    },
+    {
+      "id": "starmie",
+      "title": "Semantics-aware Dataset Discovery from Data Lakes with Contextualized Column-based Representation Learning",
+      "authors": ["Grace Fan", "Jin Wang", "Yuliang Li", "Dan Zhang", "Renée J. Miller"],
+      "year": 2023,
+      "venue": "PVLDB 16(7)",
+      "url": "https://www.vldb.org/pvldb/vol16/p1726-fan.pdf",
+      "type": "Paper",
+      "evidence": "Full text",
+      "note": "Starmie combines contrastive learning, indexed column retrieval and weighted bipartite matching for table union search."
+    },
+    {
+      "id": "tabsketch",
+      "title": "TabSketchFM: Sketch-based Tabular Representation Learning for Data Discovery over Data Lakes",
+      "authors": [
+        "Aamod Khatiwada",
+        "Harsha Kokel",
+        "Ibrahim Abdelaziz",
+        "Subhajit Chaudhury",
+        "Julian Dolby",
+        "Oktie Hassanzadeh",
+        "Zhenhan Huang",
+        "Tejaswini Pedapati",
+        "Horst Samulowitz",
+        "Kavitha Srinivas"
+      ],
+      "year": 2025,
+      "venue": "ICDE",
+      "url": "https://arxiv.org/abs/2407.01619",
+      "type": "Paper",
+      "evidence": "Full text",
+      "note": "Tests the contribution of sketches to join, union and subset discovery."
+    },
+    {
+      "id": "tabjoin",
+      "title": "TabJoinBench: A Benchmark for Joinable Table Discovery",
+      "authors": ["Sandipan De", "Jin Wang", "Vivek Gupta"],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "url": "https://arxiv.org/abs/2610.00817",
+      "type": "Paper",
+      "evidence": "Full text",
+      "note": "Uses validated table pairs and controlled transformations to evaluate join discovery."
+    },
+    {
+      "id": "ft",
+      "title": "Revisiting Deep Learning Models for Tabular Data",
+      "authors": ["Yury Gorishniy", "Ivan Rubachev", "Valentin Khrulkov", "Artem Babenko"],
+      "year": 2021,
+      "venue": "NeurIPS",
+      "url": "https://proceedings.neurips.cc/paper/2021/hash/9d86d83f925f2149e9edb0ac3b49229c-Abstract.html",
+      "type": "Paper",
+      "evidence": "Full text",
+      "note": "Introduces FT-Transformer and evaluates row prediction against neural and tree-based baselines."
+    },
+    {
+      "id": "tabpfn",
+      "title": "TabPFN: A Transformer That Solves Small Tabular Classification Problems in a Second",
+      "authors": ["Noah Hollmann", "Samuel Müller", "Katharina Eggensperger", "Frank Hutter"],
+      "year": 2023,
+      "venue": "ICLR",
+      "url": "https://openreview.net/forum?id=eu9fVjVasr4",
+      "type": "Paper",
+      "evidence": "Full text",
+      "note": "Fits a predictor across synthetic classification tasks and conditions each prediction on observed examples."
+    },
+    {
+      "id": "tabicl",
+      "title": "TabICL: A Tabular Foundation Model for In-Context Learning on Large Data",
+      "authors": ["Jingang Qu", "David Holzmüller", "Gaël Varoquaux", "Marine Le Morvan"],
+      "year": 2025,
+      "venue": "ICML",
+      "url": "https://proceedings.mlr.press/v267/qu25d.html",
+      "type": "Paper",
+      "evidence": "Publication record",
+      "note": "Describes a two-stage classification architecture that forms row vectors before in-context inference."
+    },
+    {
+      "id": "tabiclv2",
+      "title": "TabICLv2: A Better, Faster, Scalable, and Open Tabular Foundation Model",
+      "authors": ["Jingang Qu", "David Holzmüller", "Gaël Varoquaux", "Marine Le Morvan"],
+      "year": 2026,
+      "venue": "ICML",
+      "url": "https://proceedings.mlr.press/v306/qu26a.html",
+      "type": "Paper",
+      "evidence": "Publication record",
+      "note": "Extends the approach to regression and changes synthetic data generation and attention scaling."
+    },
+    {
+      "id": "shared",
+      "title": "Can a single tabular embedding model service different tasks?",
+      "authors": [
+        "Niharika S. D’Souza",
+        "Liane Vogel",
+        "Kavitha Srinivas",
+        "Sola Shirai",
+        "Oktie Hassanzadeh",
+        "Horst Samulowitz"
+      ],
+      "year": 2026,
+      "venue": "TaDA at VLDB",
+      "url": "https://vldb.org/2026/Workshops/VLDB-Workshops-2026/TaDA/TaDA26_11.pdf",
+      "type": "Paper",
+      "evidence": "Full text",
+      "note": "Studies a shared encoder for mixed cell types, similarity search and predictive modeling."
+    },
+    {
+      "id": "unionaudit",
+      "title": "Something’s Fishy in the Data Lake: A Critical Re-evaluation of Table Union Search Benchmarks",
+      "authors": ["Allaa Boutaleb", "Bernd Amann", "Hubert Naacke", "Rafael Angarita"],
+      "year": 2025,
+      "venue": "TRL at ACL, 71–85",
+      "url": "https://aclanthology.org/2025.trl-1.7.pdf",
+      "type": "Paper",
+      "evidence": "Full text",
+      "note": "Examines overlap and relevance labels in union search collections. Table 2 compares lexical and learned retrieval methods."
+    },
+    {
+      "id": "tembed",
+      "title": "Towards Universal Tabular Embeddings: A Benchmark Across Data Tasks",
+      "authors": [
+        "Liane Vogel",
+        "Kavitha Srinivas",
+        "Niharika D'Souza",
+        "Sola Shirai",
+        "Oktie Hassanzadeh",
+        "Horst Samulowitz"
+      ],
+      "year": 2026,
+      "venue": "PVLDB 20(2)",
+      "url": "https://arxiv.org/abs/2604.21696",
+      "type": "Paper",
+      "evidence": "Full text",
+      "note": "TEmBed evaluates cell, row, column and table embeddings, including separate schema linking and value linking tasks."
+    },
+    {
+      "id": "trlbench",
+      "title": "TRL-Bench: Standardizing Cross-Paradigm Representation-Level Evaluation of Tabular Encoders",
+      "authors": [
+        "Wei Pang",
+        "Xiangru Jian",
+        "Hehan Li",
+        "Zhixuan Yu",
+        "Alex Xue",
+        "Jinyang Li",
+        "Zhengyuan Dong",
+        "Xinjian Zhao",
+        "Hao Xu",
+        "Chao Zhang",
+        "Reynold Cheng",
+        "M. Tamer Özsu",
+        "Tianshu Yu"
+      ],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "url": "https://arxiv.org/abs/2606.09323",
+      "type": "Paper",
+      "evidence": "Full text",
+      "note": "Compares exported embeddings under shared prediction models and in a multistage enrichment task."
+    },
+    {
+      "id": "arena",
+      "title": "TabArena: A Living Benchmark for Machine Learning on Tabular Data",
+      "authors": [
+        "Nick Erickson",
+        "Lennart Purucker",
+        "Andrej Tschalzev",
+        "David Holzmüller",
+        "Prateek Mutalik Desai",
+        "David Salinas",
+        "Frank Hutter"
+      ],
+      "year": 2025,
+      "venue": "NeurIPS Datasets and Benchmarks",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/1697e3fb412da11dc9488249f9e7bbc9-Abstract-Datasets_and_Benchmarks_Track.html",
+      "type": "Paper",
+      "evidence": "Full text",
+      "note": "Evaluates supervised learning procedures, distinguishing default configurations, tuning and ensembles."
+    }
+  ]
+}

@@ -1,7 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { read, hash, articles, bib, home, article, withReview, catalog } from './collection.mjs';
+import {
+  read,
+  hash,
+  articles,
+  bib,
+  home,
+  article,
+  withCatalog,
+  bylines,
+  subjects,
+  catalog,
+} from './collection.mjs';
 const contents = (name) => readFileSync('dist/' + name, 'utf8');
 const files = new Set(readdirSync('dist', { recursive: true }));
 test('all site links, article anchors, canonical URLs, and assets resolve', () => {
@@ -65,9 +76,11 @@ test('released PDFs, citations and dates agree with the public sources', async (
 test('every contribution is retained when a source is shared', async () => {
   const catalog = read('dist/catalog/catalog.json');
   const rowCount =
-    Object.values(read('reviews.json')).reduce((n, x) => n + x.additions.length, 0) +
     read('dist/sqpe/catalog.json').length +
-    (await articles()).reduce((n, a) => n + a.references.length, 0);
+    (await articles()).reduce(
+      (n, a) => n + read(a.slug + '/catalog/records.json').records.length,
+      0,
+    );
   assert.equal(
     catalog.reduce((n, row) => n + row.subjects.length, 0),
     rowCount,
@@ -100,13 +113,13 @@ test('a catalog-only addition preserves the article and links to the source reco
   const newSource = other.references.find(
     (r) => !survey.references.some((old) => old.id === r.id || old.url === r.url),
   );
-  const review = { checked: survey.date, additions: [newSource] };
-  const merged = withReview(survey, review);
+  const review = { checked: survey.date, records: [...survey.references, newSource] };
+  const merged = withCatalog(survey, review);
   const row = catalog([merged]).find((r) => r.url === newSource.url);
   assert.equal(row.subjects[0].link, survey.catalog + '#' + row.id);
   assert.equal(hash(JSON.stringify(survey)), digest);
   assert.throws(
-    () => withReview(survey, { ...review, additions: [survey.references[0]] }),
+    () => withCatalog(survey, { ...review, records: [...review.records, survey.references[0]] }),
     /Duplicate/,
   );
 });
@@ -123,4 +136,68 @@ test('SQPE paths, history and contributions point to the integrated repository',
   assert(
     contents('about/index.html').includes('livingsurveys/livingsurveys.org/issues/new/choose'),
   );
+});
+
+test('each subject has its own catalog, bylines, search and navigation', async () => {
+  for (const { slug } of subjects) {
+    const base = slug + '/';
+    const data = read('dist/' + base + (slug === 'sqpe' ? 'catalog.json' : 'catalog/catalog.json'));
+    const authors = read('dist/' + base + 'people/data.json');
+    const index = slug === 'sqpe' ? authors.people : authors;
+    for (const [path, count] of [
+      ['catalog', data.length],
+      ['people', index.length],
+    ]) {
+      const hub = contents(path === 'catalog' ? 'catalogs/index.html' : 'people/index.html');
+      const target = '/' + base + path + '/';
+      assert(hub.includes('data-path="' + target + '"'));
+      assert(contents('index.html').includes('href="' + target + '"'));
+      assert.equal(read('dist' + target + 'search.json').length, count);
+      assert(!hub.includes('id="results"'));
+      const page = contents(base + path + '/index.html');
+      assert(page.includes('href="/' + base + 'people/"'));
+      assert(page.includes('href="/' + base + 'catalog/"'));
+    }
+    if (slug === 'sqpe') continue;
+    assert(data.every((r) => r.subjects.length === 1 && r.subjects[0].slug === slug));
+    assert.deepEqual(
+      index,
+      bylines(data).map(([name, works]) => ({ name, works: works.map((r) => r.id) })),
+    );
+    for (const { works } of index)
+      for (const id of works) {
+        assert(
+          contents(base + 'people/index.html').includes('href="/' + base + 'catalog/#' + id + '"'),
+        );
+      }
+  }
+  assert.match(contents('_redirects'), /\/catalog\/ \/catalogs\/ 301/);
+});
+test('subject edits cannot replace another subject’s bylines or the article snapshot', async () => {
+  const [a, b] = await articles();
+  const other = read(b.slug + '/catalog/records.json');
+  const first = read(a.slug + '/catalog/records.json');
+  assert.throws(
+    () => withCatalog(a, { ...first, records: first.records.slice(1) }),
+    /Missing cited/,
+  );
+  const before = hash(JSON.stringify([a, withCatalog(b, other)]));
+  first.records[0].authors = ['Test author'];
+  const updated = withCatalog(a, first);
+  assert(bylines(updated.references).some(([name]) => name === 'Test author'));
+  assert.equal(hash(JSON.stringify([a, withCatalog(b, other)])), before);
+});
+test('site identity omits personal credits and retains citation metadata and disclosures', () => {
+  for (const f of files)
+    if (f.endsWith('.html')) {
+      assert.doesNotMatch(contents(f), /Edited by Oktie Hassanzadeh/i, f);
+      if (f.endsWith('about/index.html')) assert.doesNotMatch(contents(f), /Oktie Hassanzadeh/i, f);
+    }
+  assert.doesNotMatch(contents('sqpe/survey/index.html'), /Editor &nbsp;/);
+  assert.match(contents('sqpe/about/index.html'), /coauthored SemViews/);
+  assert.match(contents('feed.xml'), /<author><name>Living Surveys<\/name>/);
+  for (const { slug } of subjects) {
+    const bibfile = slug === 'sqpe' ? 'sqpe/survey/survey.bib' : slug + '/survey.bib';
+    assert(contents(bibfile).includes('editor = {Hassanzadeh, Oktie}'));
+  }
 });

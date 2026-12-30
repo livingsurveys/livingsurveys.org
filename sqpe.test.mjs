@@ -23,7 +23,7 @@ test('SQPE navigation, metadata and data requests remain inside the subject', as
     assert.equal(page.match(/href="\/"/g)?.length, 1, name);
     assert.ok(page.includes('Living Surveys</a>'), name);
     for (const [, raw] of page.matchAll(/\s(?:href|src|action)="([^"]+)"/g)) {
-      if (raw === '/' || raw.startsWith('#')) continue;
+      if (['/', '/catalogs/', '/people/'].includes(raw) || raw.startsWith('#')) continue;
       const { origin, pathname } = new URL(raw, canonical);
       assert.notEqual(origin, 'https://sqpe.dev', raw);
       if (origin !== 'https://livingsurveys.org') continue;

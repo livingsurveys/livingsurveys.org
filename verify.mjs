@@ -39,9 +39,12 @@ const files = readdirSync('dist', { recursive: true, withFileTypes: true })
 assert(
   files.includes('dist/index.html') &&
     files.includes('dist/404.html') &&
-    files.includes('dist/catalog/catalog.json'),
+    files.includes('dist/catalogs/index.html') &&
+    files.includes('dist/people/index.html'),
 );
-for (const s of subjects) assert(files.includes('dist/' + s.slug + '/index.html'));
+for (const s of subjects)
+  for (const section of ['', 'catalog/', 'people/'])
+    assert(files.includes('dist/' + s.slug + '/' + section + 'index.html'));
 
 const jobs = files.map((file) => async () => {
   const route = file
@@ -60,6 +63,11 @@ for (const s of subjects) {
     assert.equal(new URL(r.headers.location, home).href, home + '/' + s.slug + '/');
   });
 }
+jobs.push(async () => {
+  const r = await request('/catalog/?q=survey');
+  assert([301, 302, 307, 308].includes(r.status));
+  assert.equal(new URL(r.headers.location, home).href, home + '/catalogs/?q=survey');
+});
 const failed = [];
 let retries = 0;
 async function worker() {
@@ -90,8 +98,8 @@ if (failed.length) {
     'Verified ' +
       files.length +
       ' assets including missing-page responses and ' +
-      subjects.length +
-      ' subject redirects on ' +
+      (subjects.length + 1) +
+      ' redirects on ' +
       home +
       ' (' +
       retries +

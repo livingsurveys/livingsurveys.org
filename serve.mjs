@@ -17,6 +17,10 @@ const types = {
 createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');
+    if (url.pathname === '/catalog/' || url.pathname === '/catalog') {
+      res.writeHead(301, { Location: '/catalogs/' + url.search }).end();
+      return;
+    }
     let path = resolve(root, '.' + decodeURIComponent(url.pathname));
     if (path !== root && !path.startsWith(root + sep)) {
       res.writeHead(403).end();

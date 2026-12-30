@@ -7,7 +7,6 @@ import assert from 'node:assert/strict';
 export const home = 'https://livingsurveys.org';
 export const project = 'https://github.com/livingsurveys/livingsurveys.org';
 export const editors = [{ given: 'Oktie', family: 'Hassanzadeh' }];
-export const credit = editors.map((e) => e.given + ' ' + e.family).join(', ');
 export const disclosure =
   'AI assisted with literature searches, source comparisons, drafting and preparation of the figures and references.';
 export const subjects = [
@@ -183,37 +182,52 @@ export async function articles() {
   );
 }
 
-// A catalog may advance independently while an article remains at its cited date.
-export function withReview(article, review) {
-  assert.match(review.checked, /^\d{4}-\d{2}-\d{2}$/);
-  assert(review.checked >= article.date);
-  assert.equal(new Date(review.checked).toISOString().slice(0, 10), review.checked);
-  const ids = new Set(article.references.map((r) => r.id));
-  const urls = new Set(article.references.map((r) => r.url));
-  const additions = review.additions.map((r) => {
+// Catalog records and bylines belong to the subject. The article keeps its own
+// dated bibliography so correcting a catalog never changes a published citation.
+export function withCatalog(article, { checked, records }) {
+  assert.match(checked, /^\d{4}-\d{2}-\d{2}$/);
+  assert(checked >= article.date);
+  assert.equal(new Date(checked).toISOString().slice(0, 10), checked);
+  const cited = new Set(article.references.map((r) => r.id));
+  const ids = new Set(),
+    urls = new Set();
+  const references = records.map((r) => {
     assert.match(r.id, /^[a-zA-Z0-9._-]+$/);
-    assert(!ids.has(r.id) && !urls.has(r.url), 'Duplicate addition ' + r.id);
+    const key = sourceKey(r);
+    assert(!ids.has(r.id) && !urls.has(key), 'Duplicate record ' + r.id);
     assert.equal(new URL(r.url).protocol, 'https:');
     assert(r.title && r.note && r.evidence && r.type && Array.isArray(r.authors));
+    assert(r.authors.every((x) => typeof x === 'string' && x.trim()));
     ids.add(r.id);
-    urls.add(r.url);
-    return { ...r, catalogOnly: true };
+    urls.add(key);
+    return cited.has(r.id) ? { ...r } : { ...r, catalogOnly: true };
   });
-  return {
-    ...article,
-    reviewed: review.checked,
-    references: [...article.references, ...additions],
-  };
+  for (const id of cited) assert(ids.has(id), 'Missing cited work ' + id);
+  return { ...article, reviewed: checked, references };
+}
+
+function sourceKey(r) {
+  return (r.url || r.title)
+    .toLowerCase()
+    .replace(/\/$/, '')
+    .replace(/(arxiv.org\/abs\/[\d.]+)v\d+$/, '$1');
+}
+
+export function bylines(records) {
+  const names = new Map();
+  for (const r of records)
+    for (const name of new Set(r.authors)) {
+      if (!names.has(name)) names.set(name, []);
+      names.get(name).push(r);
+    }
+  return [...names].sort(([a], [b]) => a.localeCompare(b, 'en'));
 }
 
 export function catalog(all) {
   const sources = new Map();
   for (const s of all) {
     for (const r of s.references) {
-      const key = (r.url || r.title)
-        .toLowerCase()
-        .replace(/(arxiv.org\/abs\/[\d.]+)v\d+$/, '$1')
-        .replace(/\/$/, '');
+      const key = sourceKey(r);
       const item = sources.get(key) || { ...r, id: s.slug + '-' + r.id, subjects: [] };
       if (r.venue && !item.venue) {
         item.venue = r.venue;

@@ -2,16 +2,18 @@
 
 ## Research review
 
-Record the last completed literature check separately from the article revision. For Text-to-SQL Evaluation and Tabular Representation Learning the subject keys in `reviews.json` identify these checks. Examine primary publication records, proceedings, relevant preprint revisions, official benchmark repositories and submitted corrections. Check authors and dates, resolve duplicate versions and state what the evidence supports. A failed search does not establish that a field was quiet.
+Record the last completed literature check separately from the article revision. For Text-to-SQL Evaluation and Tabular Representation Learning use the `checked` date in the subject’s own `catalog/records.json`. Each file contains the complete `records` array for that subject. Examine primary publication records, proceedings, relevant preprint revisions, official benchmark repositories and submitted corrections. Check authors and dates, resolve duplicate versions and state what the evidence supports. A failed search does not establish that a field was quiet.
 
-For a source relevant to a subject but not yet discussed in prose, put the record in the subject's `additions` array. The catalog marks these records separately. Change `checked` only after completing the review. Include the primary sources and rationale in the commit. Changes to a survey require the publication procedure below. The subjects can have different review intervals.
+Add verified sources to the applicable `records` array. Use the exact byline in publication order. The corresponding People directory and JSON index are built from these names and works. A work shared by two subjects is maintained separately in each. Names and contributions are never inferred across subjects. The catalog marks sources absent from its published article as catalog only. Keep cited IDs stable and check byline corrections against the original publication. Change `checked` only after completing the review. Include the primary sources and rationale in the commit. Changes to a survey require the publication procedure below. The subjects can have different review intervals.
+
+The public directories at `/catalogs/` and `/people/` link to each area and show search counts separately. The old `/catalog/` route redirects to `/catalogs/`. Original machine-readable downloads under `/catalog/catalog.*` remain generated for existing clients. Edit only the subject records.
 
 ## Article revisions
 
-1. Edit the subject module. Move any newly discussed catalog additions into its references. Cite each contribution in context with `[@key]`. Preserve published section IDs, work identifiers, disclosures and original titles. Review the technical argument and the numerical examples against primary evidence.
+1. Edit the subject module. Copy any newly discussed catalog records into its dated references, retaining the corresponding subject records and IDs. Review any differences between the article bibliography and the catalog. Cite each contribution in context with `[@key]`. Preserve published section IDs, work identifiers, disclosures and original titles. Review the technical argument and the numerical examples against primary evidence.
 2. Set the actual revision date in `collection.mjs` and update the subject's review date. Update the entry in `updatesFor` in `pages.mjs` to describe the substantive change. Preserve earlier published update entries when advancing an edition. Keep AI assistance and scholarly interests separate.
 3. Run `npm run typeset` with Tectonic and a populated TeX cache. The renderer uses the acmart class, listings, balance, TikZ and tabularx. To populate a new machine's cache with the official Tectonic bundle, run the same command with `SURVEY_TEX_ONLINE=1`. Check the compiled pages at reading size, including the editor footnote, examples, diagrams, tables, captions, page breaks, reference targets and final page balance. Preserve the previous edition on failure. Commit only the one stable PDF and its publication record per subject.
-4. Run `npm run check`. Inspect the web views at phone and desktop widths. Confirm the PDF hashes, citation dates and hyperlinks. The same source supplies the website, linked bibliography, PDF and BibTeX.
+4. Run `npm run check`. Inspect the web views at phone and desktop widths. Confirm the PDF hashes, citation dates and hyperlinks. The article module supplies the web article, linked bibliography, PDF and BibTeX. Catalog edits never rewrite that edition.
 
 ## Semantic query processing
 

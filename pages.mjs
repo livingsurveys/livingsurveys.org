@@ -1,4 +1,4 @@
-import { home, project, credit, date, esc as e, bib } from './collection.mjs';
+import { home, project, date, esc as e, bib } from './collection.mjs';
 import { diagram } from './diagrams.mjs';
 const logo = `<a href="/" class="logo"><img alt="" src="/mark.svg" width="68" height="62"><span>Living <i>Surveys</i></span></a>`;
 const glyph = (d) =>
@@ -11,6 +11,9 @@ const citation = glyph(
   '<path d="M10 6Q4 7 4 14v4h6v-6H7Q7 9 10 9ZM21 6q-6 1-6 8v4h6v-6h-3q0-3 3-3Z"/>',
 );
 const library = glyph('<path d="M3 4h4v16H3zM9 4h3v16H9zM14 6l4-1 4 14-4 1z"/>');
+const group = glyph(
+  '<circle cx="9" cy="7" r="3.5"/><path d="M2 20v-2a7 6 0 0 1 14 0v2m-1-16a3.5 3.5 0 0 1 0 7m3 2a6 6 0 0 1 4 5v2"/>',
+);
 const rss = glyph(
   '<circle cx="5" cy="19" r="1.5" fill="currentColor"/><path d="M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/>',
 );
@@ -18,7 +21,7 @@ const time = (d, month = 'long') => `<time datetime="${d}">${date(d, month)}</ti
 const urlAttr = (s) => e(s);
 const nav = [
   ['/', 'Surveys'],
-  ['/catalog/', 'Catalog'],
+  ['/catalogs/', 'Catalogs'],
   ['/people/', 'People'],
   ['/updates/', 'Updates'],
   ['/about/', 'About'],
@@ -30,10 +33,20 @@ const links = (a) => `<div class="tools">
 <a href="${a.read}survey.pdf">${document} PDF</a>
 <a href="${a.read}survey.bib" download>${citation} BibTeX</a>
 <a href="${a.catalog}">${library} Catalog</a>
+<a href="${a.url}people/">${group} People</a>
 </div>`;
 export function page(path, title, body, desc = tagline, meta = '') {
   const isHome = path === '/';
-  const section = nav.find(([url]) => url !== '/' && path.startsWith(url))?.[0] || '/';
+  const peoplePage = path.endsWith('/people/');
+  const catalogPage = path.endsWith('/catalog/');
+  const section = peoplePage
+    ? '/people/'
+    : catalogPage
+      ? '/catalogs/'
+      : nav.find(([url]) => url !== '/' && path.startsWith(url))?.[0] || '/';
+  const subject = /^\/[^/]+\/$/.test(path) && !nav.some(([url]) => path === url);
+  const target = subject ? path + 'catalog/' : '/catalogs/';
+  const label = subject ? 'Search this catalog' : 'Search catalogs';
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${isHome ? 'Living Surveys' : e(title) + ' · Living Surveys'}</title>
@@ -48,10 +61,10 @@ export function page(path, title, body, desc = tagline, meta = '') {
 <div class="mast">${isHome ? '<h1>' + logo + '</h1><p>' + tagline + '</p>' : logo}
 ${!isHome ? `<a class="action" href="${contribute}">Contribute ${external}</a>` : ''}</div>
 <div class="menu"><nav aria-label="Main">${nav.map(([url, name]) => `<a href="${url}"${section === url ? ' aria-current="page"' : ''}>${name}</a>`).join('')}</nav>
-<form action="/catalog/" role="search" class="quick"><button aria-label="Search catalog">${search}</button><input type="search" name="q" placeholder="Search catalog" aria-label="Search catalog" autocomplete="off"><kbd>/</kbd></form>
+${peoplePage || catalogPage || path === '/catalogs/' ? '' : `<form action="${target}" role="search" class="quick"><button aria-label="${label}">${search}</button><input type="search" name="q" placeholder="${label}" aria-label="${label}" autocomplete="off"><kbd>/</kbd></form>`}
 </div></header>
 <main class="wrap" id="main">${body}</main>
-<footer class="wrap"><div>${logo}<span>Edited by ${credit}</span></div><div>
+<footer class="wrap"><div>${logo}</div><div>
 <a href="/about/#contribute">Contribute</a><a href="${project}">GitHub ${external}</a>
 <a href="/feed.xml">${rss} Atom feed</a></div></footer></body></html>`;
 }
@@ -61,7 +74,7 @@ export function updatesFor(all, issues) {
   return [
     {
       date: sql.date,
-      kind: 'Survey',
+      kind: sql.short,
       url: sql.url,
       title: sql.title,
       headline: 'When execution accuracy misses a counting error',
@@ -70,14 +83,20 @@ export function updatesFor(all, issues) {
     },
     {
       date: table.date,
-      kind: 'Survey',
+      kind: table.short,
       url: table.url,
       title: table.title,
       headline: 'Two valid join keys, two different answers',
       summary:
         'Which properties must an embedding preserve? A shipment example connects representation learning to join discovery, column annotation and prediction.',
     },
-    { date: sqpe.date, kind: 'Survey', url: sqpe.read, title: sqpe.title, summary: sqpe.summary },
+    {
+      date: sqpe.date,
+      kind: 'SQPE survey',
+      url: sqpe.read,
+      title: sqpe.title,
+      summary: sqpe.summary,
+    },
     ...issues.map((i) => ({
       ...i,
       kind: 'SQPE newsletter',
@@ -87,10 +106,10 @@ export function updatesFor(all, issues) {
 }
 function update(u, compact = false) {
   return `<article class="update"><div class="meta">${time(u.date, 'short')} <span>${e(u.kind)}</span></div>
- <h3><a href="${u.url}">${e((compact && u.headline) || u.title)} ${forward}</a></h3>
+ <h3><a href="${u.url}">${e(u.headline || u.title)} ${forward}</a></h3>
  ${compact ? '' : '<p>' + e(u.summary) + '</p>'}</article>`;
 }
-export function front(all, records, news) {
+export function front(all, news) {
   return page(
     '/',
     'Living Surveys',
@@ -112,25 +131,36 @@ export function front(all, records, news) {
    .map((u) => update(u, true))
    .join('')}
  <a class="action" href="/updates/">All updates ${forward}</a>
- <div class="feature"><h2>Research catalog</h2>
- <p>Search ${records.length} papers, datasets and technical resources across the surveys.</p>
- <a class="action" href="/catalog/">Browse catalog ${forward}</a>
+ <div class="feature"><h2>Contribute</h2>
+ <p>Suggest a paper, correct an author’s name or point readers to evidence that changes a comparison.</p>
+ <a class="action" href="/about/#contribute">How to contribute ${forward}</a>
  </div></aside></div>`,
   );
 }
-export function updates(news) {
+export function updates(all, news) {
   return page(
     '/updates/',
     'Updates',
     `<section class="single"><div class="title"><h1>Updates</h1><a class="action" href="/feed.xml">${rss} Atom feed</a></div>
- <p class="intro">Survey editions and research newsletters, in order of publication.</p>
- ${news.map((u) => update(u)).join('')}</section>`,
+ <p class="intro">Survey editions and research newsletters by subject.</p>
+ <div class="jump">${all.map((a) => `<a href="#${a.slug}">${e(a.short)}</a>`).join('')}</div>
+ ${all
+   .map(
+     (
+       a,
+     ) => `<section id="${a.slug}" class="subject-news"><h2><a href="${a.url}">${e(a.title)}</a></h2>
+ ${news
+   .filter((u) => u.url.startsWith(a.url))
+   .map((u) => update(u))
+   .join('')}</section>`,
+   )
+   .join('')}</section>`,
   );
 }
 
 export function atom(news) {
   return `<?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom"><title>Living Surveys</title><id>${home}/</id><link rel="self" href="${home}/feed.xml"/><link href="${home}/updates/"/><updated>${news[0].date}T00:00:00Z</updated><author><name>${credit}</name></author>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Living Surveys</title><id>${home}/</id><link rel="self" href="${home}/feed.xml"/><link href="${home}/updates/"/><updated>${news[0].date}T00:00:00Z</updated><author><name>Living Surveys</name></author>
 ${news.map((u) => `<entry><id>${home}${u.url}#${u.date}</id><title>${e(u.title)}</title><link href="${home}${u.url}"/><updated>${u.date}T00:00:00Z</updated><summary>${e(u.summary)}</summary></entry>`).join('\n')}</feed>`;
 }
 
@@ -139,19 +169,19 @@ export function about(all) {
     '/about/',
     'About',
     `<article class="single prose"><h1>About Living Surveys</h1>
- <p class="intro">Living Surveys is an independent collection of scholarly surveys edited by ${credit}. Each survey brings together a technical argument, worked examples and a catalog of the evidence behind it.</p>
+ <p class="intro">Living Surveys is an open collection of research surveys. Each subject has its own <a href="/catalogs/">catalog of sources</a> and <a href="/people/">directory of authors</a>. Readers can <a href="#contribute">contribute</a> studies, corrections and evidence for new comparisons.</p>
  <h2>Coverage and dates</h2>
- <p>Each subject has its own scope and review cycle. The catalog can incorporate a new paper before a survey discusses it. The review date records the most recent literature check for the subject. The article date identifies the edition readers can cite.</p>
+ <p>Each subject has its own scope and review cycle. A subject catalog can incorporate a new paper before a survey discusses it. The review date records the most recent literature check for the subject. The article date identifies the edition readers can cite.</p>
  <div class="scroll"><table><thead><tr><th>Subject</th><th>Literature checked</th><th>Article updated</th></tr></thead><tbody>
  ${all.map((a) => `<tr><td><a href="${a.url}">${e(a.title)}</a></td><td>${time(a.reviewed, 'short')}</td><td>${time(a.date, 'short')}</td></tr>`).join('')}</tbody></table></div>
  <h2>Evidence and editorial practice</h2>
  <p>Catalog notes identify the source of each comparison. A publication record establishes bibliographic details and what the abstract reports. A full-text check uses the paper to examine a method or reported result. Documentation describes the provider’s claims. Inspecting an implementation and independently reproducing an experiment require separate evidence.</p>
- <p>AI assists with finding literature, checking sources, drafting text and preparing figures and references. Each survey records the assistance used and discloses relevant work by the editor. These are independent publications. Inclusion in the catalog implies neither peer review nor endorsement.</p>
- <h2>Citing a survey</h2><p>Use the dated BibTeX entry accompanying the article. Each subject has one current PDF. The <a href="${project}/commits/main/">revision history</a> records changes to the collection. The <a href="/sqpe/survey/">SQPE survey</a> retains its original citation and <a href="${project}/commits/main/sqpe/survey/survey.pdf">PDF history</a>. Cite the original studies for their results.</p>
+ <p>AI assists with finding literature, checking sources, drafting text and preparing figures and references. Each survey records the assistance used and discloses relevant authorship overlaps. These are independent publications. Inclusion in a catalog implies neither peer review nor endorsement.</p>
+ <h2>Citing a survey</h2><p>Use the dated BibTeX entry accompanying the article. Each subject has one current PDF. The <a href="${project}/commits/main/">revision history</a> records changes to the collection. The <a href="/sqpe/survey/">SQPE survey</a> retains its original citation. Cite the original studies for their results.</p>
  <h2 id="contribute">Contribute</h2>
- <p>Anyone can suggest a missing study, report an error or propose a change. Include a primary source, the relevant survey or section and a brief explanation of what the evidence changes.</p>
+ <p>Anyone can suggest a missing study, report an error or propose a change. Choose a subject and include a primary source, the relevant record or section and a brief explanation of what the evidence changes. For a correction to a name or affiliation, link to the original byline.</p>
  <p><a href="${e(contribute)}">Suggest a source or correction ${external}</a> · <a href="${project}">Website source ${external}</a></p>
- <p>For semantic query processing, contribute directly to the <a href="${project}/tree/main/sqpe/catalog">SQPE catalog</a>. Its <a href="${project}/tree/main/sqpe/catalog#reuse">reuse terms</a> apply to the corresponding records. The linked papers and datasets remain subject to their own terms.</p></article>`,
+ <p>For a pull request, edit the <a href="${project}/tree/main/text2sql-eval/catalog">Text-to-SQL Evaluation catalog</a>, the <a href="${project}/tree/main/tabular-representation-learning/catalog">Tabular Representation Learning catalog</a> or the <a href="${project}/tree/main/sqpe/catalog">SQPE catalog</a>. The <a href="${project}/tree/main/sqpe/catalog#reuse">SQPE reuse terms</a> apply to the corresponding records. The linked papers and datasets remain subject to their own terms.</p></article>`,
   );
 }
 
@@ -159,7 +189,7 @@ export const missing = () =>
   page(
     '/404.html',
     'Page not found',
-    `<section class="single"><h1>Page not found</h1><p class="intro">Browse the <a href="/">surveys</a> or search the <a href="/catalog/">catalog</a>.</p></section>`,
+    `<section class="single"><h1>Page not found</h1><p class="intro">Browse the <a href="/">surveys</a> or search the <a href="/catalogs/">subject catalogs</a>.</p></section>`,
     'Page not found',
     '<meta name="robots" content="noindex">',
   );
@@ -196,7 +226,7 @@ export function survey(a) {
     a.title,
     `<div class="article-head">
  <div class="meta"><a href="/">Surveys</a> / Updated ${time(a.date)}</div><h1>${e(a.title)}</h1>
- <div class="byline"><span>Edited by ${credit}</span>${links(a)}<a href="#cite">Cite this survey</a></div></div>
+ ${subjectNav(a, 'Survey', `<div class="tools"><a href="${a.read}survey.pdf">${document} PDF</a><a href="${a.read}survey.bib" download>${citation} BibTeX</a><a href="#cite">Cite this survey</a></div>`)}</div>
  <div class="reader">
  <aside class="contents"><strong class="rubric">Contents</strong>${toc}</aside>
  <article class="prose">
@@ -233,65 +263,114 @@ export function survey(a) {
   );
 }
 
-function filters(all, options = '', people = false) {
+function subjectNav(a, current, tools) {
+  return `<div class="subject-menu">
+  <nav aria-label="${e(a.title)}">${[
+    ['Survey', a.read],
+    ['Catalog', a.catalog],
+    ['People', a.url + 'people/'],
+  ]
+    .map(
+      ([name, href]) =>
+        `<a href="${href}"${name === current ? ' aria-current="page"' : ''}>${name}</a>`,
+    )
+    .join('')}</nav>
+  ${tools}</div>`;
+}
+function downloads(a) {
+  return `<div class="exports">Download <a href="${a.downloads}catalog.bib" download>BibTeX</a> <a href="${a.downloads}catalog.csv" download>CSV</a> <a href="${a.downloads}catalog.json" download>JSON</a></div>`;
+}
+function filters(placeholder, options = '') {
   return `<form class="filters" role="search">
- <label class="query">${search}<input name="q" aria-label="${people ? 'Search names or works' : 'Search records'}" type="search" placeholder="${people ? 'Name or publication' : 'Title, author, year or keyword'}" autocomplete="off"></label>
- ${all.length === 1 ? '' : `<select name="subject" aria-label="Subject"><option value="">All subjects</option>${all.map((a) => `<option value="${a.slug}">${e(a.short)}</option>`).join('')}</select>`}
+ <label class="query">${search}<input name="q" aria-label="${placeholder}" type="search" placeholder="${placeholder}" autocomplete="off"></label>
  ${options}<button type="reset">Clear</button></form>
  <div class="counter" aria-live="polite"></div>`;
 }
-const units = (r) => [...new Set(r.subjects.map((s) => s.slug))].join(' ');
-export function listing(all, records, scope) {
-  const base = scope?.catalog || '/catalog/';
-  const types = [...new Set(records.map((x) => x.type))].sort();
-  const kinds = `<select name="type" aria-label="Type"><option value="">All types</option>${types.map((t) => `<option>${e(t)}</option>`).join('')}</select>`;
-  const title = scope ? scope.title + ' catalog' : 'Research catalog';
+
+export function directory(all, kind) {
+  const names = kind === 'people';
+  const title = names ? 'People' : 'Catalogs';
+  const intro = names
+    ? 'Find authors and their publications within a subject.'
+    : 'Browse papers, datasets and technical resources by subject. Each catalog has its own review cycle.';
   return page(
-    base,
+    names ? '/people/' : '/catalogs/',
     title,
-    `<section class="directory">
- ${scope ? `<a class="action" href="${scope.url}">← ${e(scope.title)}</a>` : ''}
- <div class="title"><h1>${scope ? 'Survey catalog' : title}</h1>
- <div class="exports">Download <a href="${base}catalog.bib" download>BibTeX</a> <a href="${base}catalog.csv" download>CSV</a> <a href="${base}catalog.json" download>JSON</a></div></div>
- <p class="intro">${scope ? 'Sources for this subject, with notes on their contributions.' : 'Papers, benchmarks and documentation across all surveys.'} <a href="/about/#contribute">Suggest a source</a></p>
- ${filters(scope ? [scope] : all, kinds)}
- <div id="results" data-unit="record">${records
-   .map(
-     (
-       r,
-     ) => `<article class="record" id="${r.id}" data-subject="${units(r)}" data-type="${e(r.type)}">
- <div class="stamp">${r.year || 'Undated'}<small>${e(r.type)}</small></div>
- <div><h2>${r.url ? `<a href="${urlAttr(r.url)}">${e(r.title)} ${external}</a>` : e(r.title)}</h2>
- ${r.authors.length ? `<p class="authors">${e(r.authors.join(', '))}</p>` : ''}
- ${r.venue ? `<p class="venue">${e(r.venue)}</p>` : ''}
- ${r.subjects.map((s) => `${s.note ? '<p>' + e(s.note) + '</p>' : ''}<div class="source"><a href="${e(s.link)}">${e(s.title)} ${forward}</a> <span>${e(s.evidence)}</span></div>`).join('')}
- </div></article>`,
-   )
-   .join('')}</div></section>`,
+    `<section class="directory subject-index">
+  <h1>${title}</h1><p class="intro">${intro}</p>
+  ${filters(names ? 'Name or publication' : 'Title, author or keyword')}
+  <div id="areas" data-kind="${kind}">${all
+    .map((a) => {
+      const dest = a[kind];
+      const count = names ? a.names.length : a.records.length;
+      const unit = names ? (a.slug === 'sqpe' ? 'contributors' : 'author names') : 'records';
+      return `<article class="area" data-area="${a.slug}" data-path="${dest}">
+      <div aria-hidden="true">${diagram(a.slug)}</div>
+      <div><h2><a data-target href="${dest}">${e(a.title)}</a></h2>
+      <div class="meta"><strong>${count} ${unit}</strong><span>Checked ${time(a.reviewed, 'short')}</span></div>
+      <div class="tools"><a href="${a.read}">Survey</a><a href="${names ? a.catalog : a.people}">${names ? 'Catalog' : 'People'}</a></div></div>
+      <div class="area-action"><a class="action" data-target href="${dest}"><span>${names ? 'Browse people' : 'Browse catalog'}</span> ${forward}</a>
+      ${names ? '' : downloads(a)}</div></article>`;
+    })
+    .join('')}</div>
+  <p class="help">${names ? 'Is a byline missing or incorrect?' : 'Know of a missing source?'} <a href="/about/#contribute">Suggest a change ${forward}</a></p></section>`,
+    intro,
+  );
+}
+
+function heading(a, kind, tools) {
+  const parent = kind === 'People' ? 'People' : 'Catalogs';
+  return `<div class="article-head">
+    <div class="meta"><a href="/${parent.toLowerCase()}/">${parent}</a> / Checked ${time(a.reviewed)}</div>
+    <h1>${e(a.title)}</h1>${subjectNav(a, kind, tools)}</div>`;
+}
+
+export function listing(a) {
+  const types = [...new Set(a.records.map((x) => x.type))].sort();
+  const kinds =
+    types.length < 2
+      ? ''
+      : `<select name="type" aria-label="Type"><option value="">All types</option>${types.map((t) => `<option>${e(t)}</option>`).join('')}</select>`;
+  const title = a.title + ' catalog';
+  return page(
+    a.catalog,
+    title,
+    `<section class="directory">${heading(a, 'Catalog', downloads(a))}
+    <p class="intro">Sources and notes on their contributions. <a href="/about/#contribute">Suggest a source</a></p>
+    ${filters('Title, author, year or keyword', kinds)}
+    <div id="results" data-unit="record">${a.records
+      .map((r) => {
+        const source = r.subjects[0];
+        const terms = [r.title, ...r.authors, r.year, r.type, r.venue, r.note, r.evidence].join(
+          ' ',
+        );
+        return `<article class="record" id="${r.id}" data-type="${e(r.type)}" data-search="${e(terms)}">
+      <div class="stamp">${r.year || 'Undated'}<small>${e(r.type)}</small></div>
+      <div><h2><a href="${urlAttr(r.url)}">${e(r.title)} ${external}</a></h2>
+      ${r.authors.length ? `<p class="authors">${e(r.authors.join(', '))}</p>` : ''}
+      ${r.venue ? `<p class="venue">${e(r.venue)}</p>` : ''}
+      <p>${e(r.note)}</p>
+      <div class="source">${r.catalogOnly ? '' : `<a href="${e(source.link)}">Survey reference ${forward}</a>`} <span>${e(source.evidence)}</span></div></div></article>`;
+      })
+      .join('')}</div></section>`,
     title + '. Search sources and download bibliographic records.',
   );
 }
-export function people(all, records) {
-  const names = new Map();
-  for (const r of records)
-    for (const name of r.authors) {
-      if (!names.has(name)) names.set(name, new Set());
-      names.get(name).add(r);
-    }
-  const namesSorted = [...names].sort(([a], [b]) => a.localeCompare(b, 'en'));
+
+export function people(a) {
   return page(
-    '/people/',
-    'People',
-    `<section class="directory">
- <h1>People</h1><p class="intro">Author names as credited in the catalog. Identical names may refer to different people. Expand a name to see the associated works.</p>
- ${filters(all, '', true)}
- <div id="results" data-unit="name" class="names">${namesSorted
-   .map(([name, works]) => {
-     const sources = [...works];
-     return `<details data-subject="${[...new Set(sources.map(units))].join(' ')}"><summary>${e(name)} <span>${sources.length}</span></summary>
- <ul>${sources.map((r) => `<li data-subject="${units(r)}"><a href="/catalog/#${r.id}">${e(r.title)}</a> ${r.year}</li>`).join('')}</ul></details>`;
-   })
-   .join('')}</div></section>`,
-    'Find authors and their publications in the Living Surveys catalog.',
+    a.people,
+    a.title + ' · People',
+    `<section class="directory">${heading(a, 'People', `<a class="action" href="${a.people}data.json" download>Download JSON</a>`)}
+    <p class="intro">Select an author name to see works in this catalog. Identical names may refer to different people.</p>
+    ${filters('Name or publication')}
+    <div id="results" data-unit="name" class="names">${a.names
+      .map(([name, works]) => {
+        const terms = [name, ...works.map((r) => r.title + ' ' + r.year)].join(' ');
+        return `<details data-search="${e(terms)}"><summary>${e(name)} <span>${works.length}</span></summary>
+      <ul>${works.map((r) => `<li><a href="${a.catalog}#${r.id}">${e(r.title)}</a> ${r.year}</li>`).join('')}</ul></details>`;
+      })
+      .join('')}</div></section>`,
+    'Find authors and their publications in the ' + a.title + ' catalog.',
   );
 }

@@ -1,6 +1,6 @@
 const filters = document.querySelector('.filters');
 const quick = document.querySelector('.quick input');
-quick.form.addEventListener('submit', (event) => {
+quick?.form.addEventListener('submit', (event) => {
   if (!quick.value && window.matchMedia('(max-width:740px)').matches) {
     event.preventDefault();
     quick.focus();
@@ -17,14 +17,107 @@ document.addEventListener('keydown', (event) => {
   )
     return;
   event.preventDefault();
-  if (!filters) quick.form.querySelector('button').focus();
+  if (!filters) quick?.form.querySelector('button').focus();
   (filters?.elements.q || quick).focus();
 });
-if (filters) {
-  const list = document.getElementById('results');
+const normalized = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+function matches(text, query, sqpe = false) {
+  return sqpe
+    ? text.includes(query.toLowerCase())
+    : normalized(query)
+        .split(/\s+/)
+        .every((word) => normalized(text).includes(word));
+}
+
+function subjectIndex(areas) {
+  const byName = areas.dataset.kind === 'people';
+  const rows = [...areas.children];
+  const old = new URLSearchParams(location.search);
+  // Keep bookmarked subject filters and anchors from the original catalog usable.
+  for (const row of rows) {
+    const { area, path } = row.dataset;
+    const hash = !byName && location.hash.startsWith('#' + area + '-') ? location.hash : '';
+    if (hash || old.get('subject') === area) {
+      old.delete('subject');
+      location.replace(
+        path +
+          (old.size ? '?' + old : '') +
+          (area === 'sqpe' ? hash.replace(/^#sqpe-/, '#') : hash),
+      );
+      return;
+    }
+  }
+  const counter = document.querySelector('.counter');
+  const indexes = new Map();
+  let revision = 0;
+  return async (params) => {
+    const current = ++revision;
+    const q = params.get('q') || '';
+    counter.textContent = q ? 'Searching by subject…' : '';
+    for (const row of rows) {
+      const { path } = row.dataset;
+      for (const link of row.querySelectorAll('[data-target]'))
+        link.href = path + (q ? '?' + params : '');
+      row.hidden = false;
+      row.querySelector('.action span').textContent = byName ? 'Browse people' : 'Browse catalog';
+    }
+    if (!q) return;
+    const counts = await Promise.all(
+      rows.map(async (row) => {
+        const { area, path } = row.dataset;
+        try {
+          if (!indexes.has(path))
+            indexes.set(
+              path,
+              fetch(path + 'search.json').then((response) => {
+                if (!response.ok) throw Error('Missing index');
+                return response.json();
+              }),
+            );
+          const entries = await indexes.get(path);
+          const sqpe = area === 'sqpe';
+          const term = sqpe && byName ? normalized(q) : q;
+          return entries.filter((text) => matches(text, term, sqpe)).length;
+        } catch {
+          indexes.delete(path);
+          return null;
+        }
+      }),
+    );
+    if (current !== revision) return;
+    rows.forEach((row, i) => {
+      const n = counts[i];
+      row.hidden = n === 0;
+      row.querySelector('.action span').textContent =
+        n === null ? 'Search this subject' : n + ' ' + (n === 1 ? 'match' : 'matches');
+    });
+    const n = counts.filter(Boolean).length;
+    counter.textContent = counts.includes(null)
+      ? 'Some counts are unavailable. Open a subject to search it directly.'
+      : n
+        ? 'Matches in ' + n + ' ' + (n === 1 ? 'subject' : 'subjects')
+        : 'No matches. Try a different search or clear the filters.';
+  };
+}
+
+function subjectResults(list) {
   const rows = Array.from(list.children);
-  const normalized = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
-  const content = rows.map((row) => normalized(row.textContent));
+  return (params) => {
+    const q = params.get('q') || '';
+    const type = params.get('type');
+    let count = 0;
+    for (const row of rows) {
+      row.hidden = !!(type && row.dataset.type !== type) || !matches(row.dataset.search, q);
+      if (!row.hidden) count++;
+    }
+    document.querySelector('.counter').textContent = count
+      ? count + ' ' + list.dataset.unit + (count === 1 ? '' : 's') + (params.size ? ' found' : '')
+      : 'No matches. Try a different search or clear the filters.';
+  };
+}
+if (filters) {
+  const areas = document.querySelector('#areas');
+  const render = areas ? subjectIndex(areas) : subjectResults(document.querySelector('#results'));
   function restore() {
     const args = new URLSearchParams(location.search);
     for (const el of filters.elements) if (el.name) el.value = args.get(el.name) || '';
@@ -33,47 +126,8 @@ if (filters) {
   function apply(sync = true) {
     const params = new URLSearchParams();
     for (const [k, v] of new FormData(filters)) if (v.trim()) params.set(k, v.trim());
-    const words = normalized(params.get('q') || '').split(/\s+/);
-    const sub = params.get('subject');
-    const type = params.get('type');
-    const match = (el) => !sub || el.dataset.subject.split(' ').includes(sub);
-    let count = 0;
-    rows.forEach((row, i) => {
-      const works = row.querySelectorAll('li');
-      const matches = words.every((w) => content[i].includes(w));
-      row.hidden = !match(row) || !!(type && row.dataset.type !== type) || !matches;
-      if (row.hidden) return;
-      if (works.length) {
-        let n = 0;
-        for (const work of works) {
-          work.hidden = !match(work);
-          if (!work.hidden) n++;
-        }
-        row.querySelector('span').textContent = n;
-        if (
-          sub &&
-          words.some(
-            (w) =>
-              !normalized(
-                row.querySelector('summary').textContent +
-                  ' ' +
-                  Array.from(works)
-                    .filter((work) => !work.hidden)
-                    .map((work) => work.textContent)
-                    .join(' '),
-              ).includes(w),
-          )
-        ) {
-          row.hidden = true;
-          return;
-        }
-      }
-      count++;
-    });
-    document.querySelector('.counter').textContent = count
-      ? count + ' ' + list.dataset.unit + (count === 1 ? '' : 's') + (params.size ? ' found' : '')
-      : 'No matches. Try a different search or clear the filters.';
     if (sync) history.replaceState(null, '', location.pathname + (params.size ? '?' + params : ''));
+    render?.(params);
   }
   filters.addEventListener('input', () => apply());
   filters.addEventListener('submit', (event) => {
