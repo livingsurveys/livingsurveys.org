@@ -74,6 +74,15 @@ export function updatesFor(all, issues) {
   const [sqpe, sql, table] = all;
   return [
     {
+      date: table.date,
+      kind: table.short,
+      url: table.url,
+      title: table.title,
+      headline: 'When can prediction and retrieval share an encoder?',
+      summary:
+        'A taxonomy of tabular representations relates the object encoded to the context and supervision available to the model. Comparisons cover schema integration, table discovery, in-context learning and prediction over relational databases.',
+    },
+    {
       date: sql.date,
       kind: sql.short,
       url: sql.url,
@@ -83,7 +92,7 @@ export function updatesFor(all, issues) {
         'How repeated payments and stores without sales expose errors in generated SQL. The survey compares execution tests, expert judgments and audits of reference answers.',
     },
     {
-      date: table.date,
+      date: '2026-12-30',
       kind: table.short,
       url: table.url,
       title: table.title,
@@ -212,14 +221,28 @@ export function survey(a) {
     t = 0;
   function block(x) {
     if (typeof x === 'string') return '<p>' + inline(x) + '</p>';
+    if (x.study)
+      return `<p id="study-${e(x.study)}"><strong>${e(x.name)}</strong> ${inline(x.text)}</p>`;
+    if (x.equation) return `<p class="equation">${e(x.equation)}</p>`;
     if (x.heading) return '<h3>' + inline(x.heading) + '</h3>';
     if (x.code) return `<pre><code>${e(x.code)}</code></pre>`;
     if (x.table) {
-      const { caption, columns, rows } = x.table;
-      const line = (row, tag) =>
-        '<tr>' + row.map((y) => `<${tag}>${inline(y)}</${tag}>`).join('') + '</tr>';
-      return `<div class="scroll" tabindex="0" role="region" aria-label="Table ${t + 1}"><table><caption><b>Table ${++t}.</b> ${inline(caption)}</caption>
-   <thead>${line(columns, 'th')}</thead><tbody>${rows.map((row) => line(row, 'td')).join('')}</tbody></table></div>`;
+      const { caption, columns, rows, wide, targets } = x.table;
+      const headings = columns.map((v) => `<th scope="col">${inline(v)}</th>`).join('');
+      const line = (row, i) => {
+        const cells = row.map((v, j) => {
+          if (wide && j === 0) {
+            const name = targets ? `<a href="#study-${e(targets[i])}">${inline(v)}</a>` : inline(v);
+            return `<th scope="row">${name}</th>`;
+          }
+          const label = wide ? ` data-label="${e(columns[j])}"` : '';
+          return `<td${label}>${inline(v)}</td>`;
+        });
+        return '<tr>' + cells.join('') + '</tr>';
+      };
+      const style = wide ? ` class="matrix${targets ? ' studies' : ''}"` : '';
+      return `<div class="scroll" tabindex="0" role="region" aria-label="Table ${t + 1}"><table${style}><caption><b>Table ${++t}.</b> ${inline(caption)}</caption>
+   <thead><tr>${headings}</tr></thead><tbody>${rows.map(line).join('')}</tbody></table></div>`;
     }
     const { steps, caption } = x.figure;
     return `<figure><ol class="steps">${steps.map((y) => `<li><strong>${inline(y.title)}</strong>${inline(y.detail)}</li>`).join('')}</ol><figcaption><b>Figure ${++f}.</b> ${inline(caption)}</figcaption></figure>`;

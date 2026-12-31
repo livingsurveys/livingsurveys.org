@@ -48,7 +48,7 @@ export const subjects = [
       'Table retrieval',
       'Tabular prediction',
     ],
-    date: '2026-12-30',
+    date: '2026-12-31',
   },
 ];
 export const hash = (x) => createHash('sha256').update(x).digest('hex');

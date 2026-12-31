@@ -28,22 +28,33 @@ function inline(s) {
     })
     .join('');
 }
-function table({ columns, rows, caption }) {
-  const spec =
-    columns.length === 3 ? 'L{.248\\linewidth}L{.329\\linewidth}Y' : 'Y'.repeat(columns.length);
+function table({ columns, rows, caption, wide, targets }) {
+  const env = wide ? 'table*' : 'table';
+  const position = wide ? 't' : 'htb';
+  const spec = targets
+    ? 'L{.182\\linewidth}L{.093\\linewidth}YYY'
+    : columns.length === 3
+      ? 'L{.248\\linewidth}L{.329\\linewidth}Y'
+      : 'Y'.repeat(columns.length);
   const heading = columns.map((c) => '\\textbf{' + escape(c) + '}').join(' & ');
-  return tex`\begin{table}[htb]
-\caption{${inline(caption)}}
+  const line = (row, i) =>
+    row
+      .map((cell, j) =>
+        j === 0 && targets ? tex`\hyperlink{study-${targets[i]}}{${inline(cell)}}` : inline(cell),
+      )
+      .join(' & ') + ' \\\\';
+  return tex`\begin{${env}}[${position}]
+\caption[]{${inline(caption)}}
 \centering\fontsize{8.3}{10.25}\selectfont
 \setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.13}
 \begin{tabularx}{\linewidth}{@{}${spec}@{}}
 \toprule
 ${heading}\\
 \midrule
-${rows.map((r) => r.map(inline).join(' & ') + ' \\\\').join('\n\\addlinespace[2.5pt]\n')}
+${rows.map(line).join('\n\\addlinespace[2.5pt]\n')}
 \bottomrule
 \end{tabularx}
-\end{table}`;
+\end{${env}}`;
 }
 function figure({ steps, caption }) {
   const parts = steps.map(
@@ -56,12 +67,22 @@ ${i ? tex`\draw[-{Stealth[length=1.6mm]},ink,semithick] (s${i - 1}) -- (s${i});`
 \begin{tikzpicture}[stage/.style={font=\sffamily\fontsize{8.2}{9.8}\selectfont,draw=ink!55,fill=shade,minimum height=.84cm,text width=2.88cm,align=center,inner xsep=2pt},description/.style={anchor=west,inner sep=0pt,font=\fontsize{8.65}{10.1}\selectfont,text width=5.22cm,align=left}]
 ${parts.join('\n')}
 \end{tikzpicture}
-\caption{${inline(caption)}}
+\caption[]{${inline(caption)}}
 \Description{${escape(steps.map((s) => s.title + '. ' + s.detail).join(' '))}}
 \end{figure}`;
 }
 function block(b) {
   if (typeof b === 'string') return inline(b) + '\\par';
+  if (b.study)
+    return tex`\smallskip\noindent\hypertarget{study-${b.study}}{\textbf{${escape(b.name)}}}~${inline(b.text)}\par`;
+  if (b.equation) {
+    const math = escape(b.equation)
+      .replaceAll('∩', '\\cap')
+      .replaceAll('∪', '\\cup')
+      .replaceAll('≥', '\\geq')
+      .replaceAll('max(', '\\max(');
+    return tex`\[${math}\]`;
+  }
   if (b.heading) return tex`\subsection{${escape(b.heading)}}`;
   if (b.table) return table(b.table);
   if (b.figure) return figure(b.figure);
@@ -85,7 +106,7 @@ function source(a) {
   const revised = date(a.date);
   const credit = escape(a.editors.map((e) => e.given + ' ' + e.family).join(', '));
   return tex`\documentclass[sigconf,nonacm,screen]{acmart}
-\usepackage{tikz,tabularx,listings,balance}
+\usepackage{tikz,tabularx,listings,balance,refcount}
 \usetikzlibrary{arrows.meta}
 \settopmatter{printacmref=false,printccs=false,printfolios=true}
 \setcopyright{none}
@@ -108,6 +129,9 @@ framerule=.35pt,framesep=4pt,xleftmargin=4pt,xrightmargin=4pt,showstringspaces=f
 \renewcommand{\bottomfraction}{.83}
 \renewcommand{\textfraction}{.09}
 \setcounter{topnumber}{3}
+% Balance only the last page. A bibliography can span several complete pages.
+\AddToHook{shipout/after}{%
+  \ifnum\getpagerefnumber{survey-end}=\numexpr\value{page}+1\relax\balance\fi}
 \begin{document}
 \hypersetup{urlcolor=ink,linkcolor=ink,citecolor=ink}
 \pagestyle{survey}
@@ -143,13 +167,12 @@ ${s.blocks.map(block).join('\n\n')}`,
   )
   .join('\n\n')}
 ${a.disclosure ? tex`\smallskip{\raggedright\noindent\emph{Editorial disclosure.} ${escape(a.disclosure)}\par}` : ''}
-\balance
 \section*{References}
 \begingroup
-\raggedright\fontsize{8.4}{10.1}\selectfont\interlinepenalty=500
-\begin{list}{}{\setlength{\leftmargin}{17pt}\setlength{\labelwidth}{15pt}\setlength{\labelsep}{2pt}\setlength{\parsep}{0pt}\setlength{\itemsep}{1.6pt}}
+\raggedright\fontsize{8.3}{9.85}\selectfont\interlinepenalty=500
+\begin{list}{}{\setlength{\leftmargin}{17pt}\setlength{\labelwidth}{15pt}\setlength{\labelsep}{2pt}\setlength{\parsep}{0pt}\setlength{\itemsep}{1.4pt minus 0.55pt}}
 ${a.references.map(reference).join('\n')}
-\end{list}
+\end{list}\label{survey-end}
 \endgroup
 \end{document}
 `;

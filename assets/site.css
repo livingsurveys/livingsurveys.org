@@ -472,6 +472,15 @@ footer .logo {
 .prose p {
   margin-bottom: 1em;
 }
+.prose .equation {
+  text-align: center;
+  font-variant-numeric: lining-nums;
+  letter-spacing: 0.02em;
+}
+.prose p[id^='study-']:target {
+  background: var(--soft);
+  box-shadow: 0 0 0 6px var(--soft);
+}
 .prose h2 {
   margin: 1.45em 0 0.6em;
   font-size: 1.68em;
@@ -560,6 +569,83 @@ th {
 }
 tr + tr {
   border-top: 1px solid var(--rule);
+}
+.matrix th[scope='row'] {
+  width: 19%;
+  border-bottom: none;
+  font-weight: 500;
+}
+.matrix th a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: #9eb3b7;
+}
+.studies :is(th, td):nth-child(2) {
+  width: 12%;
+  min-width: 0;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.studies .ref {
+  font-size: 0.88em;
+}
+@media (max-width: 740px) {
+  .matrix,
+  .matrix caption,
+  .matrix tbody {
+    display: block;
+    border: none;
+  }
+  .matrix thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .matrix tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding-block: 13px;
+    column-gap: 12px;
+  }
+  .matrix tbody {
+    border-block: 1px solid var(--ink);
+  }
+  .matrix th[scope='row'],
+  .studies tbody td:nth-child(2),
+  .matrix td {
+    width: auto;
+    padding: 0;
+    min-width: 0;
+  }
+  .matrix th[scope='row'] {
+    font-weight: 600;
+  }
+  .matrix:not(.studies) td,
+  .studies td:nth-child(n + 3) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 35% 1fr;
+    gap: 12px;
+    margin-top: 7px;
+  }
+  .matrix td[data-label]::before {
+    content: attr(data-label);
+    color: var(--quiet);
+    font-size: 0.9em;
+  }
+  .studies td:nth-child(2)::before {
+    content: none;
+  }
+}
+@media (max-width: 510px) {
+  .prose:has(.matrix) table:not(.matrix) :is(th, td) {
+    min-width: 0;
+    padding-right: 8px;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
 }
 figure {
   margin-block: 1.65em;
