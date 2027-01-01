@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "records": [
     {
       "id": "spider",
@@ -5064,6 +5064,50 @@
       "type": "Paper",
       "note": "NLQTSBench uses interval overlap, set F1 and other answer-specific measures for SQL-based and hybrid systems. Full-history methods face 1,153 queries while context-limited time-series models receive 500 shorter cases. Their averages have different denominators.",
       "evidence": "Scoping study · Paper text"
+    },
+    {
+      "id": "filter-tests",
+      "title": "Right Rows, Wrong Rule? Testing Text-to-SQL Filters by Recombining Observed Values",
+      "authors": ["Zhiyang Niu", "Shirong Cai", "Weinan Zhang", "Shuhan Qi", "Jiajia Zhang"],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "url": "https://arxiv.org/abs/2612.41206v2",
+      "type": "Paper",
+      "note": "Niu et al. construct a minimum set of extra rows to test conjunctions of interval predicates over recombinations of observed column values. For 15,199 WikiSQL test questions with a qualifying recombination, the tests required at most ten extra rows per question. They exposed 348 filter errors in WikiSQL-Transformer predictions that matched both the answer and the selected rows on the original table.",
+      "evidence": "Full text"
+    },
+    {
+      "id": "clarification-stages",
+      "title": "User-Intent Alignment in Text-to-SQL: Comparing Business-Intent and SQL-Realisation Clarification",
+      "authors": ["Heeyong Eun"],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "url": "https://arxiv.org/abs/2612.27249v1",
+      "type": "Paper",
+      "note": "Eun compares clarification of business intent, SQL formulation and both stages on the same 1,534 BIRD development questions. Execution accuracy was 59.71%, 56.13% and 65.71%, respectively. The simulated user consulted the reference SQL when answering clarification questions. The experiment leaves open how often a user without that information could resolve the ambiguity.",
+      "evidence": "Full text"
+    },
+    {
+      "id": "counterfactual-rewards",
+      "title": "Single-Database Rewards Are Hackable: Counterfactual Execution for Trustworthy Text-to-SQL RL",
+      "authors": ["Shreshth Rai", "Rishii Kumar Singh", "Aksh Aggarwal"],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "url": "https://arxiv.org/abs/2611.34363v1",
+      "type": "Paper",
+      "note": "Rai et al. test 1,814 faulty query variants on a synthetic retail workload. Requiring multiset agreement on the original database and hidden variants reduced the share receiving full credit from 29.5% to 16.8%. In a separate three-seed training experiment, averaging rewards across variants did not improve accuracy on held-out questions from the same domain.",
+      "evidence": "Full text"
+    },
+    {
+      "id": "tool-ablation",
+      "title": "What Does Tool Ablation Measure? A Text-to-SQL Agent Study",
+      "authors": ["Saksonita Khoeurn", "Ha Jeong Kim", "Yeji Yoon", "Sereiwathna Ros"],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "url": "https://arxiv.org/abs/2611.41327v1",
+      "type": "Paper",
+      "note": "Removing a SQL translator can also deprive an agent of physical schema names. Khoeurn et al. report mean success rates of 64.8% with the translator, 58.2% without it and 83.1% with a read-only schema lookup in its place. These rates cover three runs of Gemini 3.1 Pro on 197 BigQuery tasks from Spider 2.0-Lite.",
+      "evidence": "Full text"
     }
   ]
 }
