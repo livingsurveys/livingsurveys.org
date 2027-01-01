@@ -17,7 +17,7 @@ The public directories at `/catalogs/` and `/people/` link to each area and show
 
 ## Semantic query processing
 
-The [SQPE project](sqpe/) includes its catalog, research notes, profiles, people, newsletter, survey, preview build and tests. The web citation and BibTeX link to the same [published PDF](https://livingsurveys.org/sqpe/survey/survey.pdf). The editorial hold applies to the entire `sqpe/survey/` directory. The release checksum in `sqpe-lock.json` protects the published edition. The source revision fields document the import. They are not build inputs.
+The [SQPE project](sqpe/) includes its catalog, research notes, profiles, people, newsletter, survey, preview build and tests. The web citation and BibTeX link to the same [published PDF](https://livingsurveys.org/sqpe/survey/survey.pdf). For an editor-approved revision, follow the [survey procedure](sqpe/docs/SURVEY.md) and update the article, sources, publication record, PDF and lock together. The release checksum in `sqpe-lock.json` protects the published edition. The source revision fields document the import. They are not build inputs.
 
 The collection renders the published article at [the subject root](https://livingsurveys.org/sqpe/). The old web path `/sqpe/survey/` redirects there. PDF and BibTeX files keep their original paths under `/sqpe/survey/`. The field guide begins at [Overview](https://livingsurveys.org/sqpe/overview/) in the subject’s More menu. `sqpe.mjs` applies the shared page templates to the subject preview during the collection build. Check the integrated article, author permalinks, catalog search and system comparisons when changing the source markup.
 

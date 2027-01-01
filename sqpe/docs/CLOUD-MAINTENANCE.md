@@ -4,4 +4,4 @@ Use a clean checkout of [Living Surveys](https://github.com/livingsurveys/living
 
 Follow the [subject review procedure](AUTOMATION.md) and [publication instructions](../../MAINTENANCE.md#publication). Keep credentials outside version control. Before deployment confirm the reviewed revision still matches the intended branch. If verification fails, check the deployed revision, domain, redirects, response status and content against the checked build. Preserve the pending state and report any discrepancy before recording completion.
 
-For each change, record the evidence reviewed and the files, checks and production responses that support the update. Respect the [article hold](SURVEY.md).
+For each change, record the evidence reviewed and the files, checks and production responses that support the update. Follow the [article release procedure](SURVEY.md) for approved revisions.

@@ -1,40 +1,1840 @@
 {
-  "foundations": {
+  "date": "2026-12-31",
+  "summary": "The revised article classifies engines by operator semantics, physical alternatives and the evidence required to justify a substitution. It relates query outcomes to the choices made by each engine and accounts for every work in the prior article, working bibliography and catalog.",
+  "workingSurvey": {
+    "summary": "Revised the introduction, taxonomy, reading guide and conclusion. Recomputed the HybridBench request difference, compared proxy training costs and distinguished UDA-Bench from Bench-U. Retained the historical bibliography and annotated the RankLLM and Wander Join citations.",
+    "citations": [
+      "lotus",
+      "sema",
+      "palimpzest",
+      "docetl",
+      "arxiv-2606-29151",
+      "farsight",
+      "swan-aisql",
+      "actis",
+      "miqro",
+      "kalypso",
+      "quail-blog",
+      "semviews",
+      "semmv",
+      "lrobench",
+      "sembench",
+      "bench-u",
+      "suql",
+      "uqe",
+      "arxiv-2602-01701",
+      "uda-bench",
+      "artifact-uda-bench",
+      "arxiv-2502-18470",
+      "arxiv-2312-02724",
+      "ref-0dd51ec5b206",
+      "plop",
+      "moar",
+      "raptor",
+      "run-to-run-variance",
+      "ref-564f2022e48d"
+    ]
+  },
+  "references": {
     "selinger": {
       "authors": "P. Griffiths Selinger, M. M. Astrahan, D. D. Chamberlin, R. A. Lorie, T. G. Price",
-      "year": "1979",
       "title": "Access Path Selection in a Relational Database Management System",
+      "year": "1979",
       "url": "https://research.ibm.com/publications/access-path-selection-in-a-relational-database-management-system",
-      "venue": "SIGMOD"
+      "venue": "SIGMOD",
+      "evidence": "IBM publication record and paper, access path enumeration and interesting orders.",
+      "catalogIds": []
     },
     "graefe": {
       "authors": "Goetz Graefe",
-      "year": "1993",
       "title": "Query Evaluation Techniques for Large Databases",
+      "year": "1993",
       "url": "https://doi.org/10.1145/152610.152611",
-      "venue": "ACM Computing Surveys 25(2), 73–170"
+      "venue": "ACM Computing Surveys 25(2), 73–170",
+      "evidence": "Survey, comparison of physical algorithms and their input and output properties.",
+      "catalogIds": []
     },
     "migration": {
       "authors": "Joseph M. Hellerstein, Michael Stonebraker",
-      "year": "1993",
       "title": "Predicate Migration: Optimizing Queries with Expensive Predicates",
+      "year": "1993",
       "url": "https://doi.org/10.1145/170035.170078",
-      "venue": "SIGMOD, 267–276"
+      "venue": "SIGMOD, 267–276",
+      "evidence": "SIGMOD paper, pp. 1 and 7 of the author copy. Cost and placement of expensive selections.",
+      "catalogIds": []
+    },
+    "pan": {
+      "authors": "James Jie Pan, Jianguo Wang, Guoliang Li",
+      "title": "Survey of vector database management systems",
+      "year": "2024",
+      "url": "https://doi.org/10.1007/s00778-024-00864-x",
+      "venue": "The VLDB Journal 33, 1591–1615",
+      "evidence": "Author copy, https://dbgroup.cs.tsinghua.edu.cn/ligl/papers/vldbj2024-vectordb.pdf. Indexing, search and attribute filters.",
+      "catalogIds": []
+    },
+    "qiu": {
+      "authors": "Hailang Qiu, Hai Lan, Zhifeng Bao, Yuwei Peng",
+      "title": "Semantic Data Processing with Large Language Models: A Survey",
+      "year": "2026",
+      "url": "https://www.preprints.org/manuscript/202608.1168",
+      "venue": "Preprints.org, version 1",
+      "evidence": "Preprint, sections 1–2. Scope and organizing framework.",
+      "catalogIds": []
+    },
+    "lrobench": {
+      "authors": "Yunxiang Su, Tianjing Zeng, Zhongjun Ding, Yin Lin, Rong Zhu, Zhewei Wei, Bolin Ding, Jingren Zhou",
+      "title": "Large Language Model-Enhanced Relational Operators: Taxonomy, Benchmark, and Analysis",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2603.02537v2",
+      "venue": "arXiv:2603.02537v2",
+      "evidence": "Paper, abstract and Section 4.3, including construction and counts. Substitution experiment is proposed.",
+      "catalogIds": ["lrobench"]
+    },
+    "lotus": {
+      "authors": "Liana Patel, Siddharth Jha, Melissa Pan, Harshit Gupta, Parth Asawa, Carlos Guestrin, Matei Zaharia",
+      "title": "Semantic Operators: A Declarative Model for Rich, AI-based Data Processing",
+      "year": "2024",
+      "url": "https://arxiv.org/abs/2407.11418v3",
+      "venue": "arXiv:2407.11418v3",
+      "evidence": "arXiv abstract and manuscript pp. 5–6, two-threshold filter and join targets.",
+      "catalogIds": ["lotus"]
+    },
+    "sema": {
+      "authors": "Kangkang Qi, Dongyang Xie, Wenbo Li, Hao Zhang, Yuanyuan Zhu, Jeffrey Xu Yu, Kangfei Zhao",
+      "title": "Sema: A High-performance System for LLM-based Semantic Query Processing",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2603.11622v1",
+      "venue": "arXiv:2603.11622v1",
+      "evidence": "arXiv abstract and manuscript p. 6, Table 2 on fusion.",
+      "catalogIds": ["sema"]
+    },
+    "ipdb": {
+      "authors": "Udesh Kumarasinghe, Tyler Liu, Ahmed R. Mahmood, Chunwei Liu, Walid G. Aref",
+      "title": "iPDB -- Optimizing Semantic SQL Queries",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2601.16432v4",
+      "venue": "arXiv:2601.16432v4",
+      "evidence": "arXiv paper §5.9, Figure 3 on decomposition, binding checks and LIMIT.",
+      "catalogIds": ["ipdb"]
+    },
+    "farsight": {
+      "authors": "Ashwin Gerard Colaco, Sarvesh Pandey, Vishal Chakraborty, Sharad Mehrotra",
+      "title": "Farsight: A Database-Native Framework for LLM-Backed Query Processing",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2612.38503v1",
+      "venue": "arXiv:2612.38503v1",
+      "evidence": "arXiv manuscript Theorem 3.1 and pp. 3, 5, 13, 40–41 on committed cell values and the query fragment.",
+      "catalogIds": ["farsight"]
+    },
+    "decidesql-system-report": {
+      "authors": "Oktie Hassanzadeh, Long Vu, Dharmashankar Subramanian",
+      "title": "DecideSQL: Probabilistic Semantic Query Processing with Decision Models",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2612.00962v1",
+      "venue": "arXiv:2612.00962v1",
+      "evidence": "arXiv abstract and manuscript pp. 1–2 on calibration, safe plans and dependence.",
+      "catalogIds": ["decidesql-system-report"]
+    },
+    "suql": {
+      "authors": "Shicheng Liu, Jialiang Xu, Wesley Tjangnaka, Sina J. Semnani, Chen Jie Yu, Monica S. Lam",
+      "title": "SUQL: Conversational Search over Structured and Unstructured Data with Large Language Models",
+      "year": "2023",
+      "url": "https://arxiv.org/abs/2311.09818v2",
+      "venue": "arXiv:2311.09818v2",
+      "evidence": "arXiv abstract and manuscript p. 6 on filter execution by disjunct.",
+      "catalogIds": ["suql"]
+    },
+    "uqe": {
+      "authors": "Hanjun Dai, Bethany Yixin Wang, Xingchen Wan, Bo Dai, Sherry Yang, Azade Nova, Pengcheng Yin, Phitchaya Mangpo Phothilimthana, Charles Sutton, Dale Schuurmans",
+      "title": "UQE: A Query Engine for Unstructured Databases",
+      "year": "2024",
+      "url": "https://arxiv.org/abs/2407.09522v2",
+      "venue": "arXiv:2407.09522v2",
+      "evidence": "arXiv abstract and manuscript §6.2, Figures 4–5.",
+      "catalogIds": ["uqe"]
+    },
+    "arxiv-2602-01701": {
+      "authors": "Ruyu Li, Tinghui Zhang, Haodi Ma, Daisy Zhe Wang, Yifan Wang",
+      "title": "Beyond Single-Modal Analytics: A Framework for Integrating Heterogeneous LLM-Based Query Systems for Multi-Modal Data",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2602.01701v2",
+      "venue": "arXiv:2602.01701v2",
+      "evidence": "arXiv manuscript §4.4 on StatRouter and MLRouter.",
+      "catalogIds": ["arxiv-2602-01701"]
+    },
+    "palimpzest": {
+      "authors": "Chunwei Liu, Matthew Russo, Michael Cafarella, Lei Cao, Peter Baille Chen, Zui Chen, Michael Franklin, Tim Kraska, Samuel Madden, Gerardo Vitagliano",
+      "title": "A Declarative System for Optimizing AI Workloads",
+      "year": "2024",
+      "url": "https://arxiv.org/abs/2405.14696v2",
+      "venue": "arXiv:2405.14696v2",
+      "evidence": "arXiv abstract and manuscript pp. 5 and 8 on prototype quality estimates.",
+      "catalogIds": ["palimpzest"]
+    },
+    "docetl": {
+      "authors": "Shreya Shankar, Tristan Chambers, Tarak Shah, Aditya G. Parameswaran, Eugene Wu",
+      "title": "DocETL: Agentic Query Rewriting and Evaluation for Complex Document Processing",
+      "year": "2024",
+      "url": "https://arxiv.org/abs/2410.12189v3",
+      "venue": "arXiv:2410.12189v3",
+      "evidence": "arXiv abstract and manuscript p. 6 on data decomposition.",
+      "catalogIds": ["docetl"]
+    },
+    "arxiv-2606-29151": {
+      "authors": "Jaehyun Ha, Yongjoo Park, Wook-Shin Han",
+      "title": "CADENZA: Compiling Natural-Language Intent into Task-Specific Operator DAGs for Semantic Query Processing",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2606.29151v3",
+      "venue": "arXiv:2606.29151v3",
+      "evidence": "arXiv abstract and manuscript pp. 2 and 8 on task planning and routing.",
+      "catalogIds": ["arxiv-2606-29151"]
+    },
+    "kalypso": {
+      "authors": "Hojae Son, Md Ashraful Islam, Huy Gia Cao, Hui Guan, Marco Serafini",
+      "title": "Kalypso: Relational LLM Serving",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2607.23815v2",
+      "venue": "arXiv:2607.23815v2",
+      "evidence": "arXiv abstract and manuscript p. 8 on explicit and virtual pinning.",
+      "catalogIds": ["kalypso"]
+    },
+    "imlane": {
+      "authors": "Chenyang Zhang, Linjun Lu, Qingfeng Pan, Chen Xu, Xianzhong Cao, Quanqing Xu, Chuanhui Yang",
+      "title": "IMLane: Composable Framework for Efficient AI Function Execution in Database Engine",
+      "year": "2026",
+      "url": "https://www.vldb.org/pvldb/vol19/p4223-xu.pdf",
+      "venue": "PVLDB 19",
+      "evidence": "PVLDB manuscript pp. 1 and 8, Figures 9–10 on batch scheduling.",
+      "catalogIds": ["imlane"]
+    },
+    "semviews": {
+      "authors": "Oktie Hassanzadeh, Dharmashankar Subramanian",
+      "title": "Semantic Views: Certified Reuse of LLM Labels Across Semantic Queries",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2610.12768v1",
+      "venue": "arXiv:2610.12768v1",
+      "evidence": "arXiv abstract and manuscript pp. 1–2 on separation of ranking and certification.",
+      "catalogIds": ["semviews"]
+    },
+    "semmv": {
+      "authors": "Wanting Li, Hengze Lu, Zixin Wei, Shanghao Liu, Yongjun He, Wenqi Jiang",
+      "title": "SemMV: Materialized Views for Semantic Query Processing over Evolving Data",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2612.05260v1",
+      "venue": "arXiv:2612.05260v1",
+      "evidence": "arXiv abstract and manuscript pp. 2 and 6 on the refresh policy.",
+      "catalogIds": ["semmv"]
+    },
+    "flockmtl": {
+      "authors": "Anas Dorbani, Sunny Yasser, Jimmy Lin, Amine Mhedhbi",
+      "title": "Beyond Quacking: Deep Integration of Language Models and RAG into DuckDB",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2504.01157v1",
+      "venue": "arXiv:2504.01157v1",
+      "evidence": "arXiv abstract and manuscript pp. 1–2 and Table 1.",
+      "catalogIds": ["flockmtl"]
+    },
+    "nousdb": {
+      "authors": "Christos Tsapelas, Georgia Koutrika, Yannis Ioannidis",
+      "title": "NousDB - A Fast Query Engine for Semantic Analytics",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2610.28551v2",
+      "venue": "arXiv:2610.28551v2",
+      "evidence": "arXiv abstract and manuscript §4, Definitions 4.3–4.4 on histograms.",
+      "catalogIds": ["nousdb"]
+    },
+    "arxiv-2511-07663": {
+      "authors": "Paweł Liskowski, Benjamin Han, Paritosh Aggarwal, Bowei Chen, Boxin Jiang, Nitish Jindal, Zihan Li, Aaron Lin, Kyle Schmaus, Jay Tayade, Weicheng Zhao, Anupam Datta, Nathan Wiegand, Dimitris Tsirogiannis",
+      "title": "Cortex AISQL: A Production SQL Engine for Unstructured Data",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2511.07663v3",
+      "venue": "arXiv:2511.07663v3",
+      "evidence": "Snowflake authors’ arXiv manuscript pp. 8 and 11, join rewrite and CNN experiment.",
+      "catalogIds": ["arxiv-2511-07663"]
+    },
+    "jevdb": {
+      "authors": "Zhengle Wang, Hanxu Yan, Fuheng Zhao, Chunwei Liu",
+      "title": "Prune First, Decide Fast: Scalable Semantic Query Processing with JEVDB",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2610.02046v1",
+      "venue": "arXiv:2610.02046v1",
+      "evidence": "arXiv abstract and manuscript p. 10 on losslessness of semantic screening. Shelob. JEVDB paper, Table 2 and Section 4.3. Shelob shares the JEVDB publication.",
+      "catalogIds": ["jevdb", "shelob"]
+    },
+    "swan-aisql": {
+      "authors": "Fuheng Zhao, Paweł Liskowski, Ganesh Gopalakrishnan, Chunwei Liu, Dimitris Tsirogiannis",
+      "title": "SWAN-AISQL: Relational Techniques for Efficient Semantic Query Execution",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2612.10198v2",
+      "venue": "arXiv:2612.10198v2",
+      "evidence": "Preprint v2, §4.2.3, Tables 2–3 and Figure 2. The 14 differences in Table 3 sum to 2,334 requests. Query 17 accounts for 2,033, or 87.1%. Query 19 ties at 9,537 requests. Identical requests use the same recorded responses.",
+      "catalogIds": ["swan-aisql"]
+    },
+    "gsq": {
+      "authors": "Rathijit Sen, Matteo Interlandi",
+      "title": "Extending GPU Databases with Semantic Queries over Multimodal Data",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2612.05153v1",
+      "venue": "arXiv:2612.05153v1",
+      "evidence": "arXiv abstract and manuscript Table 3 on execution configurations.",
+      "catalogIds": ["gsq"]
+    },
+    "unibays": {
+      "authors": "Zhengle Wang, Hanxu Yan, Weizheng Wang, Kyoungmin Kim, Fuheng Zhao, Chunwei Liu",
+      "title": "Prune First, Optimize Globally: Scalable Semantic Query Processing with UniBays",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2612.02918v1",
+      "venue": "arXiv:2612.02918v1",
+      "evidence": "arXiv abstract and manuscript §5.2–5.3 on the posterior model and exclusions from the quality target.",
+      "catalogIds": ["unibays"]
+    },
+    "arxiv-2210-02875": {
+      "authors": "Zhoujun Cheng, Tianbao Xie, Peng Shi, Chengzu Li, Rahul Nadkarni, Yushi Hu, Caiming Xiong, Dragomir Radev, Mari Ostendorf, Luke Zettlemoyer, Noah A. Smith, Tao Yu",
+      "title": "Binding Language Models in Symbolic Languages",
+      "year": "2022",
+      "url": "https://arxiv.org/abs/2210.02875v2",
+      "venue": "arXiv:2210.02875v2",
+      "evidence": "arXiv manuscript p. 2 on parsing and execution.",
+      "catalogIds": ["arxiv-2210-02875"]
+    },
+    "arxiv-2402-17882": {
+      "authors": "Parker Glenn, Parag Pravin Dakle, Liang Wang, Preethi Raghavan",
+      "title": "BlendSQL: A Scalable Dialect for Unifying Hybrid Question Answering in Relational Algebra",
+      "year": "2024",
+      "url": "https://arxiv.org/abs/2402.17882v2",
+      "venue": "arXiv:2402.17882v2",
+      "evidence": "arXiv manuscript §2.1–2.2 on the roles of the parser and model functions.",
+      "catalogIds": ["arxiv-2402-17882"]
+    },
+    "arxiv-2408-00884": {
+      "authors": "Fuheng Zhao, Divyakant Agrawal, Amr El Abbadi",
+      "title": "Hybrid Querying Over Relational Databases and Large Language Models",
+      "year": "2024",
+      "url": "https://arxiv.org/abs/2408.00884v2",
+      "venue": "arXiv:2408.00884v2",
+      "evidence": "arXiv abstract and manuscript p. 7 on the SWAN benchmark, HQDL and function caching.",
+      "catalogIds": ["arxiv-2408-00884"]
+    },
+    "ref-efdd20df7d0b": {
+      "authors": "Dario Satriani, Enzo Veltri, Donatello Santoro, Sara Rosato, Simone Varriale, Paolo Papotti",
+      "title": "Logical and Physical Optimizations for SQL Query Execution over Large Language Models",
+      "year": "2025",
+      "url": "https://doi.org/10.1145/3725411",
+      "venue": "Proceedings of the ACM on Management of Data",
+      "evidence": "Published paper pp. 1–3 via https://fardatalab.org/courses/csc2235-fall2025/llmqo_sigmod25.pdf and institutional byline at https://iris.unibas.it/handle/11563/200136. DOI is the publication link.",
+      "catalogIds": ["ref-efdd20df7d0b"]
+    },
+    "arxiv-2409-00847": {
+      "authors": "Eric Anderson, Jonathan Fritz, Austin Lee, Bohou Li, Mark Lindblad, Henry Lindeman, Alex Meyer, Parth Parmar, Tanvi Ranade, Mehul A. Shah, Benjamin Sowell, Dan Tecuci, Vinayak Thapliyal, Matt Welsh",
+      "title": "The Design of an LLM-powered Unstructured Analytics System",
+      "year": "2024",
+      "url": "https://arxiv.org/abs/2409.00847v3",
+      "venue": "arXiv:2409.00847v3",
+      "evidence": "arXiv manuscript pp. 1, 3, 5–6 on DocParse, Sycamore and Luna.",
+      "catalogIds": ["arxiv-2409-00847"]
+    },
+    "arxiv-2602-05134": {
+      "authors": "Olga Ovcharenko, Matthias Boehm, Sebastian Schelter",
+      "title": "SemPipes: Optimizable Semantic Data Operators for Tabular Machine Learning Pipelines",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2602.05134v2",
+      "venue": "arXiv:2602.05134v2",
+      "evidence": "arXiv v2, abstract and manuscript pp. 2, 4 and 7 on code synthesis and evolutionary search.",
+      "catalogIds": ["arxiv-2602-05134"]
+    },
+    "arxiv-2508-05012": {
+      "authors": "Ugur Cetintemel, Shu Chen, Alexander W. Lee, Deepti Raghavan, Duo Lu, Andrew Crotty",
+      "title": "Making Prompts First-Class Citizens for Adaptive LLM Pipelines",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2508.05012v2",
+      "venue": "arXiv:2508.05012v2",
+      "evidence": "arXiv proposal pp. 1–2 on prompt views and policies. Design and preliminary evidence only.",
+      "catalogIds": ["arxiv-2508-05012"]
+    },
+    "arxiv-2507-06515": {
+      "authors": "Zhaoze Sun, Qiyan Deng, Chengliang Chai, Kaisen Jin, Xinyu Guo, Han Han, Ye Yuan, Guoren Wang, Lei Cao",
+      "title": "QUEST: Query Optimization in Unstructured Document Analysis",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2507.06515v2",
+      "venue": "arXiv:2507.06515v2",
+      "evidence": "arXiv abstract and manuscript p. 3 on collecting retrieval evidence during sampling.",
+      "catalogIds": ["arxiv-2507-06515"]
+    },
+    "omnitqa": {
+      "authors": "Nima Shahbazi, Seiji Maekawa, Nikita Bhutani, Estevam Hruschka",
+      "title": "From Textual Columns to Query Plans: A Unified Relational-Semantic Execution Framework for Hybrid Query Processing",
+      "year": "2026",
+      "url": "https://aclanthology.org/2026.findings-aacl.200/",
+      "venue": "Findings of IJCNLP-AACL, 3979–4002",
+      "evidence": "ACL Anthology abstract and paper pp. 2–4 on plan diversification.",
+      "catalogIds": ["omnitqa"]
+    },
+    "promptdb": {
+      "authors": "Denis Mayr Lima Martins, Gottfried Vossen",
+      "title": "Prompt as a Data Type: In-Database LLM Prompt Management and Rewriting",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2607.21756v1",
+      "venue": "arXiv:2607.21756v1",
+      "evidence": "Abstract. Prompt representation and evaluation view.",
+      "catalogIds": []
+    },
+    "arxiv-2408-14717": {
+      "authors": "Asim Biswal, Liana Patel, Siddarth Jha, Amog Kamsetty, Shu Liu, Joseph E. Gonzalez, Carlos Guestrin, Matei Zaharia",
+      "title": "Text2SQL is Not Enough: Unifying AI and Databases with TAG",
+      "year": "2024",
+      "url": "https://arxiv.org/abs/2408.14717v1",
+      "venue": "arXiv:2408.14717v1",
+      "evidence": "Paper, Section 2, Figure 1 and formulation of the three stages.",
+      "catalogIds": ["arxiv-2408-14717"]
+    },
+    "arxiv-2509-02751": {
+      "authors": "Matthew Russo, Tim Kraska",
+      "title": "Deep Research is the New Analytics System: Towards Building the Runtime for AI-Driven Analytics",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2509.02751v1",
+      "venue": "arXiv:2509.02751v1",
+      "evidence": "arXiv prototype paper pp. 1 and 3 on Palimpzest extensions and evaluation scope.",
+      "catalogIds": ["arxiv-2509-02751"]
+    },
+    "ref-6da435766c04": {
+      "authors": "Matthias Urban, Carsten Binnig",
+      "title": "CAESURA: Language Models as Multi-Modal Query Planners",
+      "year": "2023",
+      "url": "https://arxiv.org/abs/2308.03424v1",
+      "venue": "arXiv:2308.03424v1",
+      "evidence": "Paper, Section 3, Figure 2. The body consistently labels the prototype CAESURA.",
+      "catalogIds": ["ref-6da435766c04"]
+    },
+    "arxiv-2312-13264": {
+      "authors": "Pablo M. Rodriguez Bertorello, Jean Rodmond Junior Laguerre",
+      "title": "dIR -- Discrete Information Retrieval: Conversational Search over Unstructured (and Structured) Data with Large Language Models",
+      "year": "2023",
+      "url": "https://arxiv.org/abs/2312.13264v1",
+      "venue": "arXiv:2312.13264v1",
+      "evidence": "arXiv abstract and manuscript p. 4 on field extraction and schema width.",
+      "catalogIds": ["arxiv-2312-13264"]
+    },
+    "arxiv-2609-19491": {
+      "authors": "Jiaming Liang, Haydn Jones, Jacob R. Gardner, Mark Yatskar, Zachary Ives",
+      "title": "Efficiently Linking Unstructured Data for Multi-step Reasoning",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2609.19491v1",
+      "venue": "arXiv:2609.19491v1",
+      "evidence": "arXiv abstract and manuscript p. 12 on SemJI, the query interface and candidate recall.",
+      "catalogIds": ["arxiv-2609-19491"]
+    },
+    "ref-8891df20ddbe": {
+      "authors": "Daniel Kang, John Emmons, Firas Abuzaid, Peter Bailis, Matei Zaharia",
+      "title": "NoScope: Optimizing Neural Network Queries over Video at Scale",
+      "year": "2017",
+      "url": "https://www.vldb.org/pvldb/vol10/p1586-kang.pdf",
+      "venue": "PVLDB 10",
+      "evidence": "PVLDB paper, abstract and introduction on specialized networks and difference detectors.",
+      "catalogIds": ["ref-8891df20ddbe"]
+    },
+    "ref-c6cf5f1702f9": {
+      "authors": "Yao Lu, Aakanksha Chowdhery, Srikanth Kandula, Surajit Chaudhuri",
+      "title": "Accelerating Machine Learning Inference with Probabilistic Predicates",
+      "year": "2018",
+      "url": "https://doi.org/10.1145/3183713.3183751",
+      "venue": "SIGMOD",
+      "evidence": "Microsoft Research publication abstract, https://www.microsoft.com/en-us/research/publication/accelerating-machine-learning-queries-with-probabilistic-predicates/?lang=fr-ca",
+      "catalogIds": ["ref-c6cf5f1702f9"]
+    },
+    "ref-0dd51ec5b206": {
+      "authors": "Yeounoh Chung, Rushabh Desai, Jian He, Yu Xiao, Thibaud Hottelier, Yves-Laurent Kom Samo, Pushkar Khadilkar, Xianshun Chen, Sam Idicula, Fatma Ozcan, Alon Halevy, Yannis Papakonstantinou",
+      "title": "100x Cost & Latency Reduction: Performance Analysis of AI Query Approximation using Lightweight Proxy Models: [Experiments & Analysis]",
+      "year": "2026",
+      "url": "https://doi.org/10.1145/3802002",
+      "venue": "Proceedings of the ACM on Management of Data",
+      "evidence": "Google Research publication page and https://arxiv.org/pdf/2603.15970, Table 2 and its accompanying discussion of replication and online training.",
+      "catalogIds": ["ref-0dd51ec5b206"]
+    },
+    "arxiv-2509-12610": {
+      "authors": "Hengrui Zhang, Yulong Hui, Yihao Liu, Huanchen Zhang",
+      "title": "ScaleDoc: Scaling LLM-based Predicates over Large Document Collections",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2509.12610v2",
+      "venue": "arXiv:2509.12610v2",
+      "evidence": "arXiv abstract and manuscript pp. 8–10 on online timing, oracle labeling and representations.",
+      "catalogIds": ["arxiv-2509-12610"]
+    },
+    "fast-semantic-filtering": {
+      "authors": "Kyoungmin Kim, Martin Catheland, Anastasia Ailamaki",
+      "title": "Fast LLM-Based Semantic Filtering: From a Unified Framework to an Adaptive Two-Phase Method",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2606.08090v2",
+      "venue": "arXiv:2606.08090v2",
+      "evidence": "arXiv v2, abstract and §6 on composing the two stages.",
+      "catalogIds": ["fast-semantic-filtering"]
+    },
+    "probe-semantic-queries": {
+      "authors": "Haikai Zhao, Haisheng Fu, Zhengjie Miao, Zhenman Fang",
+      "title": "PROBE: Learned Proxy-Based Execution for Highly Selective Multimodal Semantic Queries",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2611.01454v1",
+      "venue": "arXiv:2611.01454v1",
+      "evidence": "arXiv v1, Figure 6 and text on score-stratified calibration, Platt scaling and cost-aware routing. Also checked v2 abstract.",
+      "catalogIds": ["probe-semantic-queries"]
+    },
+    "weight-generative-distillation": {
+      "authors": "Zijie Zhao, Ryan Marcus",
+      "title": "Weight-Generative Distillation for Efficient Semantic Filtering",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2612.43837v1",
+      "venue": "arXiv:2612.43837v1",
+      "evidence": "arXiv v1, description of the generated classifier, §4.4 and Table 4 on warm scans, one predicate per batch.",
+      "catalogIds": ["weight-generative-distillation"]
+    },
+    "arxiv-2603-04799": {
+      "authors": "Nan Hou, Kangfei Zhao, Jiadong Xie, Jeffrey Xu Yu",
+      "title": "Beyond Linear LLM Invocation: An Efficient and Effective Semantic Filter Paradigm",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2603.04799v1",
+      "venue": "arXiv:2603.04799v1",
+      "evidence": "arXiv v1 abstract and Table 5 discussion of UniVote and SimVote.",
+      "catalogIds": ["arxiv-2603-04799"]
+    },
+    "ref-21402d1d1aea": {
+      "authors": "Sepanta Zeighami, Shreya Shankar, Aditya Parameswaran",
+      "title": "Cut Costs, Not Accuracy: LLM-Powered Data Processing with Guarantees",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2509.02896v2",
+      "venue": "arXiv:2509.02896v2",
+      "evidence": "arXiv v2, Figure 1, introduction and discussion of uniform sampling in threshold estimation.",
+      "catalogIds": ["ref-21402d1d1aea"]
+    },
+    "cascadefilter": {
+      "authors": "Yanji He, Tao Zhong, Hongyang Chen, Xiaobo Zhang, Mingyu Yang, Wei Wang",
+      "title": "CascadeFilter: Cost-Efficient Semantic Filtering with Joint Threshold Selection",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2611.08367v1",
+      "venue": "arXiv:2611.08367v1",
+      "evidence": "arXiv v1, abstract and joint threshold selection preceding §IV on finite-population testing.",
+      "catalogIds": ["cascadefilter"]
+    },
+    "falcon-semantic-filter": {
+      "authors": "Zepeng Liu, Hai Lan, Yiming Shi, Sheng Wang, Zhifeng Bao",
+      "title": "Falcon: Fast, Lightweight, and Robust Cascade for Oracle-Efficient Semantic Filtering",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2611.36385v1",
+      "venue": "arXiv:2611.36385v1",
+      "evidence": "arXiv paper, contribution statement on asymptotic validity, §4.2 and §5 on the budget and simultaneous bounds.",
+      "catalogIds": ["falcon-semantic-filter"]
+    },
+    "actis": {
+      "authors": "Neil Marchant, Renata Borovica-Gajic, Benjamin Rubinstein, Olga Ohrimenko",
+      "title": "ACTIS: Adaptive Cascade Tuning for Semantic Filters with Statistical Guarantees",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2611.35595v1",
+      "venue": "arXiv:2611.35595v1",
+      "evidence": "Preprint, pp. 9 and 20, Figure 1 and Table 5. Native quality criteria, simulation trials and confidence intervals. The percentages yield counts of 38 and 27. The F1 example is illustrative.",
+      "catalogIds": ["actis"]
+    },
+    "oasis": {
+      "authors": "Ziqi Zou, Zhenyan Nie, Kangfei Zhao, Zhiwei Zhang, Aoqian Zhang, Peng Wu, Xuefeng Zhao",
+      "title": "Towards Online Adaptive LLM-based Semantic Filtering",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2611.24518v1",
+      "venue": "arXiv:2611.24518v1",
+      "evidence": "arXiv abstract and introduction on the two stopping decisions.",
+      "catalogIds": ["oasis"]
+    },
+    "arxiv-2604-00660": {
+      "authors": "Paweł Liskowski, Kyle Schmaus",
+      "title": "Streaming Model Cascades for Semantic SQL",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2604.00660v2",
+      "venue": "arXiv:2604.00660v2",
+      "evidence": "arXiv v2, abstract, §4 on worker-level composition, Algorithm 1 and §5 on GAMCAL.",
+      "catalogIds": ["arxiv-2604-00660"]
+    },
+    "arxiv-2601-05536": {
+      "authors": "Shreya Shankar, Sepanta Zeighami, Aditya Parameswaran",
+      "title": "Task Cascades for Efficient Unstructured Data Processing",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2601.05536v1",
+      "venue": "arXiv:2601.05536v1",
+      "evidence": "arXiv abstract and paper introduction on the candidate task space and oracle-relative accuracy extension.",
+      "catalogIds": ["arxiv-2601-05536"]
+    },
+    "aroute": {
+      "authors": "Daofu Zhang, Qingcheng Zeng, Chunwei Liu, Fuheng Zhao",
+      "title": "ARoute: Task-Aligned Batch and Streaming Model Routing",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2611.13209v1",
+      "venue": "arXiv:2611.13209v1",
+      "evidence": "arXiv paper, Theorem 3.1 and subsequent discussion of the fixed cutoff, normalized costs and heuristic pacing.",
+      "catalogIds": ["aroute"]
+    },
+    "cascadeability": {
+      "authors": "Nan Hou, Kangfei Zhao, Jiadong Xie, Jeffrey Xu Yu",
+      "title": "Cascadeability and the Realization Gap: An Empirical Study of LLM-Powered Semantic Filtering",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2611.23898v1",
+      "venue": "arXiv:2611.23898v1",
+      "evidence": "arXiv abstract and paper definition of cascadeability for fixed scores with the two-threshold rule.",
+      "catalogIds": ["cascadeability"]
+    },
+    "arxiv-2304-09433": {
+      "authors": "Simran Arora, Brandon Yang, Sabri Eyuboglu, Avanika Narayan, Andrew Hojel, Immanuel Trummer, Christopher Ré",
+      "title": "Language Models Enable Simple Systems for Generating Structured Views of Heterogeneous Data Lakes",
+      "year": "2023",
+      "url": "https://arxiv.org/abs/2304.09433v3",
+      "venue": "arXiv:2304.09433v3",
+      "evidence": "arXiv abstract. The comparison of extraction strategies is at abstract level.",
+      "catalogIds": ["arxiv-2304-09433"]
+    },
+    "ref-3dff26b27bff": {
+      "authors": "Karel D’Oosterlinck, François Remy, Johannes Deleu, Thomas Demeester, Chris Develder, Klim Zaporojets, Aneiss Ghodsi, Simon Ellershaw, Jack Collins, Christopher Potts",
+      "title": "BioDEX: Large-Scale Biomedical Adverse Drug Event Extraction for Real-World Pharmacovigilance",
+      "year": "2023",
+      "url": "https://aclanthology.org/2023.findings-emnlp.896/",
+      "venue": "Findings of EMNLP",
+      "evidence": "ACL Anthology record and abstract.",
+      "catalogIds": ["ref-3dff26b27bff"]
+    },
+    "semjoin": {
+      "authors": "Christopher Gou, Aditya Banerjee, Jiaxuan Wang, Chunwei Liu",
+      "title": "SemJoin: Semantic Join Optimization",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2606.29532v1",
+      "venue": "arXiv:2606.29532v1",
+      "evidence": "arXiv abstract, strategy selection and evaluated workloads.",
+      "catalogIds": ["semjoin"]
+    },
+    "arxiv-2512-05399": {
+      "authors": "Sepanta Zeighami, Shreya Shankar, Aditya Parameswaran",
+      "title": "Featurized-Decomposition Join: Low-Cost Semantic Joins with Guarantees",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2512.05399v1",
+      "venue": "arXiv:2512.05399v1",
+      "evidence": "arXiv paper, description of the three steps preceding §4 and sample-size discussion.",
+      "catalogIds": ["arxiv-2512-05399"]
+    },
+    "arxiv-2510-08489": {
+      "authors": "Immanuel Trummer",
+      "title": "Implementing Semantic Join Operators Efficiently",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2510.08489v1",
+      "venue": "arXiv:2510.08489v1",
+      "evidence": "arXiv abstract and block-join algorithm in the paper.",
+      "catalogIds": ["arxiv-2510-08489"]
+    },
+    "ref-43d0f45c6e32": {
+      "authors": "Yuxuan Zhu, Tengjun Jin, Chenghao Mo, Daniel Kang",
+      "title": "Accelerating Approximate Analytical Join Queries over Unstructured Data with Statistical Guarantees",
+      "year": "2026",
+      "url": "https://doi.org/10.1145/3802004",
+      "venue": "Proceedings of the ACM on Management of Data",
+      "evidence": "Author preprint https://arxiv.org/abs/2603.16153, introduction on blocking and importance sampling. Published DOI retained.",
+      "catalogIds": ["ref-43d0f45c6e32"]
+    },
+    "llm-order-by": {
+      "authors": "Fuheng Zhao, Jiayue Chen, Yiming Pan, Tahseen Rabbani, Sohaib, Divyakant Agrawal, Amr El Abbadi, Paritosh Aggarwal, Anupam Datta, Dimitris Tsirogiannis",
+      "title": "Access Paths for Efficient Ordering with Large Language Models",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2509.00303v5",
+      "venue": "arXiv:2509.00303v5",
+      "evidence": "arXiv v5 paper, Algorithm 1 and comparison prompt. Abstract of v6 also checked.",
+      "catalogIds": ["llm-order-by"]
+    },
+    "arxiv-2603-17223": {
+      "authors": "Jason Shin, Jiwon Chang, Fatemeh Nargesian",
+      "title": "ListK: Semantic ORDER BY and LIMIT K with Listwise Prompting",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2603.17223v1",
+      "venue": "arXiv:2603.17223v1",
+      "evidence": "arXiv abstract, ListK physical operators, recall objective and latency.",
+      "catalogIds": ["arxiv-2603-17223"]
+    },
+    "arxiv-2503-20119": {
+      "authors": "Jiwon Chang, Fatemeh Nargesian",
+      "title": "Approximating Opaque Top-k Queries",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2503.20119v1",
+      "venue": "arXiv:2503.20119v1",
+      "evidence": "arXiv abstract.",
+      "catalogIds": ["arxiv-2503-20119"]
+    },
+    "arxiv-2502-18470": {
+      "authors": "Sahel Sharifymoghaddam, Ronak Pradeep, Andre Slavescu, Ryan Nguyen, Andrew Xu, Zijian Chen, Yilin Zhang, Yidi Chen, Jasper Xian, Jimmy Lin",
+      "title": "RankLLM: A Python Package for Reranking with LLMs",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2505.19284v1",
+      "venue": "arXiv:2505.19284v1",
+      "evidence": "RankLLM abstract, arXiv:2505.19284v1. The People record identifies the intended paper. The earlier identifier in the catalog key belongs to Spatial-RAG.",
+      "catalogIds": ["arxiv-2502-18470"]
+    },
+    "arxiv-2312-02724": {
+      "authors": "Ronak Pradeep, Sahel Sharifymoghaddam, Jimmy Lin",
+      "title": "RankZephyr: Effective and Robust Zero-Shot Listwise Reranking is a Breeze!",
+      "year": "2023",
+      "url": "https://arxiv.org/abs/2312.02724v1",
+      "venue": "arXiv:2312.02724v1",
+      "evidence": "arXiv abstract, list length and initial ordering experiments.",
+      "catalogIds": ["arxiv-2312-02724"]
+    },
+    "tada-semantic-atoms": {
+      "authors": "Jinxiang Xie, Zihao Li, Rui Ding, Bartuer Zhou, Shi Han, Dongmei Zhang",
+      "title": "Semantic Atoms for Scalable Text Analysis in Data Analytics in the Era of LLM-Based Agents",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2610.34860v1",
+      "venue": "arXiv:2610.34860v1",
+      "evidence": "arXiv paper Table 6 and Appendix B on atom interfaces and execution.",
+      "catalogIds": ["tada-semantic-atoms"]
+    },
+    "plop": {
+      "authors": "Qiuyang Mang, Yufan Xiang, Hangrui Zhou, Runyuan He, Jiaxiang Yu, Hanchen Li, Aditya Parameswaran, Alvin Cheung",
+      "title": "PLOP: Cost-Based Placement of Semantic Operators in Hybrid Query Plans",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2604.09944v2",
+      "venue": "arXiv:2604.09944v2",
+      "evidence": "arXiv paper §4, Theorem 4.1 on the scope of pull-up optimality.",
+      "catalogIds": ["plop"]
+    },
+    "arxiv-2505-14661": {
+      "authors": "Matthew Russo, Chunwei Liu, Sivaprasad Sudhir, Gerardo Vitagliano, Michael Cafarella, Tim Kraska, Samuel Madden",
+      "title": "Abacus: A Cost-Based Optimizer for Semantic Operator Systems",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2505.14661v3",
+      "venue": "arXiv:2505.14661v3",
+      "evidence": "arXiv manuscript p. 10, Figure 6 on priors and constrained optimization.",
+      "catalogIds": ["arxiv-2505-14661"]
+    },
+    "arxiv-2607-00254": {
+      "authors": "Huayi Wang, Jun Xu, Gromit Yeuk-Yin Chan",
+      "title": "Query-Centric Optimization of AI Workflows via Approximate Query Processing and Proxy Models",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2607.00254v2",
+      "venue": "arXiv:2607.00254v2",
+      "evidence": "arXiv abstract and manuscript p. 3 on online aggregation and sample-based filtering.",
+      "catalogIds": ["arxiv-2607-00254"]
+    },
+    "raptor": {
+      "authors": "Joy Ren, Matthew Russo, Michael Cafarella, Tim Kraska, Samuel Madden",
+      "title": "Agent-Driven Optimization for Semantic Query Plans",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2612.26961v2",
+      "venue": "arXiv:2612.26961v2",
+      "evidence": "arXiv abstract and manuscript Table 3, pp. 7–9 on subset matching and the full-data comparison.",
+      "catalogIds": ["raptor"]
+    },
+    "larch": {
+      "authors": "Fuheng Zhao, Pawel Liskowski, Zihan Li, Benjamin Han, Puxuan Yu, Varich Boonsanong, Dimitris Tsirogiannis, Anupam Datta",
+      "title": "Larch: Learned Query Optimization for Semantic Predicates",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2606.07923v2",
+      "venue": "arXiv:2606.07923v2",
+      "evidence": "arXiv v2 abstract and manuscript p. 9 on Larch-A2C and Larch-Sel.",
+      "catalogIds": ["larch"]
+    },
+    "ref-37c0c1fa8efa": {
+      "authors": "Ron Avnur, Joseph M. Hellerstein",
+      "title": "Eddies: continuously adaptive query processing",
+      "year": "2000",
+      "url": "https://doi.org/10.1145/342009.335420",
+      "venue": "SIGMOD",
+      "evidence": "Authors’ report https://www2.eecs.berkeley.edu/Pubs/TechRpts/1999/Archive/CSD-99-1078.pdf, abstract and introduction on moments of symmetry. Published record retained.",
+      "catalogIds": ["ref-37c0c1fa8efa"]
+    },
+    "arxiv-2403-14902": {
+      "authors": "Gaurav Tarlok Kakkar, Jiashen Cao, Aubhro Sengupta, Joy Arulraj, Hyesoon Kim",
+      "title": "Hydro: Adaptive Query Processing of ML Queries",
+      "year": "2024",
+      "url": "https://arxiv.org/abs/2403.14902v1",
+      "venue": "arXiv:2403.14902v1",
+      "evidence": "arXiv v1 abstract and paper discussion of the batch router, routing policies and execution queues.",
+      "catalogIds": ["arxiv-2403-14902"]
+    },
+    "miqro": {
+      "authors": "Kyoungmin Kim, Eunjae Jung, Martin Catheland, Elif Balcioglu, Zhengle Wang, Chunwei Liu, Anastasia Ailamaki",
+      "title": "Miqro: Mid-Query Re-Optimization of LLM Semantic Filters over Shared Oracle Labels",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2612.43986v1",
+      "venue": "arXiv:2612.43986v1",
+      "evidence": "arXiv v1, abstract, Table 4 and limitations on proxy order and formal guarantees.",
+      "catalogIds": ["miqro"]
+    },
+    "moar": {
+      "authors": "Lindsey Linxi Wei, Shreya Shankar, Sepanta Zeighami, Yeounoh Chung, Fatma Ozcan, Aditya G. Parameswaran",
+      "title": "Multi-Objective Agentic Rewrites for Unstructured Data Processing",
+      "year": "2026",
+      "url": "https://www.vldb.org/pvldb/vol19/p3062-shankar.pdf",
+      "venue": "Proceedings of the VLDB Endowment 19(11), 3062–3075",
+      "evidence": "Publisher PDF, first-page byline and DOI 10.14778/3836663.3836673, rewrite example and search on p. 3063, and approximate Pareto frontier on p. 3065. Also checked arXiv 2512.02289v4. No independent reproduction.",
+      "catalogIds": []
+    },
+    "online": {
+      "authors": "Joseph M. Hellerstein, Peter J. Haas, Helen J. Wang",
+      "title": "Online Aggregation",
+      "year": "1997",
+      "url": "https://dsf.berkeley.edu/papers/sigmod97-online.pdf",
+      "venue": "SIGMOD, 171–182",
+      "evidence": "Paper, introduction. Interactive display of running estimates and confidence intervals.",
+      "catalogIds": []
+    },
+    "ref-564f2022e48d": {
+      "authors": "Feifei Li, Bin Wu, Ke Yi, Zhuoyue Zhao",
+      "title": "Wander Join: Online Aggregation via Random Walks",
+      "year": "2016",
+      "url": "https://doi.org/10.1145/2882903.2915235",
+      "venue": "SIGMOD",
+      "evidence": "Author paper https://cse.hkust.edu.hk/~yike/sigmod16.pdf, introduction. Inverse probability example in the authors’ poster https://users.cs.utah.edu/~lifeifei/papers/wanderjoinposter.pdf.",
+      "catalogIds": ["ref-564f2022e48d"]
+    },
+    "ref-120601be24c4": {
+      "authors": "Daniel Kang, John Guibas, Peter Bailis, Tatsunori Hashimoto, Yi Sun, Matei Zaharia",
+      "title": "Accelerating Approximate Aggregation Queries with Expensive Predicates",
+      "year": "2021",
+      "url": "https://www.vldb.org/pvldb/vol14/p2341-kang.pdf",
+      "venue": "PVLDB 14",
+      "evidence": "PVLDB paper, abstract and introduction on allocation by the match fraction and conditional standard deviation.",
+      "catalogIds": ["ref-120601be24c4"]
+    },
+    "ref-f7ee7814e14e": {
+      "authors": "Daniel Kang, Peter Bailis, Matei Zaharia",
+      "title": "BlazeIt: Optimizing Declarative Aggregation and Limit Queries for Neural Network-Based Video Analytics",
+      "year": "2018",
+      "url": "https://arxiv.org/abs/1805.01046v2",
+      "venue": "arXiv:1805.01046v2",
+      "evidence": "arXiv v2 abstract, FrameQL, aggregation and limit operators.",
+      "catalogIds": ["ref-f7ee7814e14e"]
+    },
+    "ref-d845a48dcc81": {
+      "authors": "Saehan Jo, Immanuel Trummer",
+      "title": "ThalamusDB: Approximate Query Processing on Multi-Modal Data",
+      "year": "2024",
+      "url": "https://doi.org/10.1145/3654989",
+      "venue": "Proceedings of the ACM on Management of Data",
+      "evidence": "Author paper https://saehanjo.github.io/assets/files/thalamusdb.pdf, introduction and Definitions 2–3.",
+      "catalogIds": ["ref-d845a48dcc81"]
+    },
+    "ref-c1f091aed610": {
+      "authors": "Daniel Kang, Edward Gan, Peter Bailis, Tatsunori Hashimoto, Matei Zaharia",
+      "title": "Approximate Selection with Guarantees using Proxies",
+      "year": "2020",
+      "url": "https://www.vldb.org/pvldb/vol13/p1990-kang.pdf",
+      "venue": "PVLDB 13",
+      "evidence": "PVLDB paper, abstract and introduction on importance sampling and the separate precision and recall problems.",
+      "catalogIds": ["ref-c1f091aed610"]
+    },
+    "arxiv-2406-15652": {
+      "authors": "Mathieu Huot, Matin Ghavami, Alexander K. Lew, Ulrich Schaechtle, Cameron E. Freer, Zane Shelby, Martin C. Rinard, Feras A. Saad, Vikash K. Mansinghka",
+      "title": "GenSQL: A Probabilistic Programming System for Querying Generative Models of Database Tables",
+      "year": "2024",
+      "url": "https://arxiv.org/abs/2406.15652v1",
+      "venue": "arXiv:2406.15652v1",
+      "evidence": "arXiv manuscript Figure 5 and pp. 9–10 on compositional semantics.",
+      "catalogIds": ["arxiv-2406-15652"]
+    },
+    "ref-84654a2d3434": {
+      "authors": "Peter Boncz, Marcin Zukowski, Niels Nes",
+      "title": "MonetDB/X100: Hyper-Pipelining Query Execution",
+      "year": "2005",
+      "url": "https://www.cidrdb.org/cidr2005/papers/P19.pdf",
+      "venue": "CIDR",
+      "evidence": "CIDR paper, abstract and description of vector processing.",
+      "catalogIds": ["ref-84654a2d3434"]
+    },
+    "ref-3e4a67ac6d74": {
+      "authors": "Mark Raasveldt, Hannes Mühleisen",
+      "title": "DuckDB: an Embeddable Analytical Database",
+      "year": "2019",
+      "url": "https://doi.org/10.1145/3299869.3320212",
+      "venue": "SIGMOD",
+      "evidence": "Original paper https://duckdb.org/pdf/SIGMOD2019-demo-duckdb.pdf, abstract and introduction.",
+      "catalogIds": ["ref-3e4a67ac6d74"]
+    },
+    "ref-f9e3f7194e66": {
+      "authors": "Andrew Lamb, Yijie Shen, Daniël Heres, Jayjeet Chakraborty, Mehmet Ozan Kabak, Liang-Chi Hsieh, Chao Sun",
+      "title": "Apache Arrow DataFusion: A Fast, Embeddable, Modular Analytic Query Engine",
+      "year": "2024",
+      "url": "https://doi.org/10.1145/3626246.3653368",
+      "venue": "SIGMOD",
+      "evidence": "Author paper https://andrew.nerdnetworks.org/pdf/SIGMOD-2024-lamb.pdf, abstract and introduction.",
+      "catalogIds": ["ref-f9e3f7194e66"]
+    },
+    "arxiv-2609-09002": {
+      "authors": "Sunny Yasser, Anas Dorbani, Amine Mhedhbi",
+      "title": "Factorized and Vectorized Execution: Optimizing Analytical and Semantic Queries over Relations",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2609.09002v1",
+      "venue": "arXiv:2609.09002v1",
+      "evidence": "arXiv abstract, packed vectors and serialization of factorized results.",
+      "catalogIds": ["arxiv-2609-09002"]
+    },
+    "ref-a7c381b5e4ce": {
+      "authors": "Joseph M. Hellerstein, Christoper Ré, Florian Schoppmann, Daisy Zhe Wang, Eugene Fratkin, Aleksander Gorajek, Kee Siong Ng, Caleb Welton, Xixuan Feng, Kun Li, Arun Kumar",
+      "title": "The MADlib Analytics Library: or MAD Skills, the SQL",
+      "year": "2012",
+      "url": "https://doi.org/10.14778/2367502.2367510",
+      "venue": "PVLDB 5",
+      "evidence": "Author preprint https://arxiv.org/abs/1208.4165, abstract. Published record retained.",
+      "catalogIds": ["ref-a7c381b5e4ce"]
+    },
+    "arxiv-1911-00231": {
+      "authors": "Konstantinos Karanasos, Matteo Interlandi, Doris Xin, Fotis Psallidas, Rathijit Sen, Kwanghyun Park, Ivan Popivanov, Supun Nakandal, Subru Krishnan, Markus Weimer, Yuan Yu, Raghu Ramakrishnan, Carlo Curino",
+      "title": "Extending Relational Query Processing with ML Inference",
+      "year": "2019",
+      "url": "https://arxiv.org/abs/1911.00231v1",
+      "venue": "arXiv:1911.00231v1",
+      "evidence": "arXiv abstract, shared intermediate representation and SQL Server integration.",
+      "catalogIds": ["arxiv-1911-00231"]
+    },
+    "arxiv-2312-17355": {
+      "authors": "Maximilian E. Schüle, Thomas Neumann, Alfons Kemper",
+      "title": "The Duck's Brain: Training and Inference of Neural Networks in Modern Database Engines",
+      "year": "2023",
+      "url": "https://arxiv.org/abs/2312.17355v1",
+      "venue": "arXiv:2312.17355v1",
+      "evidence": "arXiv abstract, SQL-92 and array formulations.",
+      "catalogIds": ["arxiv-2312-17355"]
+    },
+    "ref-76210079970f": {
+      "authors": "Gyeong-In Yu, Joo Seong Jeong, Geon-Woo Kim, Soojeong Kim, Byung-Gon Chun",
+      "title": "Orca: A Distributed Serving System for Transformer-Based Generative Models",
+      "year": "2022",
+      "url": "https://www.usenix.org/conference/osdi22/presentation/yu",
+      "venue": "OSDI",
+      "evidence": "USENIX OSDI 2022 abstract on iteration-level scheduling.",
+      "catalogIds": ["ref-76210079970f"]
+    },
+    "arxiv-2309-06180": {
+      "authors": "Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, Lianmin Zheng, Cody Hao Yu, Joseph E. Gonzalez, Hao Zhang, Ion Stoica",
+      "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+      "year": "2023",
+      "url": "https://arxiv.org/abs/2309.06180v1",
+      "venue": "arXiv:2309.06180v1",
+      "evidence": "arXiv abstract on PagedAttention and key-value cache sharing.",
+      "catalogIds": ["arxiv-2309-06180"]
+    },
+    "ref-bf0630162d5d": {
+      "authors": "Amey Agrawal, Nitin Kedia, Ashish Panwar, Jayashree Mohan, Nipun Kwatra, Bhargav Gulavani, Alexey Tumanov, Ramachandran Ramjee",
+      "title": "Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve",
+      "year": "2024",
+      "url": "https://www.usenix.org/conference/osdi24/presentation/agrawal",
+      "venue": "OSDI",
+      "evidence": "USENIX OSDI 2024 abstract on chunked prefills.",
+      "catalogIds": ["ref-bf0630162d5d"]
+    },
+    "ref-d08d91468182": {
+      "authors": "Yinmin Zhong, Shengyu Liu, Junda Chen, Jianbo Hu, Yibo Zhu, Xuanzhe Liu, Xin Jin, Hao Zhang",
+      "title": "DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving",
+      "year": "2024",
+      "url": "https://www.usenix.org/conference/osdi24/presentation/zhong-yinmin",
+      "venue": "OSDI",
+      "evidence": "USENIX OSDI 2024 abstract on disaggregation, placement and latency requirements.",
+      "catalogIds": ["ref-d08d91468182"]
+    },
+    "ref-4a9db4de3b2b": {
+      "authors": "Biao Sun, Ziming Huang, Hanyu Zhao, Wencong Xiao, Xinyi Zhang, Yong Li, Wei Lin",
+      "title": "Llumnix: Dynamic Scheduling for Large Language Model Serving",
+      "year": "2024",
+      "url": "https://www.usenix.org/conference/osdi24/presentation/sun-biao",
+      "venue": "OSDI",
+      "evidence": "USENIX OSDI 2024 abstract on live migration and rescheduling.",
+      "catalogIds": ["ref-4a9db4de3b2b"]
+    },
+    "ref-c2e55193e68a": {
+      "authors": "In Gim, Guojun Chen, Seung-seob Lee, Nikhil Sarda, Anurag Khandelwal, Lin Zhong",
+      "title": "Prompt Cache: Modular Attention Reuse for Low-Latency Inference",
+      "year": "2023",
+      "url": "https://arxiv.org/abs/2311.04934v2",
+      "venue": "arXiv:2311.04934v2",
+      "evidence": "arXiv v2 abstract, module schema and positional accuracy.",
+      "catalogIds": ["ref-c2e55193e68a"]
+    },
+    "arxiv-2312-07104": {
+      "authors": "Lianmin Zheng, Liangsheng Yin, Zhiqiang Xie, Chuyue Sun, Jeff Huang, Cody Hao Yu, Shiyi Cao, Christos Kozyrakis, Ion Stoica, Joseph E. Gonzalez, Clark Barrett, Ying Sheng",
+      "title": "SGLang: Efficient Execution of Structured Language Model Programs",
+      "year": "2023",
+      "url": "https://arxiv.org/abs/2312.07104v2",
+      "venue": "arXiv:2312.07104v2",
+      "evidence": "arXiv v2 paper, RadixAttention section on tree indexing and prefix reuse.",
+      "catalogIds": ["arxiv-2312-07104"]
+    },
+    "ref-92c7cd3291ab": {
+      "authors": "Ferdi Kossmann, Ziniu Wu, Alex Turk, Nesime Tatbul, Lei Cao, Samuel Madden",
+      "title": "KEN: An Execution Engine for Unstructured Database Systems",
+      "year": "2026",
+      "url": "https://www.vldb.org/pvldb/vol19/p902-kossmann.pdf",
+      "venue": "PVLDB 19",
+      "evidence": "PVLDB manuscript pp. 1, 7, §4.3.3 on assignment, placement and scheduling.",
+      "catalogIds": ["ref-92c7cd3291ab"]
+    },
+    "relational-llm-optimization": {
+      "authors": "Shu Liu, Asim Biswal, Amog Kamsetty, Audrey Cheng, Luis Gaspar Schroeder, Liana Patel, Shiyi Cao, Xiangxi Mo, Ion Stoica, Joseph E. Gonzalez, Matei Zaharia",
+      "title": "Optimizing LLM Queries in Relational Data Analytics Workloads",
+      "year": "2024",
+      "url": "https://arxiv.org/abs/2403.05821v2",
+      "venue": "arXiv:2403.05821v2",
+      "evidence": "arXiv paper pp. 3–4 on prefix hit count and field order.",
+      "catalogIds": ["relational-llm-optimization"]
+    },
+    "seqoflow": {
+      "authors": "Hengrui Zhang, Xupeng Miao",
+      "title": "Navigating Runtime Dynamism in Semantic Query Serving",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2611.04248v1",
+      "venue": "arXiv:2611.04248v1",
+      "evidence": "arXiv manuscript pp. 3 and 8 on preemption and batch lineage.",
+      "catalogIds": ["seqoflow"]
+    },
+    "quail-blog": {
+      "authors": "Shreya Shankar, Charles Frye, Fergus Finn, Arnav Dhariya, Joseph Barrow, Meryem Arik",
+      "title": "Building an Ultra-High Throughput AI-SQL Engine",
+      "year": "2026",
+      "url": "https://fsdatalab.github.io/blog/introducing-quail/",
+      "venue": "Full Stack Data Lab technical blog, September 24",
+      "evidence": "Authors’ blog, byline, query planner, Figure 7 and §§4.1–4.2 including Figures 8–9. The baseline called stock vLLM uses the same operator ordering and tokenization. Measurements are author-reported.",
+      "catalogIds": []
+    },
+    "sembaker": {
+      "authors": "Wenkai Dong, Yifan Wang",
+      "title": "From Interpretation to Compilation: A Compilation-Based Execution Engine for Semantic Operator Systems",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2608.06677v1",
+      "venue": "arXiv:2608.06677v1",
+      "evidence": "arXiv abstract and manuscript p. 1 on the execution model.",
+      "catalogIds": ["sembaker"]
+    },
+    "ref-e4aa4c5754b8": {
+      "authors": "Md. Tareq Mahmood, Venkatesh Emani, Hangdong Zhao, Shivaram Venkataraman",
+      "title": "Demo of SemWeave: Semantic Common Expressions for LLM-powered Query Processing",
+      "year": "2026",
+      "url": "https://doi.org/10.1145/3788853.3801593",
+      "venue": "SIGMOD Companion",
+      "evidence": "ETH Zürich institutional abstract and official SIGMOD 2026 program byline. DOI 10.1145/3788853.3801593.",
+      "catalogIds": ["ref-e4aa4c5754b8"]
+    },
+    "octopus-tag-model": {
+      "authors": "GuangXue Zhang, Nada Lahjouji, Yiming Lin, Ashwin Colaco, Sharad Mehrotra",
+      "title": "OCTOPUS: Towards A Tag Model for Cross-Query Reuse in Semantic Query Processing",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2610.32586v1",
+      "venue": "arXiv:2610.32586v1",
+      "evidence": "arXiv manuscript p. 2 on tag representation, provenance and predicate relationships.",
+      "catalogIds": ["octopus-tag-model"]
+    },
+    "semreuse": {
+      "authors": "Phat T. Tran-Truong, Tung Kieu, Xuan-Bach Le, Son X. Ha, Duc Kieu, Bin Yang, Christian S. Jensen",
+      "title": "SemReuse: Certified Reuse of Cached Natural-Language Views for Semantic Operators",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2610.16035v1",
+      "venue": "arXiv:2610.16035v1",
+      "evidence": "arXiv manuscript §4, Equations 14 onward on finite-population audit.",
+      "catalogIds": ["semreuse"]
+    },
+    "arxiv-2512-03389": {
+      "authors": "Shu Chen, Deepti Raghavan, Uğur Çetintemel",
+      "title": "Continuous Prompts: LLM-Augmented Pipeline Processing over Unstructured Streams",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2512.03389v2",
+      "venue": "arXiv:2512.03389v2",
+      "evidence": "arXiv v2, Table I and p. 9 on plan reselection, drift detection and shadow execution.",
+      "catalogIds": ["arxiv-2512-03389"]
+    },
+    "vectraflow-d": {
+      "authors": "Peter Popescu, Shu Chen, Ugur Cetintemel, Deepti Raghavan",
+      "title": "Decision Models for Continuous Semantic Queries in VectraFlow-D",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2612.25349v1",
+      "venue": "arXiv:2612.25349v1",
+      "evidence": "arXiv system report p. 2 on semantic top-k and closed windows. No comparative evaluation claimed.",
+      "catalogIds": ["vectraflow-d"]
+    },
+    "bigquery": {
+      "authors": "Google Cloud",
+      "title": "Generative AI overview",
+      "year": "n.d.",
+      "url": "https://docs.cloud.google.com/bigquery/docs/generative-ai-overview",
+      "venue": "Product documentation",
+      "evidence": "Product documentation. Generative functions and model access in SQL.",
+      "catalogIds": ["bigquery"]
+    },
+    "snowflake": {
+      "authors": "Snowflake",
+      "title": "Snowflake Cortex AI Functions (including LLM functions)",
+      "year": "n.d.",
+      "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/aisql",
+      "venue": "Product documentation",
+      "evidence": "Product documentation. Functions and Boolean predicates. The older LLM functions link resolves to this page.",
+      "catalogIds": ["snowflake", "ref-1710a231cd52"]
+    },
+    "databricks": {
+      "authors": "Databricks",
+      "title": "ai_query function",
+      "year": "n.d.",
+      "url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/ai_query",
+      "venue": "Product documentation",
+      "evidence": "Product documentation. Endpoint invocation, response format and failOnError.",
+      "catalogIds": ["databricks"]
+    },
+    "ref-ce691ea1515b": {
+      "authors": "Google Cloud",
+      "title": "Introduction to ML in BigQuery",
+      "year": "n.d.",
+      "url": "https://cloud.google.com/bigquery/docs/bqml-introduction",
+      "venue": "Product documentation",
+      "evidence": "Product documentation. SQL model creation and inference.",
+      "catalogIds": ["ref-ce691ea1515b"]
+    },
+    "ref-a47102efd896": {
+      "authors": "Google Cloud",
+      "title": "Make predictions with remote models on Gemini Enterprise Agent Platform",
+      "year": "n.d.",
+      "url": "https://cloud.google.com/bigquery/docs/bigquery-ml-remote-model-tutorial",
+      "venue": "Product documentation",
+      "evidence": "Product documentation. Binding a remote endpoint to a model.",
+      "catalogIds": ["ref-a47102efd896"]
+    },
+    "ref-abfac6694c64": {
+      "authors": "Google Cloud",
+      "title": "The ML.GENERATE_TEXT function",
+      "year": "n.d.",
+      "url": "https://cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-generate-text",
+      "venue": "Product documentation",
+      "evidence": "Product documentation. Inputs to the text generation function.",
+      "catalogIds": ["ref-abfac6694c64"]
+    },
+    "ref-36e29794fe13": {
+      "authors": "Google Cloud",
+      "title": "Create object tables",
+      "year": "n.d.",
+      "url": "https://cloud.google.com/bigquery/docs/object-tables",
+      "venue": "Product documentation",
+      "evidence": "Product documentation. Cloud storage objects exposed in a table.",
+      "catalogIds": ["ref-36e29794fe13"]
+    },
+    "ref-9d75e5a018b5": {
+      "authors": "Google Cloud",
+      "title": "Search embeddings with vector search",
+      "year": "n.d.",
+      "url": "https://cloud.google.com/bigquery/docs/vector-search",
+      "venue": "Product documentation",
+      "evidence": "Product documentation. Vector index and neighbor search.",
+      "catalogIds": ["ref-9d75e5a018b5"]
+    },
+    "bigquery-graph-ga": {
+      "authors": "Bei Li, Candice Chen",
+      "title": "BigQuery Graph is now GA: the knowledge foundation for the agentic era",
+      "year": "2026",
+      "url": "https://cloud.google.com/blog/products/data-analytics/bigquery-graph-connecting-data-and-ai-at-scale/",
+      "venue": "Google Cloud Blog",
+      "evidence": "Google Cloud Blog. Graph traversal in BigQuery.",
+      "catalogIds": ["bigquery-graph-ga"]
+    },
+    "bigquery-count-tokens": {
+      "authors": "Google Cloud",
+      "title": "The AI.COUNT_TOKENS function",
+      "year": "n.d.",
+      "url": "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-count-tokens",
+      "venue": "Product documentation",
+      "evidence": "Product documentation. Input tokens, excluding generated tokens.",
+      "catalogIds": ["bigquery-count-tokens"]
+    },
+    "ref-4528e197ce17": {
+      "authors": "Snowflake",
+      "title": "Snowflake AI and ML",
+      "year": "n.d.",
+      "url": "https://docs.snowflake.com/en/guides-overview-ai-features",
+      "venue": "Product documentation",
+      "evidence": "Product documentation. Current documentation overview in place of the older Cortex landing page.",
+      "catalogIds": ["ref-4528e197ce17"]
+    },
+    "ref-65d68b74aa07": {
+      "authors": "Snowflake",
+      "title": "Cortex Search",
+      "year": "n.d.",
+      "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-overview",
+      "venue": "Product documentation",
+      "evidence": "Product documentation. Retrieval service.",
+      "catalogIds": ["ref-65d68b74aa07"]
+    },
+    "snowflake-response-caching": {
+      "authors": "Snowflake",
+      "title": "Sep 29, 2026: Response caching for Cortex AI Functions",
+      "year": "2026",
+      "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-09-29-cortex-response-caching",
+      "venue": "Release notes",
+      "evidence": "Release notes. Best-effort response reuse for identical AI_COMPLETE calls within a query.",
+      "catalogIds": ["snowflake-response-caching"]
+    },
+    "ref-201f6dcd0dc2": {
+      "authors": "Snowflake",
+      "title": "September 21, 2026: Cortex AI Function Evaluation for measuring quality (Public Preview)",
+      "year": "2026",
+      "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-09-21-ai-function-evaluation-preview",
+      "venue": "Release notes",
+      "evidence": "Release notes. Scope of the evaluation preview.",
+      "catalogIds": ["ref-201f6dcd0dc2"]
+    },
+    "ref-d6b532935920": {
+      "authors": "Snowflake",
+      "title": "September 21, 2026: Cortex AI Function Optimization for more efficient AI implementations (Public Preview)",
+      "year": "2026",
+      "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-09-21-ai-function-optimization-preview",
+      "venue": "Release notes",
+      "evidence": "Release notes. Scope of the optimization preview.",
+      "catalogIds": ["ref-d6b532935920"]
+    },
+    "snowflake-agentic-parse": {
+      "authors": "Snowflake",
+      "title": "Oct 28, 2026: AI_PARSE_DOCUMENT introduces AGENTIC mode for intelligent document processing (Public Preview)",
+      "year": "2026",
+      "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-10-28-ai-parse-document-agentic-mode-preview",
+      "venue": "Release notes",
+      "evidence": "Release notes. Visual content and agentic parsing.",
+      "catalogIds": ["snowflake-agentic-parse"]
+    },
+    "snowflake-extract-november-2026": {
+      "authors": "Snowflake",
+      "title": "Nov 02, 2026: AI_EXTRACT updates",
+      "year": "2026",
+      "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-11-02-ai-extract",
+      "venue": "Release notes",
+      "evidence": "Release notes. Cross-region inference requirement.",
+      "catalogIds": ["snowflake-extract-november-2026"]
+    },
+    "ref-b01de60e31ab": {
+      "authors": "Databricks",
+      "title": "Model Serving",
+      "year": "n.d.",
+      "url": "https://docs.databricks.com/aws/en/machine-learning/model-serving",
+      "venue": "Product documentation",
+      "evidence": "Product documentation. Serving endpoints.",
+      "catalogIds": ["ref-b01de60e31ab"]
+    },
+    "ref-5c1373c4af9c": {
+      "authors": "Databricks",
+      "title": "Databricks AI Search",
+      "year": "n.d.",
+      "url": "https://docs.databricks.com/aws/en/generative-ai/vector-search",
+      "venue": "Product documentation",
+      "evidence": "Product documentation. Indexed retrieval.",
+      "catalogIds": ["ref-5c1373c4af9c"]
+    },
+    "databricks-ai-function-tasks": {
+      "authors": "Databricks",
+      "title": "AI Function tasks for jobs",
+      "year": "n.d.",
+      "url": "https://docs.databricks.com/aws/en/jobs/tasks/ai-functions/",
+      "venue": "Product documentation",
+      "evidence": "Product documentation. Files and rows, with table output.",
+      "catalogIds": ["databricks-ai-function-tasks"]
+    },
+    "databricks-ai-function-permissions": {
+      "authors": "Databricks",
+      "title": "AI Functions Unity Catalog permissions",
+      "year": "n.d.",
+      "url": "https://docs.databricks.com/aws/en/large-language-models/ai-functions-uc-permissions",
+      "venue": "Product documentation",
+      "evidence": "Product documentation. Configuration at function or schema level.",
+      "catalogIds": ["databricks-ai-function-permissions"]
+    },
+    "databricks-extraction-october-2026": {
+      "authors": "Databricks",
+      "title": "October 2026 — Databricks product release notes",
+      "year": "2026",
+      "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/october",
+      "venue": "Release notes",
+      "evidence": "Release notes. October change to extraction checkpoint.",
+      "catalogIds": ["databricks-extraction-october-2026"]
+    },
+    "databricks-ai-runtime-support": {
+      "authors": "Databricks",
+      "title": "Upcoming removal of AI Functions support on older runtimes",
+      "year": "2026",
+      "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/november#upcoming-removal-of-ai-functions-support-on-older-runtimes",
+      "venue": "Release notes",
+      "evidence": "Release notes. November notice of changes in runtime support.",
+      "catalogIds": ["databricks-ai-runtime-support"]
+    },
+    "bq-notes": {
+      "authors": "Google Cloud",
+      "title": "BigQuery release notes",
+      "year": "2026",
+      "url": "https://docs.cloud.google.com/bigquery/docs/release-notes",
+      "venue": "Release notes",
+      "evidence": "November 19 and December 1. Indexed search and object references.",
+      "catalogIds": []
+    },
+    "sf-pages": {
+      "authors": "Snowflake",
+      "title": "Nov 10, 2026: AI_EXTRACT and AI_PARSE_DOCUMENT now support page filtering with FL_FILTER_PAGES",
+      "year": "2026",
+      "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-11-10-fl-filter-pages",
+      "venue": "Release notes",
+      "evidence": "Selecting pages before inference.",
+      "catalogIds": []
+    },
+    "sf-citations": {
+      "authors": "Snowflake",
+      "title": "Nov 18, 2026: AI_EXTRACT citations (Preview)",
+      "year": "2026",
+      "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-11-18-ai-extract-citations",
+      "venue": "Release notes",
+      "evidence": "Indexed release note. Source regions or offsets for extracted values.",
+      "catalogIds": []
+    },
+    "sf-define": {
+      "authors": "Snowflake",
+      "title": "Dec 03, 2026: CREATE OR ALTER and DCM Projects DEFINE for AI functions (General availability)",
+      "year": "2026",
+      "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-12-03-dcm-define-ai-function-ga",
+      "venue": "Release notes",
+      "evidence": "Declarative management of function definitions.",
+      "catalogIds": []
+    },
+    "sf-eval": {
+      "authors": "Snowflake",
+      "title": "Evaluate an AI function (AI_FUNCTION_EVALUATION)",
+      "year": "n.d.",
+      "url": "https://docs.snowflake.com/en/sql-reference/functions/ai_function_evaluation",
+      "venue": "SQL reference",
+      "evidence": "Custom metric UDF contract, expected and predicted values.",
+      "catalogIds": []
+    },
+    "sf-opt": {
+      "authors": "Snowflake",
+      "title": "Optimize an AI function (AI_FUNCTION_OPTIMIZATION)",
+      "year": "n.d.",
+      "url": "https://docs.snowflake.com/en/sql-reference/functions/ai_function_optimization",
+      "venue": "SQL reference",
+      "evidence": "Custom metric UDF contract, expected and predicted values.",
+      "catalogIds": []
+    },
+    "sf-preview": {
+      "authors": "Snowflake",
+      "title": "Nov 20, 2026: AI_EXTRACT accuracy improvements (Preview)",
+      "year": "2026",
+      "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-11-20-ai-extract-accuracy",
+      "venue": "Release notes",
+      "evidence": "Indexed release note. November preview of extraction changes.",
+      "catalogIds": []
+    },
+    "sf-release": {
+      "authors": "Snowflake",
+      "title": "Dec 10, 2026: AI_EXTRACT updates (General availability)",
+      "year": "2026",
+      "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-12-10-ai-extract-accuracy-ga",
+      "venue": "Release notes",
+      "evidence": "December release and cross-region condition.",
+      "catalogIds": []
+    },
+    "sf-mode": {
+      "authors": "Snowflake",
+      "title": "Dec 7, 2026: AI mode for sensitive data classification (General availability)",
+      "year": "2026",
+      "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-12-07-sensitive-data-classification-ai-mode-ga",
+      "venue": "Release notes",
+      "evidence": "Indexed release note. Availability of AI mode.",
+      "catalogIds": []
+    },
+    "sf-profile": {
+      "authors": "Snowflake",
+      "title": "Introduction to sensitive data classification",
+      "year": "n.d.",
+      "url": "https://docs.snowflake.com/en/user-guide/classify-intro",
+      "venue": "Product documentation",
+      "evidence": "AI mode inspects a profile after standard classification.",
+      "catalogIds": []
+    },
+    "sf-prefix": {
+      "authors": "Snowflake",
+      "title": "Nov 18, 2026: Prompt caching for Cortex AI Functions",
+      "year": "2026",
+      "url": "https://docs.snowflake.com/en/release-notes/2026/other/2026-11-18-cortex-prompt-caching",
+      "venue": "Release notes",
+      "evidence": "Reduced price for repeated prefix processing.",
+      "catalogIds": []
+    },
+    "db-batch": {
+      "authors": "Databricks",
+      "title": "Batch",
+      "year": "n.d.",
+      "url": "https://docs.databricks.com/api/ai-functions/v1/batch",
+      "venue": "Product documentation",
+      "evidence": "Batch interface for AI functions.",
+      "catalogIds": []
+    },
+    "db-usage": {
+      "authors": "Databricks",
+      "title": "Track model usage",
+      "year": "n.d.",
+      "url": "https://docs.databricks.com/aws/en/ai-gateway/usage-tracking",
+      "venue": "Product documentation",
+      "evidence": "Model usage records.",
+      "catalogIds": []
+    },
+    "db-notes": {
+      "authors": "Databricks",
+      "title": "December 2026",
+      "year": "2026",
+      "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/december",
+      "venue": "Release notes",
+      "evidence": "Availability of asynchronous AI functions and usage tracking.",
+      "catalogIds": []
+    },
+    "db-decide": {
+      "authors": "Databricks",
+      "title": "ai_decide function",
+      "year": "n.d.",
+      "url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/ai_decide",
+      "venue": "Product documentation",
+      "evidence": "Decision types and probability.",
+      "catalogIds": []
+    },
+    "sembench": {
+      "authors": "Jiale Lao, Andreas Zimmerer, Olga Ovcharenko, Tianji Cong, Matthew Russo, Gerardo Vitagliano, Michael Cochez, Fatma Özcan, Gautam Gupta, Thibaud Hottelier, H. V. Jagadish, Kris Kissel, Sebastian Schelter, Andreas Kipf, Immanuel Trummer",
+      "title": "SemBench: A Benchmark for Semantic Query Processing Engines",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2511.01716v2",
+      "venue": "arXiv:2511.01716v2",
+      "evidence": "Paper, pp. 2 and 7. Workload, quality normalization and prompt templates. The conversion at 0.8 is an illustrative calculation. The related publication identifier 10.14778/3811243.3811249 belongs to SemBench.",
+      "catalogIds": ["sembench"]
+    },
+    "uda-bench": {
+      "authors": "Qiyan Deng, Jianhui Li, Chengliang Chai, Jinqi Liu, Junzhi She, Kaisen Jin, Zhaoze Sun, Yuhao Deng, Jia Yuan, Ye Yuan, Guoren Wang, Lei Cao",
+      "title": "Unstructured Data Analysis using LLMs: A Comprehensive Benchmark",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2510.27119v1",
+      "venue": "arXiv:2510.27119v1",
+      "evidence": "Paper, pp. 1–2 and 7. The 11:1 ratio follows from the reported workload counts. The 2026 publication uses a different workload. See Bench-U.",
+      "catalogIds": ["uda-bench"]
+    },
+    "bench-u": {
+      "authors": "Qiyan Deng, Jianhui Li, Chengliang Chai, Ye Yuan, Jinqi Liu, Junzhi She, Kaisen Jin, Zhaoze Sun, Yuhao Deng, Jia Yuan, Yuping Wang, Xu Zhou, Guoren Wang, Lei Cao",
+      "title": "Unstructured Data Analysis Using LLMs: A Comprehensive Benchmark",
+      "year": "2026",
+      "url": "https://www.vldb.org/pvldb/vol19/p2398-deng.pdf",
+      "venue": "PVLDB 19(9), 2398–2410",
+      "evidence": "Publisher PDF, pp. 2398 and 2400. Title, byline and query distribution. DOI 10.14778/3819518.3819559.",
+      "catalogIds": []
+    },
+    "semceb": {
+      "authors": "Andreas Zimmerer, Claudius Kühn, Yang Li, Mihail Stoian, Renata Borovica-Gajic, Andreas Kipf",
+      "title": "SemCEB: A Cardinality Estimation Benchmark for Semantic Operators",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2606.23081v1",
+      "venue": "arXiv:2606.23081v1",
+      "evidence": "Paper, abstract and metrics on p. 5. Distinction between cardinalities zero and one follows from the formula.",
+      "catalogIds": ["semceb"]
+    },
+    "shiba": {
+      "authors": "Douglass Oscarson, Jaykumar Tandel, Lulu Xie, Jia Zou, Arun Iyengar",
+      "title": "SHIBA: Benchmarking In-Database ML Inference over Images and Relational Data",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2612.09408v1",
+      "venue": "arXiv:2612.09408v1",
+      "evidence": "Paper, pp. 1–3. Query design, model choice, completion and sensitivity to batching.",
+      "catalogIds": ["shiba"]
+    },
+    "multimodal-rag-search": {
+      "authors": "Suchitra Roy, Suprio Ray",
+      "title": "The Art of Multi-Modal RAG Search in Vector-Relational Databases: a Systematic Evaluation",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2612.35915v1",
+      "venue": "arXiv:2612.35915v1",
+      "evidence": "Paper, Introduction and evaluation design on pp. 1–2. Proposed isolation of retrieval is analytical.",
+      "catalogIds": ["multimodal-rag-search"]
+    },
+    "decidesql-decision-models": {
+      "authors": "Oktie Hassanzadeh, Long Vu, Dharmashankar Subramanian",
+      "title": "Do Semantic Query Engines Need LLMs? An Experimental Study of Decision Models",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2612.00949v1",
+      "venue": "arXiv:2612.00949v1",
+      "evidence": "Paper, Sections on DecideBench and reference construction, Table 4, tier S. Panel labels are model-derived.",
+      "catalogIds": ["decidesql-decision-models"]
+    },
+    "artifact-uda-bench": {
+      "authors": "UDA-Bench contributors",
+      "title": "Unstructured Data Analysis Benchmark",
+      "year": "n.d.",
+      "url": "https://github.com/Chandrika2527/UDA-Bench",
+      "venue": "GitHub repository",
+      "evidence": "README, Dataset Statistics and Benchmark Construction Process. The six datasets include CSPaper. The 608 queries span five categories and 42 subcategories. These totals agree with Deng et al., PVLDB 19(9), p. 2400, and differ from the first preprint.",
+      "catalogIds": []
+    },
+    "arxiv-2408-04667": {
+      "authors": "Berk Atil, Sarp Aykent, Alexa Chittams, Lisheng Fu, Rebecca J. Passonneau, Evan Radcliffe, Guru Rajan Rajagopal, Adam Sloan, Tomasz Tudrej, Ferhan Ture, Zhe Wu, Lixinyu Xu, Breck Baldwin",
+      "title": "Non-Determinism of \"Deterministic\" LLM Settings",
+      "year": "2024",
+      "url": "https://arxiv.org/abs/2408.04667v5",
+      "venue": "arXiv:2408.04667v5",
+      "evidence": "Paper, p. 4, definitions of raw and parsed agreement. The existence example is analytical.",
+      "catalogIds": ["arxiv-2408-04667"]
+    },
+    "run-to-run-variance": {
+      "authors": "Oktie Hassanzadeh, Dharmashankar Subramanian",
+      "title": "Same Query, Different Answer: Run-to-Run Variance in Semantic Query Processing",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2610.13823v1",
+      "venue": "arXiv:2610.13823v1",
+      "evidence": "Paper, p. 5, discussion of Table 5 and Figure 4. Explicit aggregation and execution count.",
+      "catalogIds": ["run-to-run-variance"]
+    },
+    "artifact-evadb": {
+      "authors": "Georgia Tech Database Group",
+      "title": "EvaDB",
+      "year": "n.d.",
+      "url": "https://github.com/georgia-tech-db/evadb",
+      "venue": "GitHub repository",
+      "evidence": "README, Illustrative Queries. The index definition and query use the same SIFT function on the Reddit image collection and specify a query image and a limit of five.",
+      "catalogIds": []
+    },
+    "artifact-raptor": {
+      "authors": "RAPTOR contributors",
+      "title": "RAPTOR",
+      "year": "n.d.",
+      "url": "https://github.com/mitdbg/RAPTOR",
+      "venue": "GitHub repository",
+      "evidence": "README, Running an optimization. The CUAD Q2 example specifies how to reuse an optimization subset by identifier and request model labels for that subset.",
+      "catalogIds": []
+    },
+    "artifact-vectraflow-d": {
+      "authors": "Peter Popescu, Shu Chen, Ugur Cetintemel, and Deepti Raghavan",
+      "title": "VectraFlow-D · Continuous semantic queries",
+      "year": "n.d.",
+      "url": "https://database.cs.brown.edu/vectraflow-d/",
+      "venue": "Brown University project page",
+      "evidence": "Project overview, Research-monitor pipeline and Research monitor. The page describes a standing relevance filter over RSS announcements and two ranked lists with a landmark window.",
+      "catalogIds": []
+    },
+    "artifact-seqoflow": {
+      "authors": "SeqoFlow contributors",
+      "title": "Navigating Runtime Dynamism in Semantic Query Serving",
+      "year": "n.d.",
+      "url": "https://github.com/Seurgul/SeqoFlow",
+      "venue": "GitHub repository",
+      "evidence": "README sections 03 and 04 distinguish online serving from simulation with recorded traces. The finite simulation accepts seeds and can save generated workloads.",
+      "catalogIds": []
+    },
+    "artifact-imlane": {
+      "authors": "Chenyang Zhang, Linjun Lu, Qingfeng Pan, Chen Xu, Xianzhong Cao, Quanqing Xu, and Chuanhui Yang",
+      "title": "IMLane: Composable Framework for Efficient AI Function Execution in Database Engine",
+      "year": "2026",
+      "url": "https://duckdb.org/library/imlane/",
+      "venue": "DuckDB Library",
+      "evidence": "Dated publication entry with abstract and links to the VLDB paper and implementation. It describes integrations with OceanBase and DuckDB.",
+      "catalogIds": []
+    },
+    "artifact-lrobench": {
+      "authors": "LROBench contributors",
+      "title": "LROBench",
+      "year": "n.d.",
+      "url": "https://github.com/LROBench/LROBench/",
+      "venue": "GitHub repository",
+      "evidence": "README, Forward evaluation interface. The supplied callback returns None until implemented. The evaluation script can complete successfully with all predictions missing.",
+      "catalogIds": []
+    },
+    "csvstorm": {
+      "authors": "Luisa Neubauer, Robin Sternberg, Jan Kossmann, Mihail Stoian, Andreas Zimmerer, Dominik Horn, Pascal Pfeil, Varun Pandey, Johannes Thürauf, Alexander van Renen, Andreas Kipf",
+      "title": "Agentic Parsing: Reading CSV Files the Way Humans Do",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2612.13274v1",
+      "venue": "arXiv:2612.13274v1",
+      "evidence": "Paper, abstract and Sections 5.1–5.2. Both systems belong to the automatic category.",
+      "catalogIds": ["csvstorm"]
+    },
+    "ref-612428ef67d8": {
+      "authors": "Zezhou Huang, Eugene Wu",
+      "title": "Relationalizing Tables with Large Language Models: The Promise and Challenges",
+      "year": "2024",
+      "url": "https://www.wis.ewi.tudelft.nl/assets/files/dbml2024/DBML24_paper_2.pdf",
+      "venue": "DBML",
+      "evidence": "DBML workshop paper, p. 1, task definition and discussion of benchmark ambiguity.",
+      "catalogIds": ["ref-612428ef67d8"]
+    },
+    "arxiv-2205-09911": {
+      "authors": "Avanika Narayan, Ines Chami, Laurel Orr, Simran Arora, Christopher Ré",
+      "title": "Can Foundation Models Wrangle Your Data?",
+      "year": "2022",
+      "url": "https://arxiv.org/abs/2205.09911v2",
+      "venue": "arXiv:2205.09911v2",
+      "evidence": "Paper, pp. 1–2, task list and prompt construction.",
+      "catalogIds": ["arxiv-2205-09911"]
+    },
+    "ref-53b225c975c0": {
+      "authors": "Peng Li, Yeye He, Dror Yashar, Weiwei Cui, Song Ge, Haidong Zhang, Danielle Rifinski Fainman, Dongmei Zhang, Surajit Chaudhuri",
+      "title": "Table-GPT: Table Fine-tuned GPT for Diverse Table Tasks",
+      "year": "2024",
+      "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2024/04/Table-GPT.pdf",
+      "venue": "Proceedings of the ACM on Management of Data 2(3), Article 176",
+      "evidence": "Author-hosted paper, opening summary and Introduction.",
+      "catalogIds": ["ref-53b225c975c0"]
+    },
+    "ref-27a51549dee0": {
+      "authors": "Luyi Ma, Nikhil Thakurdesai, Jiao Chen, Jianpeng Xu, Evren Korpeoglu, Sushant Kumar, Kannan Achan",
+      "title": "LLMs with User-defined Prompts as Generic Data Operators for Reliable Data Processing",
+      "year": "2023",
+      "url": "https://arxiv.org/abs/2312.16351v1",
+      "venue": "arXiv:2312.16351v1",
+      "evidence": "Primary preprint record and abstract",
+      "catalogIds": ["ref-27a51549dee0"]
+    },
+    "ref-59c3b3b8d8eb": {
+      "authors": "Yichen Qian, Yongyi He, Rong Zhu, Jintao Huang, Zhijian Ma, Haibin Wang, Yaohua Wang, Xiuyu Sun, Defu Lian, Bolin Ding, Jingren Zhou",
+      "title": "UniDM: A Unified Framework for Data Manipulation with Large Language Models",
+      "year": "2024",
+      "url": "https://arxiv.org/abs/2405.06510v1",
+      "venue": "arXiv:2405.06510v1",
+      "evidence": "Primary preprint record and abstract",
+      "catalogIds": ["ref-59c3b3b8d8eb"]
+    },
+    "ref-69a564882375": {
+      "authors": "Xinrui He, Yikun Ban, Jiaru Zou, Tianxin Wei, Curtiss B. Cook, Jingrui He",
+      "title": "LLM-Forest: Ensemble Learning of LLMs with Graph-Augmented Prompts for Data Imputation",
+      "year": "2024",
+      "url": "https://arxiv.org/abs/2410.21520v4",
+      "venue": "arXiv:2410.21520v4",
+      "evidence": "Primary preprint record and abstract",
+      "catalogIds": ["ref-69a564882375"]
+    },
+    "ref-951a1d42efbc": {
+      "authors": "Haochen Zhang, Yuyang Dong, Chuan Xiao, Masafumi Oyamada",
+      "title": "Large Language Models as Data Preprocessors",
+      "year": "2024",
+      "url": "https://www.vldb.org/workshops/2024/proceedings/TaDA/TaDA.11.pdf",
+      "venue": "TaDA",
+      "evidence": "TaDA paper, p. 1, task scope and framework.",
+      "catalogIds": ["ref-951a1d42efbc"]
+    },
+    "value-semantics-layer": {
+      "authors": "Jalal Mahmud, Eser Kandogan",
+      "title": "The Value Semantics Layer: Enabling Machine-Understandable Databases for Agentic AI",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2611.23629v1",
+      "venue": "arXiv:2611.23629v1",
+      "evidence": "arXiv proposal pp. 1 and 3 on persistent operational assertions. Architectural proposal.",
+      "catalogIds": ["value-semantics-layer"]
+    },
+    "ref-c31673a03164": {
+      "authors": "Aamod Khatiwada, Grace Fan, Roee Shraga, Zixuan Chen, Wolfgang Gatterbauer, Renée J. Miller, Mirek Riedewald",
+      "title": "SANTOS: Relationship-based Semantic Table Union Search",
+      "year": "2022",
+      "url": "https://arxiv.org/abs/2209.13589v1",
+      "venue": "arXiv:2209.13589v1",
+      "evidence": "Primary preprint record and abstract",
+      "catalogIds": ["ref-c31673a03164"]
+    },
+    "ref-7ef6e5010ea6": {
+      "authors": "Javier Flores, Sergi Nadal, Oscar Romero",
+      "title": "Towards Scalable Data Discovery",
+      "year": "2021",
+      "url": "https://edbt2021proceedings.github.io/docs/p61.pdf",
+      "venue": "EDBT",
+      "evidence": "EDBT proceedings paper, p. 1, abstract and introduction.",
+      "catalogIds": ["ref-7ef6e5010ea6"]
+    },
+    "ref-ed864a72efea": {
+      "authors": "Sanjib Das, AnHai Doan, Paul Suganthan G. C., Chaitanya Gokhale, Pradap Konda, Yash Govind, Derek Paulsen",
+      "title": "The Magellan Data Repository",
+      "year": "n.d.",
+      "url": "https://sites.google.com/site/anhaidgroup/useful-stuff/the-magellan-data-repository",
+      "venue": "Research data repository",
+      "evidence": "University of Wisconsin–Madison research group repository. Suggested citation and dataset descriptions for the matching and blocking steps. No publication year supplied.",
+      "catalogIds": ["ref-ed864a72efea"]
+    },
+    "ref-547df79ea94f": {
+      "authors": "Huahang Li, Shuangyin Li, Fei Hao, Chen Jason Zhang, Yuanfeng Song, Lei Chen",
+      "title": "BoostER: Leveraging Large Language Models for Enhancing Entity Resolution",
+      "year": "2024",
+      "url": "https://arxiv.org/abs/2403.06434v1",
+      "venue": "arXiv:2403.06434v1",
+      "evidence": "Primary preprint record and abstract",
+      "catalogIds": ["ref-547df79ea94f"]
+    },
+    "ref-eded7ed7ba25": {
+      "authors": "Ralph Peeters, Aaron Steiner, Christian Bizer",
+      "title": "Entity Matching using Large Language Models",
+      "year": "2023",
+      "url": "https://arxiv.org/abs/2310.11244v4",
+      "venue": "arXiv:2310.11244v4",
+      "evidence": "Primary preprint record and abstract",
+      "catalogIds": ["ref-eded7ed7ba25"]
+    },
+    "ref-58178413b245": {
+      "authors": "Tianshu Wang, Xiaoyang Chen, Hongyu Lin, Xuanang Chen, Xianpei Han, Hao Wang, Zhenyu Zeng, Le Sun",
+      "title": "Match, Compare, or Select? An Investigation of Large Language Models for Entity Matching",
+      "year": "2024",
+      "url": "https://arxiv.org/abs/2405.16884v3",
+      "venue": "arXiv:2405.16884v3",
+      "evidence": "Primary preprint record and abstract",
+      "catalogIds": ["ref-58178413b245"]
+    },
+    "ref-c2f9278dc837": {
+      "authors": "Aaron Steiner, Ralph Peeters, Christian Bizer",
+      "title": "Fine-tuning Large Language Models for Entity Matching",
+      "year": "2024",
+      "url": "https://arxiv.org/abs/2409.08185v2",
+      "venue": "arXiv:2409.08185v2",
+      "evidence": "Paper, abstract and transfer definition with Table II discussion, p. 3.",
+      "catalogIds": ["ref-c2f9278dc837"]
+    },
+    "arxiv-2307-07306": {
+      "authors": "Xuemei Dong, Chao Zhang, Yuhang Ge, Yuren Mao, Yunjun Gao, lu Chen, Jinshu Lin, Dongfang Lou",
+      "title": "C3: Zero-shot Text-to-SQL with ChatGPT",
+      "year": "2023",
+      "url": "https://arxiv.org/abs/2307.07306v1",
+      "venue": "arXiv:2307.07306v1",
+      "evidence": "Primary preprint record and abstract",
+      "catalogIds": ["arxiv-2307-07306"]
+    },
+    "ref-c289f402557f": {
+      "authors": "George Katsogiannis-Meimarakis, Katsiaryna Mirylenka, Paolo Scotton, Francesco Fusco, Abdel Labbi",
+      "title": "In-depth Analysis of LLM-Based Schema Linking",
+      "year": "2026",
+      "url": "https://www.openproceedings.org/2026/conf/edbt/paper-24.pdf",
+      "venue": "EDBT",
+      "evidence": "Paper, schema enrichment and discussion of Table 3, pp. 6 and 10–11.",
+      "catalogIds": ["ref-c289f402557f"]
+    },
+    "arxiv-2511-17190": {
+      "authors": "Ziyang Wang, Yuanlei Zheng, Zhenbiao Cao, Xiaojin Zhang, Zhongyu Wei, Pei Fu, Zhenbo Luo, Wei Chen, Xiang Bai",
+      "title": "AutoLink: Autonomous Schema Exploration and Expansion for Scalable Schema Linking in Text-to-SQL at Scale",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2511.17190v1",
+      "venue": "arXiv:2511.17190v1",
+      "evidence": "Primary preprint record and abstract",
+      "catalogIds": ["arxiv-2511-17190"]
+    },
+    "arxiv-2502-00675": {
+      "authors": "Minghang Deng, Ashwin Ramachandran, Canwen Xu, Lanxiang Hu, Zhewei Yao, Anupam Datta, Hao Zhang",
+      "title": "ReFoRCE: A Text-to-SQL Agent with Self-Refinement, Consensus Enforcement, and Column Exploration",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2502.00675v5",
+      "venue": "arXiv:2502.00675v5",
+      "evidence": "Paper, abstract and Figure 1, decomposition into compression, refinement, consensus and exploration.",
+      "catalogIds": ["arxiv-2502-00675"]
+    },
+    "arxiv-2511-21402": {
+      "authors": "Zhifeng Hao, Qibin Song, Ruichu Cai, Boyan Xu",
+      "title": "Text-to-SQL as Dual-State Reasoning: Integrating Adaptive Context and Progressive Generation",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2511.21402v1",
+      "venue": "arXiv:2511.21402v1",
+      "evidence": "Primary preprint record and abstract",
+      "catalogIds": ["arxiv-2511-21402"]
+    },
+    "arxiv-2602-16720": {
+      "authors": "Bowen Cao, Weibin Liao, Yushi Sun, Dong Fang, Haitao Li, Wai Lam",
+      "title": "APEX-SQL: Talking to the data via Agentic Exploration for Text-to-SQL",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2602.16720v2",
+      "venue": "arXiv:2602.16720v2",
+      "evidence": "Primary preprint record and abstract",
+      "catalogIds": ["arxiv-2602-16720"]
+    },
+    "arxiv-2010-11246": {
+      "authors": "Tianze Shi, Chen Zhao, Jordan Boyd-Graber, Hal Daumé III, Lillian Lee",
+      "title": "On the Potential of Lexico-logical Alignments for Semantic Parsing to SQL Queries",
+      "year": "2020",
+      "url": "https://arxiv.org/abs/2010.11246v1",
+      "venue": "arXiv:2010.11246v1",
+      "evidence": "Primary preprint record and abstract",
+      "catalogIds": ["arxiv-2010-11246"]
+    },
+    "arxiv-2106-11455": {
+      "authors": "Chia-Hsuan Lee, Oleksandr Polozov, Matthew Richardson",
+      "title": "KaggleDBQA: Realistic Evaluation of Text-to-SQL Parsers",
+      "year": "2021",
+      "url": "https://arxiv.org/abs/2106.11455v1",
+      "venue": "arXiv:2106.11455v1",
+      "evidence": "Primary preprint record and abstract",
+      "catalogIds": ["arxiv-2106-11455"]
+    },
+    "arxiv-2305-03111": {
+      "authors": "Jinyang Li, Binyuan Hui, Ge Qu, Jiaxi Yang, Binhua Li, Bowen Li, Bailin Wang, Bowen Qin, Rongyu Cao, Ruiying Geng, Nan Huo, Xuanhe Zhou, Chenhao Ma, Guoliang Li, Kevin C. C. Chang, Fei Huang, Reynold Cheng, Yongbin Li",
+      "title": "Can LLM Already Serve as A Database Interface? A BIg Bench for Large-Scale Database Grounded Text-to-SQLs",
+      "year": "2023",
+      "url": "https://arxiv.org/abs/2305.03111v3",
+      "venue": "arXiv:2305.03111v3",
+      "evidence": "Primary preprint record and abstract",
+      "catalogIds": ["arxiv-2305-03111"]
+    },
+    "arxiv-2411-07763": {
+      "authors": "Fangyu Lei, Jixuan Chen, Yuxiao Ye, Ruisheng Cao, Dongchan Shin, Hongjin Su, Zhaoqing Suo, Hongcheng Gao, Wenjing Hu, Pengcheng Yin, Victor Zhong, Caiming Xiong, Ruoxi Sun, Qian Liu, Sida Wang, Tao Yu",
+      "title": "Spider 2.0: Evaluating Language Models on Real-World Enterprise Text-to-SQL Workflows",
+      "year": "2024",
+      "url": "https://arxiv.org/abs/2411.07763v2",
+      "venue": "arXiv:2411.07763v2",
+      "evidence": "Primary preprint record and abstract",
+      "catalogIds": ["arxiv-2411-07763"]
+    },
+    "arxiv-2409-02038": {
+      "authors": "Peter Baile Chen, Devin Yang, Weiyue Li, Fabian Wenz, Yi Zhang, Nesime Tatbul, Michael Cafarella, Çağatay Demiralp, Michael Stonebraker",
+      "title": "BEAVER: An Enterprise Benchmark for Text-to-SQL",
+      "year": "2024",
+      "url": "https://arxiv.org/abs/2409.02038v3",
+      "venue": "arXiv:2409.02038v3",
+      "evidence": "Primary preprint record and abstract",
+      "catalogIds": ["arxiv-2409-02038"]
+    },
+    "arxiv-2509-24405": {
+      "authors": "Khanh Trinh Pham, Thu Huong Nguyen, Jun Jo, Quoc Viet Hung Nguyen, Thanh Tam Nguyen",
+      "title": "Multilingual Text-to-SQL: Benchmarking the Limits of Language Models with Collaborative Language Agents",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2509.24405v1",
+      "venue": "arXiv:2509.24405v1",
+      "evidence": "Primary preprint record and abstract",
+      "catalogIds": ["arxiv-2509-24405"]
+    },
+    "arxiv-2510-07309": {
+      "authors": "Yue Li, Ran Tao, Derek Hommel, Yusuf Denizay Dönder, Sungyong Chang, David Mimno, Unso Eun Seo Jo",
+      "title": "Agent Bain vs. Agent McKinsey: A New Text-to-SQL Benchmark for the Business Domain",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2510.07309v4",
+      "venue": "arXiv:2510.07309v4",
+      "evidence": "Primary preprint record and abstract",
+      "catalogIds": ["arxiv-2510-07309"]
+    },
+    "arxiv-2504-04808": {
+      "authors": "Tengjun Jin, Yuxuan Zhu, Daniel Kang",
+      "title": "ELT-Bench: An End-to-End Benchmark for Evaluating AI Agents on ELT Pipelines",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2504.04808v2",
+      "venue": "arXiv:2504.04808v2",
+      "evidence": "Paper, Section 3.1, definitions of SRDEL and SRDT on pp. 5–6, and abstract for counts.",
+      "catalogIds": ["arxiv-2504-04808"]
+    },
+    "spider2-aifunc": {
+      "authors": "Tianyang Liu, Canwen Xu, Fangyu Lei, Nikki Lijing Kuang, Jixuan Chen, Tao Yu, Julian McAuley, Zhewei Yao, Yuxiong He",
+      "title": "Spider 2.0-AIFunc: Extending Real-World Text-to-SQL to AI-Native SQL Workflows",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2607.06229v1",
+      "venue": "arXiv:2607.06229v1",
+      "evidence": "Paper, Sections 3.3 and 3.4. Distinguishes repair from the final screening protocol.",
+      "catalogIds": ["spider2-aifunc"]
+    },
+    "stochastic-shift": {
+      "authors": "Tarfah Alrashed, Fatma Ozcan, Per Jacobsson, Tal Neiman, Xianshun Chen",
+      "title": "The Stochastic Shift: A New Evaluation Paradigm for Text-to-SQL with AI Operators",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2609.21133v1",
+      "venue": "arXiv:2609.21133v1",
+      "evidence": "Paper, Sections 4–5, SQL decomposition example and independent evaluation.",
+      "catalogIds": ["stochastic-shift"]
+    },
+    "vectorsqlbench": {
+      "authors": "Zhengren Wang, Dongwen Yao, Bozhou Li, Dongsheng Ma, Bo Li, Zhiyu Li, Feiyu Xiong, Bin Cui, Linpeng Tang, Wentao Zhang",
+      "title": "Text2VectorSQL: Towards a Unified Interface for Vector Search and SQL Queries",
+      "year": "2025",
+      "url": "https://arxiv.org/abs/2506.23071v2",
+      "venue": "arXiv:2506.23071v2",
+      "evidence": "Paper, pp. 1–3 and 6. Three-neighbor case is illustrative.",
+      "catalogIds": ["vectorsqlbench"]
+    },
+    "hybrid-deep-research": {
+      "authors": "Ruofan Wu, Peiran Xu, Xiaolong Li, Fan Shu, Soyoung Yoon, Yite Wang, Xiaodong Yu, Boyi Liu, Feng Yan, Debiao Li, Yuxiong He, Zhewei Yao",
+      "title": "Benchmarking Hybrid Deep Research Across Database Querying and Web Search",
+      "year": "2026",
+      "url": "https://arxiv.org/abs/2609.09410v1",
+      "venue": "arXiv:2609.09410v1",
+      "evidence": "Paper, task definitions and Table 1, full benchmark with real web retrieval. Success per trial and at least once are different metrics.",
+      "catalogIds": ["hybrid-deep-research"]
     }
-  },
-  "checked": {
-    "arxiv-2511-07663": "https://arxiv.org/abs/2511.07663v3",
-    "arxiv-2402-17882": "https://arxiv.org/abs/2402.17882v2",
-    "arxiv-2602-01701": "https://arxiv.org/abs/2602.01701v2",
-    "arxiv-2210-02875": "https://arxiv.org/abs/2210.02875v2",
-    "arxiv-2602-05134": "https://arxiv.org/abs/2602.05134v1",
-    "ref-8891df20ddbe": "https://www.vldb.org/pvldb/vol10/p1586-kang.pdf",
-    "arxiv-2509-12610": "https://arxiv.org/abs/2509.12610v2",
-    "arxiv-2603-17223": "https://arxiv.org/abs/2603.17223v1",
-    "arxiv-2403-14902": "https://arxiv.org/abs/2403.14902v1",
-    "arxiv-2309-06180": "https://arxiv.org/abs/2309.06180v1",
-    "arxiv-2312-07104": "https://arxiv.org/abs/2312.07104v2",
-    "ref-120601be24c4": "https://www.vldb.org/pvldb/vol14/p2341-kang.pdf",
-    "ref-c1f091aed610": "https://www.vldb.org/pvldb/vol13/p1990-kang.pdf"
   }
 }

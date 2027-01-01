@@ -1,10 +1,12 @@
-# Project standards
+# Semantic Query Processing Engines
+
+These standards supplement the [Living Surveys instructions](../AGENTS.md) for the SQPE subject. Follow [collection maintenance](../MAINTENANCE.md#semantic-query-processing). Paths below are relative to `sqpe/` unless stated otherwise. The [catalog](catalog/data/), [research notes](references/README.md), [People directory](docs/PEOPLE.md) and [newsletter](docs/NEWSLETTER.md) belong to this subject. The collection provides the shared layout and deployment.
 
 ## Editorial voice
 
-Write in the maintainer's academic style. Treat `references/state-of-the-art.md` as research input, not finished prose or an authority to reproduce uncritically. Favor precise definitions, clear taxonomy, substantive comparisons, and direct explanations. Use plain language where it is accurate. Distinguish evidence, interpretation, limitations, and open questions.
+Apply the [collection’s academic writing standard](../AGENTS.md#academic-writing) to all SQPE material, including the survey, field guide, system comparisons, catalog, newsletter and research notes. Use the precise technical language of leading database and AI papers. Treat `references/state-of-the-art.md` as a starting point for checking primary sources. Write an original synthesis. Distinguish evidence, interpretation, limitations and open questions.
 
-Avoid promotional slogans, rhetorical contrasts, inflated claims, generic enthusiasm, repetitive caveats, and formulaic introductions or conclusions. Every paragraph should convey information. Do not invent citations, credentials, authorship claims, review work, benchmark results, or guarantees.
+Explain the database decision a technique changes. For example, when discussing a proxy filter, identify which tuples bypass the expensive predicate, which errors the proxy can introduce and how the evaluation accounts for them. Remove formulaic AI prose, unsupported praise and generic summaries. Do not invent citations, credentials, authorship claims, review work, benchmark results or guarantees.
 
 ## Project identity
 
@@ -22,13 +24,15 @@ Use restrained academic typography, readable spacing, clear information hierarch
 
 ## Delivery
 
-Run the build and relevant checks. Inspect responsive layouts after visual changes. Keep deployment configuration and documentation consistent with the actual production setup. Never claim a release is live without verifying deployment.
+Run `npm run check` from the repository root. After visual changes use `npm run dev` there to inspect the integrated [SQPE pages](http://127.0.0.1:4178/sqpe/) at narrow and wide widths. The subject build is an intermediate preview. Publish and verify only through the [collection release procedure](../MAINTENANCE.md#publication).
 
 ## Survey article
 
-**Editorial hold.** Keep revisions local until the editor explicitly resumes publication. Scheduled maintenance must preserve the published article, PDF, date and BibTeX. Continue to maintain the research notes and the rest of the site.
+An editor-approved revision updates the [survey directory](survey/) and [collection lock](../sqpe-lock.json) together. Scheduled reviews maintain the working survey and other resources separately.
 
 Open with the research problem, its roots in database systems, the scope of the literature and the organizing argument. Introduce a running example after establishing the problem. Write an independent survey. Keep site operations and review schedules out of the article and its footnotes.
+
+Organize the taxonomy around the choices available to a query processor. Distinguish the requested relation or estimate, the physical alternatives, the evidence used to choose a plan and the criterion used to assess its result. Compare complete engines separately from individual access paths, serving systems, benchmarks and product interfaces. Give each principal proposal a cited technical discussion. Account for related work where it explains a decision or an evaluation, including the boundaries of what the work establishes. See the [coverage procedure](docs/SURVEY.md#coverage-and-comparison).
 
 Write the public survey for data management researchers and practitioners. Assume familiarity with relations, query plans and database systems. Use clear language, define semantic operators precisely and explain decisions with concrete data, executable reasoning and worked plans. Develop a coherent account of the field, including its relation to classical query processing, operator semantics, system families, reference architecture, access paths, optimization, execution, evaluation and open problems. Use the strongest sections, comparisons and diagrams in `references/state-of-the-art.md` as research leads. Check primary sources and synthesize the evidence in original prose.
 
@@ -36,4 +40,4 @@ Maintain a journal-quality LaTeX article in the typographic tradition of ACM and
 
 On the PDF, place the editor credit in a small, unnumbered footnote on the first page. Keep the title area free of bylines. Omit the site address throughout the PDF, including running heads, prose, metadata and hyperlinks. Retain the stable URL and editor list in the web citation and BibTeX. Include a concise, factual AI disclosure in the first-page note and on the web article. Describe the actual contributions without product names or unverified claims of human review. Keep any scholarly conflicts of interest separate.
 
-Keep exactly one public PDF at `survey/survey.pdf`. When publication resumes, replace it in place on each completed site update and use that file’s Git history for previous versions. Never generate dated filenames, separate edition directories or an archive of duplicate PDFs. Newsletter-only checks preserve the survey. Follow `docs/SURVEY.md` for publication. Review the argument and evidence, compile LaTeX, inspect rendered pages at reading size and check both wide and narrow web layouts. Fix poor line breaks, unreadable labels, collisions, clipped content, broken references and unbalanced pages before publication. Preserve the prior PDF if review or compilation fails. Never fall back to a generic report or text dump.
+Keep exactly one public PDF at `survey/survey.pdf`. Replace it in place for an approved article revision and use that file’s Git history for previous versions. Never generate dated filenames, separate edition directories or an archive of duplicate PDFs. Catalog and newsletter checks preserve the survey. Follow [survey maintenance](docs/SURVEY.md) for publication. Review the argument and evidence, compile LaTeX, inspect rendered pages at reading size and check both wide and narrow web layouts. Fix poor line breaks, unreadable labels, collisions, clipped content, broken references and unbalanced pages before publication. Preserve the prior PDF if review or compilation fails. Never fall back to a generic report or text dump.

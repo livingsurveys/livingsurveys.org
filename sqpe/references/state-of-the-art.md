@@ -1,72 +1,40 @@
 # State of the Art in Semantic Query Processing Engines (SQPEs)
 
-_Last updated: December 29, 2026. See the [Changelog](#changelog)._
+_Last updated: December 31, 2026. See the [Changelog](#changelog)._
+
+## Introduction
+
+A cost-based optimizer compares physical plans on the assumption that each plan satisfies the same logical specification. This assumption is easy to state for an equality join. A join between service reports and parts that could remedy the reported faults poses a different problem. A classifier applied to every pair, a search over part descriptions and a comparison of extracted specifications can produce different match relations even on a fixed database. A useful account of semantic query processing must explain which substitutions preserve the requested answer, which require evidence of accuracy and how much obtaining that evidence costs.
+
+The consumer of the join determines the significance of a missed pair. Suppose one report admits three possible repairs, two others admit one each and a fourth admits none. Retaining the three repairs for the first report recovers three of five pairs. Retaining one repair for each qualifying report achieves the same pair recall. The first plan identifies one repairable incident and the second identifies all three. A comparison of these plans for a query that counts repairable incidents must measure coverage of incidents.
 
 ## Scope
 
-This document surveys **Semantic Query Processing Engines (SQPEs)** in the recent AI and data-management sense: systems that extend SQL, relational algebra, dataframe APIs, or declarative dataflow languages with **semantic operators** powered by LLMs, embedding models, multimodal models, learned proxy models, or retrieval systems.
+We examine systems in which interpreting the contents of a record, a pair or a collection is part of executing a declarative query. We include work on individual algorithms, approximation, materialization, model serving and experimental design when it changes an implementation choice or the evidence available to assess one. We distinguish these contributions from complete engines. Work on retrieval, data preparation and query generation is relevant where it determines the inputs or the logical query that reaches an engine.
 
-This is different from the older Semantic Web use of "semantic query" over RDF/SPARQL and ontologies. That older line of work is still relevant for enterprise semantics, schema mediation, and provenance, but the focus here is the newer wave of systems that make semantic reasoning over text, images, audio, documents, and hybrid structured/unstructured data available through declarative query interfaces.
-
-Representative systems and artifacts include [LOTUS](https://arxiv.org/abs/2407.11418), [UQE](https://arxiv.org/abs/2407.09522), [Palimpzest](https://arxiv.org/abs/2405.14696), [DocETL](https://arxiv.org/abs/2410.12189), [SemBench](https://arxiv.org/abs/2511.01716), [LROBench](https://arxiv.org/abs/2603.02537), [Spider 2.0-AIFunc](https://arxiv.org/abs/2607.06229), [The Stochastic Shift](https://arxiv.org/abs/2609.21133), [HybridDeepResearch](https://arxiv.org/abs/2609.09410), [Kalypso](https://arxiv.org/abs/2607.23815), [DASE](https://arxiv.org/abs/2609.19491), [FFX](https://arxiv.org/abs/2609.09002), [NousDB](https://arxiv.org/abs/2610.28551), [JEVDB](https://arxiv.org/abs/2610.02046), [SemViews](https://arxiv.org/abs/2610.12768), [Same Query, Different Answer](https://arxiv.org/abs/2610.13823), [SemBaker](https://arxiv.org/abs/2608.06677), [UDA-Bench](https://arxiv.org/abs/2510.27119), [Google's AI query approximation work](https://doi.org/10.1145/3802002), [Snowflake Cortex AISQL](https://arxiv.org/abs/2511.07663), [Sema](https://arxiv.org/abs/2603.11622), [iPDB](https://arxiv.org/abs/2601.16432), [Horrila](https://arxiv.org/abs/2604.09944), [FlockMTL](https://arxiv.org/abs/2504.01157), [SUQL](https://arxiv.org/abs/2311.09818), and product offerings such as [BigQuery ML and generative AI](https://cloud.google.com/bigquery/docs/bqml-introduction), [Snowflake Cortex](https://docs.snowflake.com/en/user-guide/snowflake-cortex), and [Databricks Mosaic AI / SQL AI functions](https://docs.databricks.com/aws/en/sql/language-manual/functions/ai_query).
-
----
+The same terminology also occurs in work on query answering over formal ontologies. The distinction here is whether execution must interpret the data against an application criterion. An engine can use a graph of explicit facts to constrain that interpretation. Evaluation of a graph pattern under a specified set of entailment rules has a different specification.
 
 ## Executive summary
 
-The state of the art is converging around one central idea:
+The following classification identifies the decisions made at different stages of a query. A system may address several of them. A result about one stage generally holds the others fixed.
 
-> **AI operators are becoming first-class database operators.**
+| Decision | Representative work | Comparison that distinguishes the alternatives |
+|---|---|---|
+| Specify the operator | [LOTUS](https://arxiv.org/abs/2407.11418), [Sema](https://arxiv.org/abs/2603.11622) | Which inputs and intermediate values can the optimizer inspect? |
+| Choose a decomposition | [Palimpzest](https://arxiv.org/abs/2405.14696), [DocETL](https://arxiv.org/abs/2410.12189), [CADENZA](https://arxiv.org/abs/2606.29151) | Which transformations change the information available to later steps? |
+| Eliminate unnecessary calls | [Farsight](https://arxiv.org/abs/2612.38503), [SWAN-AISQL](https://arxiv.org/abs/2612.10198v2) | Which decisions can be omitted regardless of their outcome? |
+| Route records to a proxy | [ACTIS](https://arxiv.org/abs/2611.35595v1), [Miqro](https://arxiv.org/abs/2612.43986v1) | How many labels are acquired, when does tuning stop and which errors are controlled? |
+| Schedule requests | [Kalypso](https://arxiv.org/abs/2607.23815), [Quail](https://fsdatalab.github.io/blog/introducing-quail/) | How does sharing a server and prefix state affect the latency of a fixed request sequence? |
+| Reuse prior decisions | [SemViews](https://arxiv.org/abs/2610.12768), [SemMV](https://arxiv.org/abs/2612.05260) | Which labels remain informative after the predicate or the underlying data change? |
+| Evaluate the result | [LROBench](https://arxiv.org/abs/2603.02537), [SemBench](https://arxiv.org/abs/2511.01716v2), [Bench-U](https://www.vldb.org/pvldb/vol19/p2398-deng.pdf) | Does the experiment measure an individual decision, a relation, an aggregate or a complete workflow? |
 
-Instead of treating LLM calls as opaque UDFs, recent systems expose semantic operations as declarative query operators with logical semantics, physical implementations, cost models, selectivity behavior, quality constraints, caching opportunities, sampling strategies, and optimizer rules.
-
-The field is moving from simple SQL functions that call LLMs row by row toward full **AI-native query processing**. The key trends are:
-
-1. **Declarative semantic operators.** Systems such as [LOTUS](https://arxiv.org/abs/2407.11418), [UQE](https://arxiv.org/abs/2407.09522), [Sema](https://arxiv.org/abs/2603.11622), and [Snowflake Cortex AISQL](https://arxiv.org/abs/2511.07663) introduce semantic filters, maps, joins, ranks, aggregations, and classifications.
-
-2. **Query optimization for expensive model calls.** Systems optimize LLM calls through batching, caching, deduplication, operator reordering, prompt rewriting, sampling, model cascading, proxy models, and semantic join rewrites.
-
-3. **Query-aware execution and serving.** [Kalypso](https://arxiv.org/abs/2607.23815) shows that after the optimizer has reduced or reorganized model calls, the serving layer itself can still be a major bottleneck. It introduces relational LLM serving: a layer that receives semantic query plans, pipelines dependent operators, and preserves reusable KV-cache prefixes across operators under GPU memory pressure. [FFX](https://arxiv.org/abs/2609.09002) adds a complementary execution-engine angle: factorized join intermediates can be serialized compactly into LLM prompts, reducing token cost for semantic operators over join-heavy results.
-
-4. **Approximation and model substitution.** [UQE](https://arxiv.org/abs/2407.09522) and the Google proxy-model paper, [100x Cost & Latency Reduction](https://doi.org/10.1145/3802002), show that many semantic filters and ranking tasks can be approximated by lightweight models over embeddings. [Snowflake Cortex AISQL](https://arxiv.org/abs/2511.07663) similarly uses AI-aware optimization, cascades, and semantic join reformulations.
-
-5. **Declarative AI pipelines beyond SQL.** [Palimpzest](https://arxiv.org/abs/2405.14696) and [DocETL](https://arxiv.org/abs/2410.12189) treat unstructured-data analysis pipelines as optimizable declarative workflows rather than handwritten LLM orchestration code.
-
-6. **Benchmarking is catching up.** [SemBench](https://arxiv.org/abs/2511.01716) targets end-to-end SQPE behavior across modalities, scenarios, and operator types. [LROBench](https://arxiv.org/abs/2603.02537) complements it with a relation-native, operator-level benchmark for LLM-enhanced relational operators and access-path variants. [Spider 2.0-AIFunc](https://arxiv.org/abs/2607.06229) adds a front-end layer: it tests whether text-to-SQL models and agents can generate AI-native SQL workflows that correctly use platform AI functions such as Snowflake Cortex `AI_CLASSIFY`, `AI_FILTER`, `AI_SIMILARITY`, `AI_EXTRACT`, `AI_AGG`, and `AI_SENTIMENT`. [The Stochastic Shift](https://arxiv.org/abs/2609.21133) argues that such workflows also need new evaluation methodology because strict execution equality can falsely reject semantically valid AI-operator queries.
-
-7. **Hybrid structured/unstructured access is a core use case.** [SUQL](https://arxiv.org/abs/2311.09818), [Binder](https://arxiv.org/abs/2210.02875), and product systems address the need to combine SQL-style access over structured data with semantic reasoning over free text or multimodal fields.
-
-8. **Industrial systems are no longer just wrappers.** Google, Snowflake, Databricks, and other data platforms are embedding AI capabilities inside SQL engines, warehouses, lakehouses, and HTAP systems. Snowflake and Google now have research papers describing production-oriented AI query engines and cost/latency optimization.
-
-9. **Semantic prefiltering and evidence linking are becoming SQPE-adjacent execution substrates.** [DASE](https://arxiv.org/abs/2609.19491) shows that many agentic and scientific-discovery workloads can be served by a relational engine that combines structured filters, multiple vector scores, exact joins, and thresholded embedding-similarity joins, returning high-recall candidates for downstream semantic operators.
-
-10. **Evaluation and optimization are becoming first-class product features.** Snowflake's `AI_FUNCTION_EVALUATION` and `AI_FUNCTION_OPTIMIZATION` previews show a product trend toward measuring quality, cost, token usage, nondeterminism, and prompt/model trade-offs inside the data platform rather than only in external notebooks.
-
-11. **The research frontier is shifting to optimizers.** The hardest open problems are not just adding more AI functions. They are deciding when to call which model, where to place semantic operators in a plan, how to estimate quality/cost/selectivity, how to provide guarantees, and how to preserve provenance and auditability.
-12. **Reuse across queries needs certification, not semantic similarity alone.** [SemViews](https://arxiv.org/abs/2610.12768) treats prior semantic-filter labels as provenance-bearing semantic views. They influence planning, while fresh stratified oracle samples certify precision and recall. This separates performance benefits of reuse from potentially unsafe assumptions of entailment or identical behavior across paraphrases.
-
-13. **Different execution substrates deserve distinct physical plans.** [NousDB](https://arxiv.org/abs/2610.28551) brings token-aware statistics, fidelity-tested batching, repartitioning, and relational rewrites to a DataFusion engine; [JEVDB](https://arxiv.org/abs/2610.02046) replaces many autoregressive yes/no and ranking calls with typed decision models plus semantic-join candidate pruning; [SemBaker](https://arxiv.org/abs/2608.06677) compiles suitable natural-language operators to executable local code.
-
-14. **Reproducibility is distinct from answer quality.** [Same Query, Different Answer](https://arxiv.org/abs/2610.13823) shows that temperature-zero operators can change individual decisions and therefore whole relational query answers, even when an aggregate accuracy score changes little. Evaluating SQPEs now requires repeated item-level, answer-level, and quality-level measurements.
-
-
----
+Placement and approximation interact even when the cost of a reference call is fixed. Suppose constructing a proxy costs 120 reference calls, scoring a row costs 0.05 calls and one row in five requires a reference decision. On 400 rows the cascade costs 220 calls. A relational restriction that leaves 80 rows reduces its cost to 140 calls. At that point direct evaluation costs only 80. These illustrative figures assume the same referral fraction before and after the restriction. Correlation between the restriction and the difficulty of a decision can change the comparison again.
 
 ## Working definition of SQPE
 
-A **Semantic Query Processing Engine** is a data system that supports declarative queries involving semantic operations whose evaluation depends on learned models, LLMs, embeddings, multimodal models, retrieval models, or symbolic/semantic knowledge.
+A **semantic query processing engine** accepts a declarative query containing an operation whose result requires interpreting data against a criterion and assumes responsibility for at least part of its physical evaluation. A system may expose such operations in SQL, a dataframe API or a declarative dataflow. A model that translates a question into ordinary SQL can participate in query formulation without performing a semantic operation during execution.
 
-A useful working definition:
-
-> An SQPE is a query-processing system that extends a declarative data interface with semantic operators and provides some combination of logical planning, physical execution, optimization, approximation, quality control, provenance, and integration with model-serving infrastructure.
-
-The interface may be:
-
-- SQL or SQL-like language, as in [UQE](https://arxiv.org/abs/2407.09522), [SemaSQL](https://arxiv.org/abs/2603.11622), [SUQL](https://arxiv.org/abs/2311.09818), [Snowflake Cortex AISQL](https://arxiv.org/abs/2511.07663), and BigQuery-style AI queries.
-- DataFrame or relational-style API, as in [LOTUS](https://arxiv.org/abs/2407.11418).
-- Declarative dataflow or pipeline specification, as in [Palimpzest](https://arxiv.org/abs/2405.14696) and [DocETL](https://arxiv.org/abs/2410.12189).
-- A meta-interface over multiple semantic engines, as in [Meta Engine](https://arxiv.org/abs/2602.01701).
-- A query-aware model-serving interface for semantic plans, as in [Kalypso](https://arxiv.org/abs/2607.23815), where the user-facing SQPE may still be LOTUS, Palimpzest, Sema, Snowflake, or another engine, but the LLM serving substrate becomes aware of operator dependencies, pipelining, and KV-cache reuse.
+The level of control varies. [SUQL](https://arxiv.org/abs/2311.09818) can restrict a relation before looking for evidence in a text field. [UQE](https://arxiv.org/abs/2407.09522) can choose a sampling procedure for an aggregate. [Meta Engine](https://arxiv.org/abs/2602.01701) can select the system that implements a particular operation. A comparison among them must specify which decisions the experiment leaves open.
 
 ---
 
@@ -854,7 +822,9 @@ flowchart LR
 
 #### UDA-Bench: relational answers over extracted unstructured data
 
-[Unstructured Data Analysis using LLMs: A Comprehensive Benchmark](https://arxiv.org/abs/2510.27119) (Deng et al.; reported as PVLDB 2026 in subsequent literature) evaluates unstructured-document analytics against manually annotated **relational views** and query workloads. The benchmark decomposes performance into extraction of relational attributes from documents, evaluation of classical relational operators on those attributes, and end-to-end query correctness. This bridges SemBench's heterogeneous semantic-operator scenarios, LROBench's relation-native operator variants, and the **uncertainty-propagation** problems studied below. Its repository is available at [UDA-Bench](https://github.com/Chandrika2527/UDA-Bench).
+Deng et al. evaluate document analytics against manually annotated relations. Running the reference query on these relations separates errors in recovering attributes from errors in subsequent relational processing. The [first UDA-Bench preprint](https://arxiv.org/abs/2510.27119v1) describes 240 queries over five collections. Of these, 220 use one table and 20 use several. A mean over all queries therefore assigns eleven times as much weight to single-table performance.
+
+The [published study](https://www.vldb.org/pvldb/vol19/p2398-deng.pdf) calls the benchmark Bench-U and reports 608 queries across six domains. The [repository](https://github.com/Chandrika2527/UDA-Bench) describes this larger workload. The change in query composition matters when comparing a join implementation with one evaluated on the preprint workload. Both the query set and the document collection must be identified.
 
 [SHIBA](https://arxiv.org/abs/2612.09408) isolates the physical cost of in-database inference. Its queries apply fixed classifiers to image and relational inputs through Python UDFs. The five-system comparison examines batching, caching, parallel execution, and GPU placement. These workloads help explain why the same prediction inside a filter or ordering can have different execution costs across engines. They provide no measure of agreement on a natural-language predicate.
 
@@ -1251,7 +1221,7 @@ The operator-specific and query-centric literature also highlights several relat
 | [Deep Research is the New Analytics System](https://arxiv.org/abs/2509.02751) | Positions semantic operators as part of a broader AI-driven analytics runtime that combines optimized query execution with dynamic agentic research workflows. |
 | [ListK: Semantic ORDER BY and LIMIT K with Listwise Prompting](https://arxiv.org/abs/2603.17223) | Specialized semantic top-k implementation using listwise rankers, tournament and multi-pivot quickselect/sort algorithms, LTFilter prefiltering, and optimizer-friendly recall/latency cost models. |
 | [Approximating Opaque Top-k Queries](https://arxiv.org/abs/2503.20119) | Adjacent AQP/top-k foundation for expensive black-box scoring functions; uses a hierarchical representation index and histogram-based epsilon-greedy bandit to approximate top-k results under an oracle-call budget. |
-| [RankLLM](https://arxiv.org/abs/2502.18470) / [RankZephyr](https://arxiv.org/abs/2312.02724) | IR listwise-ranker infrastructure used by ListK; relevant as a physical ranking kernel for SQPE semantic `ORDER BY` access paths. |
+| [RankLLM](https://arxiv.org/abs/2505.19284v1) / [RankZephyr](https://arxiv.org/abs/2312.02724) | RankLLM separates retrieval and reranking. RankZephyr supplies a listwise reranker. An experiment with a fixed candidate list can measure changes in ordering but cannot recover an omitted candidate. |
 | [iPDB: Optimizing SQL Queries with ML and LLM Predicates](https://arxiv.org/abs/2601.16432) | SQL-native DuckDB-based system with model catalog, `LLM`/`PREDICT` clauses, a native `predict` operator, semantic project/select/relation/join/aggregate support, structured typed extraction, prompt deduplication, row marshaling, parallel calls, semantic predicate ordering, select-vs-join ordering, and predicate merging. |
 | [LROBench: Large Language Model-Enhanced Relational Operators](https://arxiv.org/abs/2603.02537) | Relation-native taxonomy and benchmark for Filter, Match, Impute, Cluster, and Order operators; useful for evaluating single-operator access paths and multi-LRO system composition. |
 | [Aero/Hydro: Adaptive Query Processing of ML Queries](https://arxiv.org/abs/2403.14902) | Adaptive query processing for ML UDF predicates; important predecessor for runtime predicate ordering and routing in ML/semantic query engines and cited by iPDB as a baseline workload/source. |
@@ -1710,15 +1680,9 @@ For many enterprise workloads, the right system behavior is not "always use the 
 
 ## What the Google proxy-model paper changes
 
-The Google/SIGMOD 2026 paper [100x Cost & Latency Reduction](https://doi.org/10.1145/3802002) is important because it makes proxy models a first-class architectural component for production SQPEs.
+[Chung et al.](https://doi.org/10.1145/3802002) compare a logistic classifier trained over embeddings at query time with one prepared in advance. In their spam classification experiment both use 200 labeled examples. On 1,115 messages the reported latency speedups over direct evaluation are 5.4 and 634, respectively. Replicating the messages to reach 100,000 rows raises the first speedup to 294 while the second remains near 632. The experiment isolates the effect of amortizing training over a longer scan. Replication supplies little information about accuracy on unseen messages.
 
-The main lesson is:
-
-> A semantic operator does not always need to be executed by the model that defines its semantics.
-
-For example, an LLM may define the intended semantics of `AI.IF('review is positive', review)`, but after a small number of LLM-labeled examples, the execution engine may use an embedding-based logistic regression proxy for the rest of the table, as long as the proxy passes an automatic quality check.
-
-This creates a useful distinction:
+A proxy trained before execution moves work outside the measured query. A comparison over a workload must include the cost of acquiring labels, constructing the model and updating it after a change in the population. The following terms distinguish the functions involved in that comparison.
 
 | Concept | Meaning |
 |---|---|
@@ -1728,7 +1692,7 @@ This creates a useful distinction:
 | Fallback model | A stronger model used when proxy quality is insufficient. |
 | Quality gate | A validation rule deciding whether proxy execution is acceptable. |
 
-This distinction is analogous to classic DBMS physical independence. The user specifies the query declaratively; the engine chooses the physical strategy.
+Agreement with a reference model measures fidelity to that procedure. An application requiring factual correctness needs a second evaluation against independent evidence, since the reference and the proxy can make the same mistake.
 
 ---
 
@@ -2072,19 +2036,13 @@ When positioning a new SQPE paper, classify it along these dimensions:
 
 ## Recommended reading path
 
-For a concise but deep entry into the area:
+For the operator model, read [LOTUS](https://arxiv.org/abs/2407.11418) alongside [UQE](https://arxiv.org/abs/2407.09522). Compare the reference algorithm for a selection with the target of an aggregate estimator. An estimate can be accurate when many individual decisions remain unresolved.
 
-1. [Semantic Operators: A Declarative Model for Rich, AI-based Analytics Over Text Data](https://arxiv.org/abs/2407.11418) - read first for the semantic-operator abstraction.
-2. [UQE: A Query Engine for Unstructured Databases](https://arxiv.org/abs/2407.09522) - read for SQL-like unstructured data querying and proxy/sampling ideas.
-3. [100x Cost & Latency Reduction](https://doi.org/10.1145/3802002) - read for production-oriented proxy-model architecture in BigQuery and AlloyDB contexts.
-4. [Cortex AISQL](https://arxiv.org/abs/2511.07663) - read for production semantic SQL optimization in Snowflake.
-5. [SemBench](https://arxiv.org/abs/2511.01716) - read for benchmark scope and system comparison.
-6. [LROBench](https://arxiv.org/abs/2603.02537) - read for relation-native LLM-enhanced operator taxonomy, operand granularity, and implementation-variant evaluation.
-7. [Spider 2.0-AIFunc](https://arxiv.org/abs/2607.06229) - read for AI-native text-to-SQL generation over production SQL-callable AI functions.
-8. [Palimpzest](https://arxiv.org/abs/2405.14696) and [DocETL](https://arxiv.org/abs/2410.12189) - read for declarative AI pipeline optimization.
-9. [Horrila](https://arxiv.org/abs/2604.09944), [Sema](https://arxiv.org/abs/2603.11622), and [FlockMTL](https://arxiv.org/abs/2504.01157) - read for emerging DBMS-level optimizer and runtime directions.
-10. [Optimizing LLM Queries in Relational Workloads](https://arxiv.org/abs/2403.05821) - read for model-serving optimizations inside relational workloads.
-11. [SUQL](https://arxiv.org/abs/2311.09818) and [Binder](https://arxiv.org/abs/2210.02875) - read for hybrid symbolic/neural language design.
+For plan choice, compare [PLOP](https://arxiv.org/abs/2604.09944) with [SWAN-AISQL](https://arxiv.org/abs/2612.10198v2). In a plan with function caching, the number of distinct arguments can matter more than the number of joined tuples. [MOAR](https://www.vldb.org/pvldb/vol19/p3062-shankar.pdf) extends the choice to rewrites of a whole dataflow. A comparison with [RAPTOR](https://arxiv.org/abs/2612.26961) must include the cost of evaluating the rewrites.
+
+For evaluation, compare the operator workloads in [LROBench](https://arxiv.org/abs/2603.02537) with the engine-level queries in [SemBench](https://arxiv.org/abs/2511.01716v2). Follow one decision through a join and then a reduction. The [repeated execution study](https://arxiv.org/abs/2610.13823) shows why even an unchanged mean score can obscure changes to the rows a user receives.
+
+The historical bibliography below retains the identifiers used at import. The [RankLLM paper](https://arxiv.org/abs/2505.19284v1) has identifier 2505.19284. The earlier identifier in the bibliography belongs to Spatial-RAG. The title of [Wander Join](https://doi.org/10.1145/2882903.2915235) ends in “Online Aggregation via Random Walks.” The [revision notes](revision/README.md) identify other changes in title or version.
 
 ---
 
@@ -2303,19 +2261,11 @@ These sources are especially relevant because LROBench reframes them as instance
 
 ## Bottom line
 
-The SQPE field is rapidly moving from "LLM calls inside SQL" to **semantic query optimization**. The most important research direction is to make AI operators look and behave like database operators: declarative, composable, optimizable, observable, governable, and physically independent from any single model implementation.
+A database can avoid a semantic decision when the surrounding plan establishes that its outcome cannot change the answer. If an alternative procedure can change the answer, a comparison must identify the affected population. In a semijoin that population consists of left records whose last witness may have been excluded. In a count it consists of the contributions that remain unobserved. Sampling pairs gives each of these populations a different distribution.
 
-The systems to watch most closely are:
+The cost comparison also depends on the workload. In the [HybridBench experiment](https://arxiv.org/abs/2612.10198v2), SWAN-AISQL and PLOP-DP replay the same answers for identical requests. They tie in request count on 16 of 30 queries. Summing the differences for the other 14 in Table 3 gives 2,334 fewer requests for SWAN-AISQL. Of these, 2,033 arise on Query 17 alone. Both engines issue 9,537 requests on Query 19. A workload containing more instances of Query 19 would give a smaller percentage reduction without any change to the implementation.
 
-- [LOTUS](https://arxiv.org/abs/2407.11418) for semantic relational operators,
-- [UQE](https://arxiv.org/abs/2407.09522) for SQL-like querying of unstructured databases,
-- [Google's proxy-model AI query architecture](https://doi.org/10.1145/3802002) for production-scale approximation,
-- [Snowflake Cortex AISQL](https://arxiv.org/abs/2511.07663) for production semantic SQL optimization,
-- [SemBench](https://arxiv.org/abs/2511.01716) for evaluation,
-- [Horrila](https://arxiv.org/abs/2604.09944), [Sema](https://arxiv.org/abs/2603.11622), [FlockMTL](https://arxiv.org/abs/2504.01157), [DASE](https://arxiv.org/abs/2609.19491), and [FFX](https://arxiv.org/abs/2609.09002) for emerging optimizer/runtime and execution-substrate ideas,
-- [Access Paths for LLM ORDER BY](https://arxiv.org/abs/2509.00303), [ListK](https://arxiv.org/abs/2603.17223), and [Approximating Opaque Top-k Queries](https://arxiv.org/abs/2503.20119) for the semantic ranking/top-k branch of SQPE optimization,
-- [Palimpzest](https://arxiv.org/abs/2405.14696) and [DocETL](https://arxiv.org/abs/2410.12189) for declarative AI pipeline optimization,
-- [The Stochastic Shift](https://arxiv.org/abs/2609.21133) and Snowflake AI-function evaluation/optimization for the emerging evaluation and governance layer.
+These observations suggest recording four quantities with each experimental comparison. Identify the answer the application consumes, the population on which the reference is defined, the work charged for choosing and maintaining the plan, and the distribution of queries over which that work is averaged. Together they determine which conclusions can be transferred to another workload.
 
 ---
 
@@ -2346,6 +2296,7 @@ This section consolidates the previous update notes into one end-of-document his
 | December 18, 2026 | Plan search, continuous queries, and cascade tuning | Added RAPTOR, VectraFlow-D, Falcon, ACTIS, and CSVStorm from publication records and abstracts. Reconciled the Meta Engine version titles and checked the document-processing release notes. |
 | December 25, 2026 | Demand-driven inference and retrieval | Added Farsight and the multimodal vector-relational study from their preprints, checked the Databricks batch API release, and annotated the Abacus byline from its primary record. |
 | December 29, 2026 | Adapting semantic filters and measuring plan search | Compared Miqro, Weight-Generative Distillation and ScaleDoc using their publication records. Distinguished plan execution from search expense in Table 3 of the revised RAPTOR paper. |
+| December 31, 2026 | Physical alternatives and evidence | Classified methods by query processing decision. Recomputed request savings from SWAN-AISQL Table 3, examined proxy training costs in Chung et al. Table 2 and compared the UDA-Bench preprint with the Bench-U paper. Corrected the RankLLM discussion against its primary record. |
 
 ### Sources added or elevated in the core SQPE expansion
 

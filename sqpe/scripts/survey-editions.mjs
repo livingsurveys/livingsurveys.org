@@ -17,7 +17,7 @@ export const publicationPath = 'survey/publication.json';
 export const pdfPath = 'survey/survey.pdf';
 export const historyUrl =
   'https://github.com/livingsurveys/livingsurveys.org/commits/main/sqpe/' + pdfPath;
-const { foundations, checked: primarySources } = await json(resolve(site, 'survey/sources.json'));
+const { references: sources } = await json(resolve(site, 'survey/sources.json'));
 export const displayDate = (date) =>
   new Intl.DateTimeFormat('en-US', {
     dateStyle: 'long',
@@ -141,30 +141,47 @@ export function numberArticle(article) {
         'Discuss ' + kind + ' ' + i + ' in the text',
       );
   }
+  // Link each method to the discussion in its own section. Shelob and JEVDB
+  // share a paper, but the benchmark and engine have different discussions.
+  let count = 0;
+  for (const section of sections) {
+    const { blocks } = section;
+    section.anchors = {};
+    for (const [i, block] of blocks.entries()) {
+      if (!block.rows) continue;
+      block.reflow = true;
+      if (!block.rows[0][0].includes('[')) continue;
+      block.targets = block.rows.map(([label]) => {
+        const ref = label.match(/\[\d+\]/)[0];
+        const j = blocks.findIndex((b, k) => k > i && typeof b === 'string' && b.includes(ref));
+        assert(j > i && !(j in section.anchors), 'No unique paragraph for ' + label);
+        section.anchors[j] = ++count;
+        return count;
+      });
+    }
+  }
   return { ids, article: { ...article, sections } };
 }
 
 function referencesFor(ids, records, people) {
   return ids.map((id) => {
-    if (Object.hasOwn(foundations, id)) return { id, ...foundations[id] };
-    const record = records.find((r) => r.id === id);
-    const work = people.works.find((w) => w.kind === 'paper' && w.catalogIds.includes(id));
-    assert.ok(
-      record && work && (record.verifiedDate || primarySources[id] === work.url),
-      'Survey needs a verified paper and byline: ' + id,
+    assert(Object.hasOwn(sources, id), 'Missing verified paper or source: ' + id);
+    const { authors, title, year, url, venue, evidence, catalogIds } = sources[id];
+    assert([authors, title, year, url, venue, evidence].every(isText), 'Incomplete source: ' + id);
+    assert.equal(new URL(url).protocol, 'https:');
+    if (url.startsWith('https://arxiv.org/abs/')) assert.match(url, /v\d+$/);
+    for (const key of catalogIds) {
+      assert(
+        records.some((r) => r.id === key),
+        'Missing catalog record: ' + key,
+      );
+    }
+    const work = people.works.find(
+      (w) => w.id === id || w.catalogIds.some((k) => catalogIds.includes(k)),
     );
-    assert.ok(
-      isText(work.title) && work.authors.length && work.authors.every((a) => isText(a.name)),
-      'Missing survey reference metadata: ' + id,
-    );
-    assert.equal(new URL(work.url).protocol, 'https:');
-    return {
-      id,
-      authors: work.authors.map((a) => a.name).join(', '),
-      title: work.title,
-      year: work.date.slice(0, 4),
-      url: work.url,
-    };
+    if (work)
+      assert.equal(authors, work.authors.map((a) => a.name).join(', '), 'Check byline: ' + id);
+    return { id, authors, title, year, url, venue };
   });
 }
 
@@ -247,6 +264,16 @@ export async function publishEdition({
   validateDate(date);
   const numbered = numberArticle(article);
   const references = referencesFor(numbered.ids, records, people);
+  assert.deepEqual(
+    new Set(numbered.ids),
+    new Set(Object.keys(sources)),
+    'Uncited source in the edition',
+  );
+  assert.equal(
+    new Set(references.map((r) => r.url)).size,
+    references.length,
+    'Duplicate source URL',
+  );
   const manifest = resolve(root, publicationPath);
   const target = resolve(root, pdfPath);
   const { current: previous } = await json(manifest);
@@ -309,7 +336,11 @@ export async function buildSurvey(root = site) {
     ids,
     'Survey reference order changed',
   );
-  for (const r of references) assert.equal(new URL(r.url).protocol, 'https:');
+  for (const r of references) {
+    assert.equal(new URL(r.url).protocol, 'https:');
+    for (const key of ['authors', 'year', 'url', 'title', 'venue'])
+      assert.equal(r[key], sources[r.id]?.[key], 'Source changed: ' + r.id);
+  }
   assert.deepEqual(current.editors, article.editors);
   assert.equal(current.title, article.title);
   assert.equal(

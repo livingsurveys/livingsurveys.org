@@ -14,21 +14,9 @@ import {
   referenceOnlyChange,
   validateSurveyProposal,
 } from './survey.mjs';
-import {
-  articlePath,
-  publicationPath,
-  pdfPath,
-  publishEdition,
-  validateArticleProposal,
-} from './survey-editions.mjs';
+import { articlePath, validateArticleProposal } from './survey-editions.mjs';
 
 const site = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-// Editorial hold. Only resume scheduled editions after the editor lifts it.
-const surveyPublicationPaused = true;
-export function publishesSurvey(operation) {
-  return operation === 'site' && !surveyPublicationPaused;
-}
-
 const catalog = resolve(site, 'catalog');
 const json = async (path) => JSON.parse(await readFile(path, 'utf8'));
 const save = (path, data) => writeFile(path, JSON.stringify(data, null, 2) + '\n');
@@ -107,12 +95,11 @@ export function validateProposal({
     date,
     operation,
   });
-  if (surveyPublicationPaused)
-    assert.deepEqual(
-      article,
-      beforeArticle,
-      'Survey publication is paused. Keep article.json unchanged.',
-    );
+  assert.deepEqual(
+    article,
+    beforeArticle,
+    'Scheduled reviews preserve the published survey. Use the editorial release procedure for revisions.',
+  );
   validateArticleProposal({
     before: beforeArticle,
     after: article,
@@ -340,10 +327,6 @@ async function accept(proposalDirectory) {
     operation: process.env.MAINTENANCE_OPERATION,
     date: process.env.MAINTENANCE_DATE,
   });
-  if (publishesSurvey(report.operation)) {
-    await publishEdition({ date: report.date, article, records, people });
-    if (!isDeepStrictEqual(beforeArticle, article)) await save(resolve(site, articlePath), article);
-  }
   if (beforeSurvey !== survey) await writeFile(resolve(site, surveyPath), survey);
   await save(resolve(site, 'data/newsletter.json'), after);
   if (!isDeepStrictEqual(beforePeople, people))
@@ -437,22 +420,11 @@ async function main() {
       );
       break;
     case 'push-site': {
-      const { pendingPublication } = await readState();
-      const editionFiles = [];
-      if (publishesSurvey(pendingPublication?.operation)) {
-        const {
-          current: { date },
-        } = await json(resolve(site, publicationPath));
-        assert.match(date, /^\d{4}-\d{2}-\d{2}$/);
-        assert.equal(date, pendingPublication.date, 'Site review is missing its survey edition');
-        editionFiles.push(articlePath, publicationPath, pdfPath);
-      } else {
-        assert.equal(
-          git(site, 'status', '--porcelain', '--', 'survey/'),
-          '',
-          'This run must preserve the published survey, including staged files',
-        );
-      }
+      assert.equal(
+        git(site, 'status', '--porcelain', '--', 'survey/'),
+        '',
+        'Scheduled reviews preserve the published survey, including staged files',
+      );
       await output(
         'site_sha',
         commitAndPush(
@@ -466,7 +438,6 @@ async function main() {
             'data/catalog.lock.json',
             'data/people.json',
             surveyPath,
-            ...editionFiles,
           ],
           'Update research coverage and prepare publication',
         ),

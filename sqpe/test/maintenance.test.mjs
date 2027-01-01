@@ -3,12 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile, mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import {
-  preflight,
-  validateProposal,
-  deployedState,
-  publishesSurvey,
-} from '../scripts/maintenance.mjs';
+import { preflight, validateProposal, deployedState } from '../scripts/maintenance.mjs';
 import { productionPath, verifyDeployment } from '../scripts/verify-deployment.mjs';
 import { newestIssues, validateNewsletter, publicationDecision } from '../scripts/newsletter.mjs';
 import { auditCoverage } from '../scripts/coverage.mjs';
@@ -83,15 +78,14 @@ const withDevelopments = (count) => {
   return proposal;
 };
 
-test('the editorial hold preserves the published survey during regular maintenance', () => {
+test('scheduled reviews preserve the editor-approved survey', () => {
   for (const operation of ['site', 'newsletter']) {
-    assert.equal(publishesSurvey(operation), false);
     const proposal = fixture();
     proposal.report.operation = proposal.operation = operation;
     validateProposal(proposal);
     proposal.article = { ...proposal.article, abstract: 'An unpublished revision.' };
     proposal.report.article = { status: 'updated', summary: 'Draft', sources: [source.url] };
-    assert.throws(() => validateProposal(proposal), /Survey publication is paused/);
+    assert.throws(() => validateProposal(proposal), /Scheduled reviews preserve/);
   }
 });
 

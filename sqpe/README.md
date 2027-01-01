@@ -26,4 +26,4 @@ Open [the SQPE survey](http://127.0.0.1:4178/sqpe/). Rebuild after changes with 
 
 The authoritative records and inventory are in [catalog/data](catalog/data/). The files under `data/` pin a reviewed snapshot and supply author and newsletter data. Follow [collection maintenance](../MAINTENANCE.md) to update a snapshot or publish a change. Review the [research notes](references/README.md) separately from the published survey.
 
-The [article and PDF](docs/SURVEY.md) remain on editorial hold. Catalog work, [newsletter checks](docs/NEWSLETTER.md) and [other reviews](docs/AUTOMATION.md) preserve the published edition.
+Editors approve revisions to the [article and PDF](docs/SURVEY.md). Catalog work, [newsletter checks](docs/NEWSLETTER.md) and [other reviews](docs/AUTOMATION.md) preserve the published edition.

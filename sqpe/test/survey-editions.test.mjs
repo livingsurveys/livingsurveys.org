@@ -69,7 +69,17 @@ test('the shared navigation, indexed survey, PDF and BibTeX agree', async () => 
   assert.equal(bib, surveyBibtex(current));
   assert.ok(page.includes('data-copy-bibtex='));
   assert.ok(page.includes('AI disclosure.') && page.includes(article.aiDisclosure));
-  assert.match(article.aiDisclosure, /updated automatically/i);
+  assert.match(article.aiDisclosure, /AI assisted/i);
+  assert.doesNotMatch(article.aiDisclosure, /updated automatically/i);
+  const methods = [...page.matchAll(/href="#study-(\d+)"/g)];
+  assert(methods.length);
+  assert.equal(methods.length, new Set(methods.map((m) => m[1])).size);
+  const prose = article.sections
+    .flatMap((s) => s.blocks)
+    .filter((b) => typeof b === 'string')
+    .join(' ');
+  for (const { id } of references)
+    assert(prose.includes('[@' + id + ']'), 'Missing discussion: ' + id);
   assert.match(bib, /editor = \{/);
   assert.doesNotMatch(bib, /^\s*(?:author|publisher)\s*=/im);
   assert.ok(page.includes('href="/' + pdfPath + '"'));

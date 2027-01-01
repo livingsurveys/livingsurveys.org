@@ -4,4 +4,6 @@
 
 The maintained records and corrections live in the [public catalog](https://github.com/livingsurveys/livingsurveys.org/tree/main/sqpe/catalog). The website's `data/reference-inventory.json` maps every bibliography entry in the survey to a catalog record. Pending verification is stated explicitly in the catalog; importing a citation does not establish a completed review.
 
+The [December 31 article review](revision/README.md) reconciles the working bibliography, current catalog and published article. The [source notes](../survey/sources.json) trace claims to the versions examined.
+
 Submit new sources and corrections to the catalog. Do not silently edit the historical input to match later interpretations.

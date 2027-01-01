@@ -105,6 +105,15 @@ export function updatesFor(all, issues) {
       kind: 'SQPE survey',
       url: sqpe.read,
       title: sqpe.title,
+      headline: 'When does a missed pair change the answer?',
+      summary:
+        'Two join plans can recover the same fraction of pairs and produce different counts. The survey compares semantic operators, query optimizers, model serving and the evidence used to justify approximate plans.',
+    },
+    {
+      date: '2026-12-24',
+      kind: 'SQPE survey',
+      url: sqpe.read,
+      title: sqpe.title,
       summary: sqpe.summary,
     },
     ...issues.map((i) => ({

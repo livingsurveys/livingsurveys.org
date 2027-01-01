@@ -1,6 +1,7 @@
 import { equations, surveySvg } from './survey-figures.mjs';
 import { displayDate, editorName, pdfPath, historyUrl, surveyBibtex } from './survey-editions.mjs';
 
+const stop = (s) => (/[?!.]$/.test(s) ? s : s + '.');
 const time = (date) => `<time datetime="${date}">${displayDate(date)}</time>`;
 
 export function surveyPage({ article, current, references }, esc) {
@@ -24,8 +25,11 @@ export function surveyPage({ article, current, references }, esc) {
         return s.startsWith('*') ? `<em>${inner}</em>` : `<code>${inner}</code>`;
       })
       .join('');
-  const renderBlock = (block, n) => {
-    if (typeof block === 'string') return `<p>${numbered(block)}</p>`;
+  const renderBlock = (block, n, anchor) => {
+    if (typeof block === 'string') {
+      const id = Number.isInteger(anchor) ? ` id="study-${anchor}"` : '';
+      return `<p${id}>${numbered(block)}</p>`;
+    }
     if (block.heading) return `<h3>${n}.${block.number} &nbsp;${esc(block.heading)}</h3>`;
     if (block.figure) return surveySvg(block, esc);
     if (block.equation)
@@ -36,7 +40,20 @@ export function surveyPage({ article, current, references }, esc) {
         <table>
           <caption><strong>Table ${block.number}.</strong> ${esc(block.caption)}</caption>
           <thead><tr>${block.columns.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
-          <tbody>${block.rows.map(([label, ...cells]) => `<tr><th scope="row">${numbered(label)}</th>${cells.map((c) => `<td>${numbered(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+          <tbody>${block.rows
+            .map(([label, ...cells], i) => {
+              const target = block.targets?.[i];
+              const name = label.split(' [')[0];
+              const first = Number.isInteger(target)
+                ? `<a href="#study-${target}">${numbered(name)}</a>${numbered(label.slice(name.length))}`
+                : numbered(label);
+              const data = cells.map((c, col) => {
+                const field = block.reflow ? ` data-field="${esc(block.columns[col + 1])}"` : '';
+                return `<td${field}>${numbered(c)}</td>`;
+              });
+              return `<tr><th scope="row">${first}</th>${data.join('')}</tr>`;
+            })
+            .join('')}</tbody>
         </table>
       </div>`;
   };
@@ -74,7 +91,7 @@ export function surveyPage({ article, current, references }, esc) {
           .map(
             (s, i) => `<section id="${s.id}">
           <h2><span>${i + 1}.</span> ${esc(s.title)}</h2>
-          ${s.blocks.map((b) => renderBlock(b, i + 1)).join('\n')}
+          ${s.blocks.map((b, j) => renderBlock(b, i + 1, s.anchors?.[j])).join('\n')}
         </section>`,
           )
           .join('\n')}
@@ -85,7 +102,7 @@ export function surveyPage({ article, current, references }, esc) {
           <ol>${references
             .map(
               (r, i) => `<li id="ref-${i + 1}"><span>[${i + 1}]</span>
-            <div>${esc(r.authors)}. ${esc(r.year)}. <a href="${esc(r.url)}">${esc(r.title)}</a>.
+            <div>${esc(stop(r.authors))} ${esc(stop(r.year))} <a href="${esc(r.url)}">${esc(r.title)}</a>${/[?!.]$/.test(r.title) ? '' : '.'}
               ${r.venue ? esc(r.venue) + '.' : `<a class="survey-record" href="/catalog/#${r.id}">Catalog</a>`}</div>
             </li>`,
             )

@@ -53,9 +53,23 @@ ${b.code.join('\n')}
 \Description{${escape(b.caption)}}
 \end{${env}}`;
   }
-  const wide = b.columns[1] === 'Representative work' || b.columns[1] === 'Hold fixed';
+  const wide = b.wide || b.columns[1] === 'Representative work' || b.columns[1] === 'Hold fixed';
   const env = wide ? 'table*' : 'table';
-  const line = (row) => row.map(inline).join(' & ') + ' \\\\';
+  const line = (row, i) => {
+    const cells = row.map(inline);
+    const target = b.targets?.[i];
+    if (Number.isInteger(target)) {
+      const label = row[0].split(' [')[0];
+      cells[0] =
+        '\\hyperlink{study' +
+        target +
+        '}{' +
+        inline(label) +
+        '}' +
+        inline(row[0].slice(label.length));
+    }
+    return cells.join(' & ') + ' \\\\';
+  };
   const widths = wide ? ['.215', '.355'] : ['.225', '.313'];
   return tex`\begin{${env}}[t]
 \caption{${escape(b.caption)}}
@@ -73,12 +87,13 @@ ${b.rows.map(line).join('\n\\addlinespace[2pt]\n')}
 \end{${env}}`;
 }
 
+const stop = (s) => (/[?!.]$/.test(s) ? s : s + '.');
 function paper(r, i) {
   const url = escape(r.url);
   const suffix = r.url.startsWith('https://arxiv.org/abs/')
     ? 'arXiv:' + r.url.split('/').pop()
     : r.venue || 'Paper';
-  return tex`\item[\hypertarget{ref${i + 1}}{[${i + 1}]}] ${escape(r.authors)}. ${r.year}. ${escape(r.title)}. \href{${url}}{\emph{${escape(suffix)}}}.`;
+  return tex`\item[\hypertarget{ref${i + 1}}{[${i + 1}]}] ${escape(stop(r.authors))} ${escape(stop(r.year))} ${escape(stop(r.title))} \href{${url}}{\emph{${escape(suffix)}}}.`;
 }
 
 export function latexSource(a) {
@@ -86,7 +101,7 @@ export function latexSource(a) {
   const credit = a.editors.length === 1 ? 'Editor' : 'Editors';
   const revised = a.label === a.revised ? '' : tex`\quad Text last revised ${a.revised}`;
   return tex`\documentclass[sigconf,nonacm,screen]{acmart}
-\usepackage{tikz,tabularx,listings,balance}
+\usepackage{tikz,tabularx,listings,balance,refcount}
 \usetikzlibrary{arrows.meta}
 \settopmatter{printacmref=false,printccs=false,printfolios=true}
 \setcopyright{none}
@@ -110,7 +125,10 @@ framerule=.35pt,framesep=4pt,xleftmargin=4pt,xrightmargin=4pt,showstringspaces=f
 \renewcommand{\textfraction}{.08}
 \setcounter{topnumber}{3}
 \setcounter{dbltopnumber}{2}
+\AddToHook{shipout/after}{%
+  \ifnum\getpagerefnumber{survey-end}=\numexpr\value{page}+1\relax\balance\fi}
 \begin{document}
+\hypersetup{urlcolor=ink,linkcolor=ink,citecolor=ink}
 \pagestyle{survey}
 \raggedbottom
 \twocolumn[{
@@ -140,7 +158,15 @@ framerule=.35pt,framesep=4pt,xleftmargin=4pt,xrightmargin=4pt,showstringspaces=f
 ${a.sections
   .map(
     (s) => tex`\section{${escape(s.title)}}
-${s.blocks.map(blockTex).join('\n\n')}`,
+${s.blocks
+  .map((block, i) => {
+    const anchor = s.anchors?.[i];
+    return (
+      (Number.isInteger(anchor) ? '\\leavevmode\\hypertarget{study' + anchor + '}{}' : '') +
+      blockTex(block)
+    );
+  })
+  .join('\n\n')}`,
   )
   .join('\n\n')}
 
@@ -148,9 +174,9 @@ ${s.blocks.map(blockTex).join('\n\n')}`,
 \section*{References}
 \begingroup
 \raggedright\fontsize{7.95}{9.25}\selectfont
-\begin{list}{}{\setlength{\leftmargin}{17pt}\setlength{\labelwidth}{15pt}\setlength{\labelsep}{2pt}\setlength{\parsep}{0pt}\setlength{\itemsep}{1.4pt}}
+\interlinepenalty=10000\begin{list}{}{\setlength{\leftmargin}{23pt}\setlength{\labelwidth}{21pt}\setlength{\labelsep}{2pt}\setlength{\parsep}{0pt}\setlength{\itemsep}{2.2pt plus .5pt minus .4pt}}
 ${a.references.map(paper).join('\n')}
-\end{list}
+\end{list}\label{survey-end}
 \endgroup
 \end{document}
 `;
