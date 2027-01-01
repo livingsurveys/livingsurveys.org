@@ -74,6 +74,15 @@ export function updatesFor(all, issues) {
   const [sqpe, sql, table] = all;
   return [
     {
+      date: sql.date,
+      kind: sql.short,
+      url: sql.url,
+      title: sql.title,
+      headline: 'When does the choice of a test change the ranking?',
+      summary:
+        'Two parsers exchange rank when the evaluation moves from turns to complete dialogues. The survey compares execution tests, equivalence proofs and judgments of intent, then examines how to evaluate workflows that change database state.',
+    },
+    {
       date: table.date,
       kind: table.short,
       url: table.url,
@@ -83,7 +92,7 @@ export function updatesFor(all, issues) {
         'A taxonomy of tabular representations relates the object encoded to the context and supervision available to the model. Comparisons cover schema integration, table discovery, in-context learning and prediction over relational databases.',
     },
     {
-      date: sql.date,
+      date: '2026-12-30',
       kind: sql.short,
       url: sql.url,
       title: sql.title,

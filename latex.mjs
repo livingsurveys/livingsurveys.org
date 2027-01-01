@@ -95,11 +95,13 @@ ${b.code}
   throw new Error('Invalid survey block');
 }
 function reference(r, i) {
+  // Hyperref reads a literal tilde in a URL. A text glyph macro leaves braces in the PDF link.
+  const url = r.url.split('~').map(escape).join('~');
   const authors = r.authors.length ? escape(r.authors.join(', ')) + '. ' : '';
   const venue = r.venue === 'arXiv preprint' ? 'arXiv ' + r.url.split('/').at(-1) : r.venue;
   const year = r.year ? r.year + '. ' : '';
   const title = escape(r.title) + (/[.!?]$/.test(r.title) ? '' : '.');
-  return tex`\item[\hypertarget{ref${i + 1}}{[${i + 1}]}] ${authors}${year}\href{${escape(r.url)}}{${title}} \emph{${escape(venue)}}.`;
+  return tex`\item[\hypertarget{ref${i + 1}}{[${i + 1}]}] ${authors}${year}\href{${url}}{${title}} \emph{${escape(venue)}}.`;
 }
 function source(a) {
   const title = escape(a.title);

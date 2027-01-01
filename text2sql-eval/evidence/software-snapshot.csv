@@ -1,0 +1,17 @@
+source_id,repository_file,git_blob_sha1
+S03,https://github.com/GoogleCloudPlatform/evalbench/blob/main/README.md,228ef2a84c8262dc33de89982558d382bb0e06f5
+S03,https://github.com/GoogleCloudPlatform/evalbench/blob/main/docs/nl2sql-evals.md,1c051c0801211dfa8f9000aa80cedf15b062bb82
+S03,https://github.com/GoogleCloudPlatform/evalbench/blob/main/docs/scorers.md,15129cc6a0dc73afcf036e0c4ab5b448f18d4ca8
+S03,https://github.com/GoogleCloudPlatform/evalbench/blob/main/docs/configs/dataset-config.md,e14d28d75778267046485b6936fff7c4b2909f68
+S03,https://github.com/GoogleCloudPlatform/evalbench/blob/main/evalbench/scorers/score.py,3ff1b5ba5a0d04d02740c49af8e83e4b141440f1
+S03,https://github.com/GoogleCloudPlatform/evalbench/blob/main/evalbench/scorers/multi_trial_score.py,52c252e253d65d79d5bf8586e19fdc859a99fe49
+S03,https://github.com/GoogleCloudPlatform/evalbench/blob/main/docs/agentic-evals.md,74f14a5edc5dda0cfe67ea819cd4211e453790da
+S03,https://github.com/GoogleCloudPlatform/evalbench/blob/main/evalbench/scorers/exactmatcher.py,94454695c790692ce3b94bd0a0d8d340c6615d64
+S03,https://github.com/GoogleCloudPlatform/evalbench/blob/main/evalbench/scorers/setmatcher.py,309ea3ba8a4ec6096b44a6a6e89859693c2e92b9
+S03,https://github.com/GoogleCloudPlatform/evalbench/blob/main/evalbench/scorers/llmrater.py,9d4e8ac9dca5a4bbb110d664cb0ed81ea28d1b55
+T03,https://github.com/bird-bench/mini_dev/blob/main/README.md,4713e5f1511916eb27fa6e5a7ea09434d965fa84
+T02,https://github.com/taoyds/test-suite-sql-eval/blob/master/exec_eval.py,9bc34ba75eff4446223248fefb99fc429b7d23e7
+T01,https://github.com/taoyds/spider/blob/master/evaluation.py,829f762dc3e0747f0a5bd506de0676391e8b88ce
+T06,https://github.com/defog-ai/sql-eval/blob/main/eval/eval.py,43a3521a9a3ed19a3e9533b77abf83f56955ea63
+T06,https://github.com/defog-ai/sql-eval/blob/main/README.md,cb313cd6e7faf5b1769f188450cbfa62320d3390
+T05,https://github.com/bird-bench/livesqlbench/blob/main/README.md,f476016bcea6840e33347aa9b55649e5c2db1878

@@ -1,0 +1,52 @@
+seed,position,target_id,context_citation,url
+S01,F01,R14,,https://aclanthology.org/2023.emnlp-main.436/
+S01,F02,C01,Paris Carbone et al. (2015). Apache Flink: Stream and Batch Processing in a Single Engine,https://sites.computer.org/debull/A15dec/p28.pdf
+S01,F03,C02,Confluent (2026 access). Flink SQL and Table API Reference in Confluent Cloud for Apache Flink,https://docs.confluent.io/cloud/current/flink/reference/overview.html
+S01,F04,M01,,https://aclanthology.org/P19-1444/
+S01,F05,B12,,https://proceedings.iclr.cc/paper_files/paper/2025/file/46c10f6c8ea5aa6f267bcdabcb123f97-Paper-Conference.pdf
+S01,F06,B05,,https://proceedings.neurips.cc/paper_files/paper/2023/file/83fc8fab1710363050bbd1d4b8cc0021-Paper-Datasets_and_Benchmarks.pdf
+S01,F07,N13,,https://arxiv.org/abs/2610.02739
+S01,F08,M10,,https://aclanthology.org/2023.emnlp-main.153/
+S01,F09,M09,,https://papers.neurips.cc/paper_files/paper/2023/hash/72223cc66f63ca1aa59edaec1b3670e6-Abstract-Conference.html
+S01,F10,R28,,https://aclanthology.org/2026.acl-industry.86/
+S01,F11,M06,,https://aclanthology.org/2021.emnlp-main.707/
+S01,F12,H26,,https://aclanthology.org/D18-1425/
+S01,F13,M11,,https://arxiv.org/abs/2306.05685
+S02,P01,B11,,https://arxiv.org/abs/2409.02038v3
+S02,P02,R14,,https://aclanthology.org/2023.emnlp-main.436/
+S02,P03,M03,,https://aclanthology.org/P19-1448/
+S02,P04,M02,,https://aclanthology.org/2021.acl-long.198/
+S02,P05,R11,,https://openreview.net/forum?id=Wc5bmZZU9cy
+S02,P06,B10,,https://aclanthology.org/2024.acl-long.148/
+S02,P07,M04,,https://aclanthology.org/2021.naacl-main.441/
+S02,P08,C03,Dubey et al. (2024). The Llama 3 Herd of Models,https://arxiv.org/abs/2407.21783
+S02,P09,C04,OpenAI (2023). GPT-4 Technical Report,https://arxiv.org/abs/2303.08774
+S02,P10,R07,,https://aclanthology.org/2021.acl-long.195/
+S02,P11,M01,,https://aclanthology.org/P19-1444/
+S02,P12,C05,Matthew Honnibal and Ines Montani (2017). spaCy: Industrial-strength Natural Language Processing in Python,https://spacy.io/
+S02,P13,B12,,https://proceedings.iclr.cc/paper_files/paper/2025/file/46c10f6c8ea5aa6f267bcdabcb123f97-Paper-Conference.pdf
+S02,P14,H32,,https://aclanthology.org/2020.emnlp-main.564/
+S02,P15,M08,,https://doi.org/10.1145/3654930
+S02,P16,B05,,https://proceedings.neurips.cc/paper_files/paper/2023/file/83fc8fab1710363050bbd1d4b8cc0021-Paper-Datasets_and_Benchmarks.pdf
+S02,P17,B01,,https://www.vldb.org/pvldb/vol13/p2747-sen.pdf
+S02,P18,H30,,https://aclanthology.org/2020.acl-main.677/
+S02,P19,R13,,https://aclanthology.org/2023.findings-acl.352/
+S02,P20,M05,,https://aclanthology.org/D18-1112/
+S02,P21,M07,,https://openreview.net/forum?id=kyaIeYj4zZ
+S02,P22,H26,,https://aclanthology.org/D18-1425/
+S04,I01,B11,,https://arxiv.org/abs/2409.02038v3
+S04,I02,C03,Dubey et al. (2024). The Llama 3 Herd of Models,https://arxiv.org/abs/2407.21783
+S04,I03,B08,,https://vldb.org/pvldb/vol17/p1132-gao.pdf
+S04,I04,C06,Google DeepMind. Gemini 3 Flash,https://deepmind.google/models/model-cards/gemini-3-flash/
+S04,I05,C07,IBM Granite Team (2024). Granite Code Models: A Family of Open Foundation Models for Code Intelligence,https://arxiv.org/abs/2405.04324
+S04,I06,V01,,https://link.springer.com/article/10.1007/s00778-022-00776-8
+S04,I07,B12,,https://proceedings.iclr.cc/paper_files/paper/2025/file/46c10f6c8ea5aa6f267bcdabcb123f97-Paper-Conference.pdf
+S04,I08,B05,,https://proceedings.neurips.cc/paper_files/paper/2023/file/83fc8fab1710363050bbd1d4b8cc0021-Paper-Datasets_and_Benchmarks.pdf
+S04,I09,V02,,https://doi.org/10.1109/TKDE.2025.3592032
+S04,I10,C08,Toby Mao (2024 citation). SQLGlot: SQL Transpiler and Optimizer,https://github.com/tobymao/sqlglot
+S04,I11,C09,OpenAI (2025). gpt-oss-120b & gpt-oss-20b Model Card,https://arxiv.org/abs/2508.10925
+S04,I12,O17,,https://aclanthology.org/2023.emnlp-main.99/
+S04,I13,H26,,https://aclanthology.org/D18-1425/
+S04,I14,B07,,https://aclanthology.org/2024.eacl-long.6/
+S04,I15,M11,,https://arxiv.org/abs/2306.05685
+S04,I16,O02,,https://aclanthology.org/2020.emnlp-main.29/

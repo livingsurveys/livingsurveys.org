@@ -36,7 +36,7 @@ export const subjects = [
     title: 'Text-to-SQL Evaluation',
     short: 'Text-to-SQL',
     keywords: ['Text-to-SQL', 'Execution accuracy', 'Semantic equivalence', 'Benchmarks'],
-    date: '2026-12-30',
+    date: '2026-12-31',
   },
   {
     slug: 'tabular-representation-learning',
